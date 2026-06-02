@@ -57,7 +57,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--prompt-tokens", type=int, default=30)
     parser.add_argument("--max-new-tokens", type=int, default=120)
     parser.add_argument("--max-score-tokens", type=int, default=256)
-    parser.add_argument("--contrast-samples", type=int, default=10)
+    parser.add_argument("--contrast-samples", type=int, default=100)
     parser.add_argument("--experiment-name", default="xsum_qwen17_whitebox_core")
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--min-words", type=int, default=140)

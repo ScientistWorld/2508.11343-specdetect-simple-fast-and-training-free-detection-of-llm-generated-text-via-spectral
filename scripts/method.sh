@@ -21,7 +21,7 @@ python method/specdetect.py \
     --prompt-tokens "${PROMPT_TOKENS:-30}" \
     --max-new-tokens "${MAX_NEW_TOKENS:-120}" \
     --max-score-tokens "${MAX_SCORE_TOKENS:-256}" \
-    --contrast-samples "${CONTRAST_SAMPLES:-10}" \
+    --contrast-samples "${CONTRAST_SAMPLES:-100}" \
     --experiment-name "${EXPERIMENT_NAME:-xsum_qwen17_whitebox_core}" \
     --seed "${SEED:-13}"
 

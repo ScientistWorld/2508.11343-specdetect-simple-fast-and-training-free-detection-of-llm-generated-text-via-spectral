@@ -1,9 +1,9 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
+# This iteration runs the split scoring job.
+# Once this is set to submit, STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: added protocol integrity checks, paired accuracy, finite-pair coverage, slice markers, and metric descriptions. Notes: runner should verify stricter checks against existing artifacts."
+notes: "Run evaluate_train.sh and evaluate_test.sh against all existing outputs/*/predictions.jsonl artifacts; populate split scores."

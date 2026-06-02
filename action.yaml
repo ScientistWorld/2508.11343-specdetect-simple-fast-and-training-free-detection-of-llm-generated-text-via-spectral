@@ -1,4 +1,4 @@
-# This iteration completed the split scoring job.
+# This iteration completed the packaging audit.
 # Once this is set to done, STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packager audit passed: download.sh has executable public fetches, paths line up, and validate.py passes."
+notes: "Core claim plus is packaged: standard scores refresh from black-box artifacts, reproduce.sh regenerates final runs, and validate.py --compare passes."

@@ -26,7 +26,9 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-    set -- outputs/specdetect_qwen_xsum/predictions.jsonl
+    set -- \
+        outputs/specdetect_qwen_blackbox_scaled/predictions.jsonl \
+        outputs/specdetect_qwen_blackbox_short/predictions.jsonl
 fi
 
 python eval/evaluate.py \

@@ -16,6 +16,13 @@ SpecDetect++ sampling path matches the upstream logit-sampling discrepancy
 pattern. `python validate.py --compare` passes, including import separation,
 artifact-based evaluation, and no committed `shared/` references.
 
+A final packaging audit refreshed the standard `scripts/evaluate.sh` path so it
+defaults to the two black-box target artifacts and writes the full
+`scoring/scores.json` metric set, including pairwise metrics and resource
+constraints. `scripts/run.sh` now refreshes `scores.json` before split
+diagnostics, and `scripts/reproduce.sh` regenerates both black-box artifacts
+before evaluating them.
+
 ## Results
 
 Job `0337ce41-a36` completed successfully for `xsum_qwen17_whitebox_core` with

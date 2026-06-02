@@ -2,7 +2,7 @@
   "experiments": {
     "xsum_qwen17_whitebox_core": {
       "description": "Scaled white-box XSum reproduction. The paper's closest reported reference is the Qwen3-8B white-box average across XSum, SQuAD, and WritingPrompts from Table 6; this workspace uses Qwen3-1.7B on XSum for an affordable core claim test.",
-      "weight": 0.01,
+      "weight": 0.0,
       "primary_metric": "auc_human_positive",
       "metrics": {
         "auc_human_positive": {

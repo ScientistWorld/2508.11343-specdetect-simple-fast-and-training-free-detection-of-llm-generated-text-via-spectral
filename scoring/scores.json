@@ -1,0 +1,30 @@
+{
+  "experiments": {
+    "xsum_qwen17_whitebox_core": {
+      "results": {
+        "likelihood_baseline": {
+          "auc_human_positive": 1.0,
+          "num_pairs": 32,
+          "proxy_params_B": 1.7
+        },
+        "specdetect": {
+          "auc_human_positive": 1.0,
+          "mean_human_energy": 5.756633584859216,
+          "mean_machine_energy": 2.3528969795358243,
+          "energy_gap": 3.4037366053233917,
+          "num_pairs": 32,
+          "proxy_params_B": 1.7
+        },
+        "specdetectpp": {
+          "auc_human_positive": 1.0,
+          "mean_human_energy": 5.756633584859216,
+          "mean_machine_energy": 2.3528969795358243,
+          "energy_gap": 3.4037366053233917,
+          "contrast_samples": 10,
+          "num_pairs": 32,
+          "proxy_params_B": 1.7
+        }
+      }
+    }
+  }
+}

@@ -37,5 +37,17 @@
 - The short-text stress setting also remained non-trivial: SpecDetect AUC 0.7256,
   SpecDetect++ AUC 0.7492, and energy gap +0.9340.
 
+### [2026-06-02 11:25] - core_claim_plus
+- Job `40dcdf27-590` reran both black-box experiments with the paper-default
+  100 contrast samples for SpecDetect++.
+- Scaled black-box SpecDetect++ improved to AUC 0.9541 while preserving the
+  positive energy gap (+1.5266).
+- Short-text SpecDetect++ improved to AUC 0.7645 and retained the positive
+  energy gap (+0.9340), confirming the stress setting remains useful and
+  non-trivial.
+
 ## Stop Justification
-- Not stopped.
+- Stopped at `core_claim_plus`: the paper's actual algorithm runs end-to-end,
+  the core black-box claim is reproduced on a scaled public XSum/Qwen setup,
+  and a short-text stress setting plus default SpecDetect++ sampling budget are
+  packaged for future agents.

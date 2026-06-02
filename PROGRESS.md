@@ -23,7 +23,7 @@ This establishes `method_runs`. Because the likelihood baseline is also
 perfect, the next job switches to a harder black-box source/proxy split and a
 short-text stress setting before claiming `core_claim`.
 
-## Remaining
+## Results
 
 Job `abab795f-5c6` completed the black-box suite with 150 pairs:
 
@@ -36,8 +36,21 @@ These results support `core_claim_plus`: the actual spectral method works on
 the scaled black-box benchmark and remains non-trivial on a short-text stress
 setting, with human text consistently showing higher spectral energy.
 
-The next job increases SpecDetect++ contrast samples to the paper's default
-100 for both black-box settings to strengthen the sampling-discrepancy result.
+Job `40dcdf27-590` reran both black-box experiments with 100 contrast samples,
+matching the paper's default SpecDetect++ sampling budget:
+
+- `xsum_qwen_blackbox_scaled`: SpecDetect++ AUC improved to 0.9541 with
+  contrast samples recorded as 100.
+- `xsum_qwen_blackbox_short`: SpecDetect++ AUC improved to 0.7645 with
+  contrast samples recorded as 100.
+- The spectral-energy constraint remained positive in both settings:
+  +1.5266 for scaled black-box and +0.9340 for short-text.
+
+## Remaining
+
+No required work remains for `core_claim_plus`. Higher milestones would require
+covering more paper tables, especially additional datasets/source models and
+more baseline detectors from the upstream release.
 
 ## Issues
 
@@ -65,14 +78,15 @@ This workspace therefore regenerates paired samples from public XSum.
      the paper you implemented? If not, you replaced the method. -->
 
 - The paper's main black-box setting uses GPT-J-6B as proxy and many source
-  models. This initial core run uses Qwen3-1.7B as both source and proxy because
-  it is available in the shared model cache and fits a quick GPU smoke job.
+  models. This reproduction uses Qwen3-1.7B as the source model and
+  Qwen2.5-1.5B-Instruct as the proxy model because both are public, cached in
+  the workspace/shared model store, and fit the available single-GPU budget.
   This is a model-scale/resource substitution only; the algorithm is unchanged.
 - The paper uses 150 pairs per dataset and 100 contrast samples for
   SpecDetect++. The first submitted job uses 32 pairs and 10 contrast samples to
   verify the pipeline before spending more GPU budget.
 - Job `abab795f-5c6` used 150 pairs, 50 contrast samples for the longer setting,
   and 20 contrast samples for the short-text setting.
-- The next submitted job uses 100 contrast samples in both black-box settings,
-  matching the paper's default for SpecDetect++ while keeping the same scaled
-  source/proxy models.
+- Final job `40dcdf27-590` used 150 pairs and 100 contrast samples in both
+  black-box settings, matching the paper's default for SpecDetect++ while
+  keeping the same scaled source/proxy models.

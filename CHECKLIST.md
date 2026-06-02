@@ -56,4 +56,4 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] Run GPU job and inspect `scoring/scores.json`.
 - [x] Update milestones based on job results.
 - [x] Run black-box scaled and short-text experiments.
-- [ ] Rerun black-box suite with 100 SpecDetect++ contrast samples.
+- [x] Rerun black-box suite with 100 SpecDetect++ contrast samples.

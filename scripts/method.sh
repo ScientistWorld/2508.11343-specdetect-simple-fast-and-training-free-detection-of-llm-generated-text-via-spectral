@@ -13,7 +13,8 @@ cd /home/user
 mkdir -p outputs/specdetect_qwen_xsum
 
 python method/specdetect.py \
-    --model-path "${MODEL_PATH:-data/downloads/Qwen3-1.7B}" \
+    --source-model-path "${SOURCE_MODEL_PATH:-${MODEL_PATH:-data/downloads/Qwen3-1.7B}}" \
+    --proxy-model-path "${PROXY_MODEL_PATH:-${MODEL_PATH:-data/downloads/Qwen3-1.7B}}" \
     --xsum-path "${XSUM_PATH:-data/downloads/xsum/validation-00000-of-00001.parquet}" \
     --output "${PREDICTIONS_PATH:-outputs/specdetect_qwen_xsum/predictions.jsonl}" \
     --num-pairs "${NUM_PAIRS:-32}" \
@@ -21,6 +22,9 @@ python method/specdetect.py \
     --max-new-tokens "${MAX_NEW_TOKENS:-120}" \
     --max-score-tokens "${MAX_SCORE_TOKENS:-256}" \
     --contrast-samples "${CONTRAST_SAMPLES:-10}" \
+    --experiment-name "${EXPERIMENT_NAME:-xsum_qwen17_whitebox_core}" \
     --seed "${SEED:-13}"
 
-bash scripts/evaluate.sh "${PREDICTIONS_PATH:-outputs/specdetect_qwen_xsum/predictions.jsonl}"
+if [ "${SKIP_EVALUATE:-0}" != "1" ]; then
+    bash scripts/evaluate.sh "${PREDICTIONS_PATH:-outputs/specdetect_qwen_xsum/predictions.jsonl}"
+fi

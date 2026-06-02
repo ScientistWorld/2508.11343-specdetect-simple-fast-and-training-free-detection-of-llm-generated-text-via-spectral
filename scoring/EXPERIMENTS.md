@@ -67,3 +67,16 @@ reports a simple likelihood baseline and the two proposed detector variants.
 The key claim is supported only if the proposed scores rank human text above
 machine text and the measured human spectral energy exceeds machine spectral
 energy.
+
+## xsum_qwen_blackbox_scaled
+
+This experiment checks the same detection task when the model that generates
+machine text differs from the model used for scoring. It is the main scaled
+core-claim benchmark because it avoids giving the detector white-box access to
+the generator.
+
+## xsum_qwen_blackbox_short
+
+This experiment repeats the black-box setup with much shorter continuations.
+It is intended to test whether the detector still works when the spectral signal
+has fewer observations, a stress axis emphasized in the paper.

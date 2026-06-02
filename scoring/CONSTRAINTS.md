@@ -80,7 +80,9 @@ ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
 
 Future agents should keep the benchmark data protocol fixed: XSum validation
 documents, first 30 tokens as the machine-generation prompt, and paired
-human/machine examples scored by `scripts/evaluate.sh`.
+human/machine examples scored by `scripts/evaluate.sh`. For black-box
+experiments, keep the source model and proxy model distinct unless creating a
+new experiment entry.
 
 Improvements should not come from using larger source/proxy models than the
 declared experiment model without creating a new experiment entry. Report

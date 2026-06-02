@@ -25,6 +25,10 @@ cd /home/user
 
 mkdir -p scoring
 
+if [ "$#" -eq 0 ]; then
+    set -- outputs/specdetect_qwen_xsum/predictions.jsonl
+fi
+
 python eval/evaluate.py \
-    --predictions "${1:-outputs/specdetect_qwen_xsum/predictions.jsonl}" \
+    --predictions "$@" \
     --scores scoring/scores.json

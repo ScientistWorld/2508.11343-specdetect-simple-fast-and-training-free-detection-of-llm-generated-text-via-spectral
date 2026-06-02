@@ -50,14 +50,17 @@ Delete this comment block and fill in your actual targets below.
 <!-- This should EXACTLY corresponds to the structure in your scores.json. -->
 # Evaluation Targets
 
-Optimize `auc_human_positive` on `xsum_qwen17_whitebox_core` while preserving
-the spectral-energy constraint that human text should have higher average DFT
-energy than machine text.
+Optimize `auc_human_positive` on the black-box XSum experiments while
+preserving the spectral-energy constraint that human text should have higher
+average DFT energy than machine text.
 
 Targets:
 
 - `xsum_qwen17_whitebox_core/specdetect/auc_human_positive`
 - `xsum_qwen17_whitebox_core/specdetect/energy_gap`
-- `xsum_qwen17_whitebox_core/specdetectpp/auc_human_positive`
-- `xsum_qwen17_whitebox_core/specdetectpp/energy_gap`
-- `xsum_qwen17_whitebox_core/likelihood_baseline/auc_human_positive`
+- `xsum_qwen_blackbox_scaled/specdetect/auc_human_positive`
+- `xsum_qwen_blackbox_scaled/specdetect/energy_gap`
+- `xsum_qwen_blackbox_scaled/specdetectpp/auc_human_positive`
+- `xsum_qwen_blackbox_short/specdetect/auc_human_positive`
+- `xsum_qwen_blackbox_short/specdetect/energy_gap`
+- `xsum_qwen_blackbox_short/specdetectpp/auc_human_positive`

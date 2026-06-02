@@ -53,5 +53,6 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [x] Wire `scripts/download.sh`, `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh`.
 - [x] Add environment dependencies.
 - [x] Fill briefing and scoring target documents.
-- [ ] Run GPU job and inspect `scoring/scores.json`.
-- [ ] Update milestones based on job results.
+- [x] Run GPU job and inspect `scoring/scores.json`.
+- [x] Update milestones based on job results.
+- [ ] Run black-box scaled and short-text experiments.

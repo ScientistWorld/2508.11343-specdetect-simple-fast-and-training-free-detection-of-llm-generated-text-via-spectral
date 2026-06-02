@@ -15,8 +15,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Evaluate detection predictions.")
     parser.add_argument(
         "--predictions",
-        default="outputs/specdetect_qwen_xsum/predictions.jsonl",
-        help="JSONL file written by a method implementation.",
+        nargs="+",
+        default=["outputs/specdetect_qwen_xsum/predictions.jsonl"],
+        help="One or more JSONL files written by method implementations.",
     )
     parser.add_argument(
         "--scores",
@@ -64,44 +65,49 @@ def group_mean(rows: list[dict], label: str, key: str) -> float:
 
 def main() -> None:
     args = parse_args()
-    predictions_path = Path(args.predictions)
-    metadata, rows = load_predictions(predictions_path)
+    experiments = {}
+    for prediction_arg in args.predictions:
+        predictions_path = Path(prediction_arg)
+        metadata, rows = load_predictions(predictions_path)
 
-    human_energy = group_mean(rows, "human", "specdetect_energy")
-    machine_energy = group_mean(rows, "machine", "specdetect_energy")
-    num_pairs = min(
-        sum(1 for row in rows if row["label"] == "human"),
-        sum(1 for row in rows if row["label"] == "machine"),
-    )
-    experiment = metadata.get("experiment", "xsum_qwen17_whitebox_core")
+        human_energy = group_mean(rows, "human", "specdetect_energy")
+        machine_energy = group_mean(rows, "machine", "specdetect_energy")
+        num_pairs = min(
+            sum(1 for row in rows if row["label"] == "human"),
+            sum(1 for row in rows if row["label"] == "machine"),
+        )
+        experiment = metadata.get("experiment", "xsum_qwen17_whitebox_core")
 
-    results = {
-        "likelihood_baseline": {
-            "auc_human_positive": auc_for(rows, "mean_log_likelihood", sign=-1.0),
-            "num_pairs": num_pairs,
-            "proxy_params_B": 1.7,
-        },
-        "specdetect": {
-            "auc_human_positive": auc_for(rows, "specdetect_energy", sign=1.0),
-            "mean_human_energy": human_energy,
-            "mean_machine_energy": machine_energy,
-            "energy_gap": human_energy - machine_energy,
-            "num_pairs": num_pairs,
-            "proxy_params_B": 1.7,
-        },
-    }
-    if any(row.get("specdetectpp_z") is not None for row in rows):
-        results["specdetectpp"] = {
-            "auc_human_positive": auc_for(rows, "specdetectpp_z", sign=1.0),
-            "mean_human_energy": human_energy,
-            "mean_machine_energy": machine_energy,
-            "energy_gap": human_energy - machine_energy,
-            "contrast_samples": int(metadata.get("contrast_samples", 0)),
-            "num_pairs": num_pairs,
-            "proxy_params_B": 1.7,
+        results = {
+            "likelihood_baseline": {
+                "auc_human_positive": auc_for(
+                    rows, "mean_log_likelihood", sign=-1.0
+                ),
+                "num_pairs": num_pairs,
+                "proxy_params_B": 1.5 if "Qwen2.5" in str(metadata) else 1.7,
+            },
+            "specdetect": {
+                "auc_human_positive": auc_for(rows, "specdetect_energy", sign=1.0),
+                "mean_human_energy": human_energy,
+                "mean_machine_energy": machine_energy,
+                "energy_gap": human_energy - machine_energy,
+                "num_pairs": num_pairs,
+                "proxy_params_B": 1.5 if "Qwen2.5" in str(metadata) else 1.7,
+            },
         }
+        if any(row.get("specdetectpp_z") is not None for row in rows):
+            results["specdetectpp"] = {
+                "auc_human_positive": auc_for(rows, "specdetectpp_z", sign=1.0),
+                "mean_human_energy": human_energy,
+                "mean_machine_energy": machine_energy,
+                "energy_gap": human_energy - machine_energy,
+                "contrast_samples": int(metadata.get("contrast_samples", 0)),
+                "num_pairs": num_pairs,
+                "proxy_params_B": 1.5 if "Qwen2.5" in str(metadata) else 1.7,
+            }
+        experiments[experiment] = {"results": results}
 
-    output = {"experiments": {experiment: {"results": results}}}
+    output = {"experiments": experiments}
     scores_path = Path(args.scores)
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")

@@ -19,10 +19,12 @@ The primary metric is ROC AUC with human-written text as the positive class.
 This matches the paper's threshold-free detection protocol while making the
 score direction explicit for this environment.
 
-The runnable core experiment is `xsum_qwen17_whitebox_core`. It uses XSum
-validation articles, generates machine continuations from the first 30 tokens,
-and evaluates the resulting human/machine pairs. `scripts/evaluate.sh` reads the
-prediction artifact written by a method and writes `scoring/scores.json`; it
+The initial smoke experiment is `xsum_qwen17_whitebox_core`. The main scaled
+experiments are `xsum_qwen_blackbox_scaled` and `xsum_qwen_blackbox_short`.
+They use XSum validation articles, generate machine continuations from the
+first 30 tokens, and evaluate the resulting human/machine pairs. The black-box
+experiments use distinct source and proxy models. `scripts/evaluate.sh` reads
+prediction artifacts written by a method and writes `scoring/scores.json`; it
 does not import from `method/` or rerun generation.
 
 Reported metrics include:

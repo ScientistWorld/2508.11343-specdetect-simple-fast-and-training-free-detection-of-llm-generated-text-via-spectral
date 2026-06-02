@@ -38,7 +38,13 @@ class TextScores:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Run SpecDetect on XSum pairs.")
-    parser.add_argument("--model-path", default="data/downloads/Qwen3-1.7B")
+    parser.add_argument(
+        "--model-path",
+        default=None,
+        help="Backward-compatible alias for using one model as source and proxy.",
+    )
+    parser.add_argument("--source-model-path", default="data/downloads/Qwen3-1.7B")
+    parser.add_argument("--proxy-model-path", default="data/downloads/Qwen3-1.7B")
     parser.add_argument(
         "--xsum-path",
         default="data/downloads/xsum/validation-00000-of-00001.parquet",
@@ -52,11 +58,27 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--max-new-tokens", type=int, default=120)
     parser.add_argument("--max-score-tokens", type=int, default=256)
     parser.add_argument("--contrast-samples", type=int, default=10)
+    parser.add_argument("--experiment-name", default="xsum_qwen17_whitebox_core")
     parser.add_argument("--seed", type=int, default=13)
     parser.add_argument("--min-words", type=int, default=140)
     parser.add_argument("--temperature", type=float, default=0.7)
     parser.add_argument("--top-p", type=float, default=0.96)
     return parser.parse_args()
+
+
+def load_causal_lm(model_path: str, dtype: torch.dtype, device: torch.device):
+    tokenizer = AutoTokenizer.from_pretrained(model_path, local_files_only=True)
+    if tokenizer.pad_token_id is None:
+        tokenizer.pad_token = tokenizer.eos_token
+    model = AutoModelForCausalLM.from_pretrained(
+        model_path,
+        torch_dtype=dtype,
+        local_files_only=True,
+        trust_remote_code=True,
+    )
+    model.to(device)
+    model.eval()
+    return tokenizer, model
 
 
 def fft_energy(log_probs: np.ndarray) -> float:
@@ -181,23 +203,18 @@ def main() -> None:
     random.seed(args.seed)
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
+    if args.model_path:
+        args.source_model_path = args.model_path
+        args.proxy_model_path = args.model_path
 
     output_path = Path(args.output)
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.float16 if device.type == "cuda" else torch.float32
-    tokenizer = AutoTokenizer.from_pretrained(args.model_path, local_files_only=True)
-    if tokenizer.pad_token_id is None:
-        tokenizer.pad_token = tokenizer.eos_token
-    model = AutoModelForCausalLM.from_pretrained(
-        args.model_path,
-        torch_dtype=dtype,
-        local_files_only=True,
-        trust_remote_code=True,
+    source_tokenizer, source_model = load_causal_lm(
+        args.source_model_path, dtype=dtype, device=device
     )
-    model.to(device)
-    model.eval()
 
     documents = load_xsum_documents(
         args.xsum_path,
@@ -206,8 +223,9 @@ def main() -> None:
         min_words=args.min_words,
     )
     metadata = {
-        "experiment": "xsum_qwen17_whitebox_core",
-        "model_path": args.model_path,
+        "experiment": args.experiment_name,
+        "source_model_path": args.source_model_path,
+        "proxy_model_path": args.proxy_model_path,
         "dataset_path": args.xsum_path,
         "num_pairs": args.num_pairs,
         "prompt_tokens": args.prompt_tokens,
@@ -216,28 +234,43 @@ def main() -> None:
         "contrast_samples": args.contrast_samples,
         "seed": args.seed,
     }
+    pairs: list[tuple[int, str, str]] = []
+    for idx, document in enumerate(tqdm(documents, desc="Generate pairs")):
+        prompt_ids = encode_prompt(source_tokenizer, document, args.prompt_tokens)
+        target_tokens = args.prompt_tokens + args.max_new_tokens
+        human_text = truncate_document(source_tokenizer, document, target_tokens)
+        machine_text = generate_machine_text(
+            prompt_ids,
+            source_tokenizer,
+            source_model,
+            device,
+            args.max_new_tokens,
+            args.temperature,
+            args.top_p,
+        )
+        pairs.append((idx, human_text, machine_text))
+
+    same_model = Path(args.source_model_path).resolve() == Path(
+        args.proxy_model_path
+    ).resolve()
+    if same_model:
+        proxy_tokenizer, proxy_model = source_tokenizer, source_model
+    else:
+        del source_model
+        if device.type == "cuda":
+            torch.cuda.empty_cache()
+        proxy_tokenizer, proxy_model = load_causal_lm(
+            args.proxy_model_path, dtype=dtype, device=device
+        )
 
     with output_path.open("w", encoding="utf-8") as handle:
         handle.write(json.dumps({"kind": "metadata", **metadata}) + "\n")
-        for idx, document in enumerate(tqdm(documents, desc="SpecDetect pairs")):
-            prompt_ids = encode_prompt(tokenizer, document, args.prompt_tokens)
-            target_tokens = args.prompt_tokens + args.max_new_tokens
-            human_text = truncate_document(tokenizer, document, target_tokens)
-            machine_text = generate_machine_text(
-                prompt_ids,
-                tokenizer,
-                model,
-                device,
-                args.max_new_tokens,
-                args.temperature,
-                args.top_p,
-            )
-
+        for idx, human_text, machine_text in tqdm(pairs, desc="Score pairs"):
             for label, text in (("human", human_text), ("machine", machine_text)):
                 scores = score_text(
                     text,
-                    tokenizer,
-                    model,
+                    proxy_tokenizer,
+                    proxy_model,
                     device,
                     max_score_tokens=args.max_score_tokens,
                     contrast_samples=args.contrast_samples,

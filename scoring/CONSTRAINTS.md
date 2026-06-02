@@ -1,93 +1,41 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
+## Data Protocol
 
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
+Use the provided XSum validation protocol: each example pairs a human summary
+continuation with a machine continuation generated from the same prompt. The
+standard benchmark uses the first 30 prompt tokens and evaluates paired
+human/machine artifacts through `scripts/evaluate.sh`.
 
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
+Do not add external labeled human-vs-machine text data to improve the reported
+scores. New benchmark variants may be added, but they must be declared as new
+experiments and evaluated separately from the existing `scores.json` entries.
 
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
+## Model Resources
 
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
+For the existing black-box experiments, keep the generator and proxy model
+roles fixed unless creating a new experiment entry. The reproduced benchmark
+uses a Qwen3-1.7B source model and a Qwen2.5-1.5B-Instruct proxy model, reported
+as `proxy_params_B: 1.5`.
 
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
+Improvements must not come from increasing the proxy model size while being
+scored under the same experiment name. If a larger proxy model is used, create
+a new experiment entry and report its parameter count so resource scaling is
+visible.
 
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
+## Evaluation Contract
 
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
-
-Example for a sentiment analysis paper:
-
-## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
-
-## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
-
-Delete this comment block and fill in your actual constraints below.
-
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
-
-Example checklist (for the sentiment analysis example above):
+Evaluation must remain artifact-based. A method writes JSONL predictions, and
+`scripts/evaluate.sh` computes scores from those artifacts. The evaluator must
+not import from `method/`, regenerate examples, call remote services, or run a
+method-specific training or inference pipeline.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
 
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
-# Constraints
-
-Future agents should keep the benchmark data protocol fixed: XSum validation
-documents, first 30 tokens as the machine-generation prompt, and paired
-human/machine examples scored by `scripts/evaluate.sh`. For black-box
-experiments, keep the source model and proxy model distinct unless creating a
-new experiment entry.
-
-Improvements should not come from using larger source/proxy models than the
-declared experiment model without creating a new experiment entry. Report
-`proxy_params_B` so model scaling is visible in `scores.json`.
-
-Evaluation code must remain independent of `method/`. A method may write any
-extra fields it wants, but the standard scores must be computed from the JSONL
-prediction artifact rather than from evaluator-side regeneration.
+- [ ] Uses the provided XSum paired text protocol for existing experiments
+- [ ] Does not train on external labeled human-vs-machine detection data
+- [ ] Keeps source/proxy model roles fixed for existing experiment names
+- [ ] Reports `proxy_params_B` for every scored detector result
+- [ ] Creates a new experiment entry for larger proxy models or new data
+- [ ] Keeps `eval/` independent of `method/`
+- [ ] Produces scores from method artifacts, not evaluator-side regeneration

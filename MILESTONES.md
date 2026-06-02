@@ -15,7 +15,11 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 10:45] - none
+- Read the paper and extracted the core method: token log-probability signal,
+  mean centering, FFT total energy, and sampling z-score extension.
+- Implemented a scaled XSum/Qwen3-1.7B reproduction pipeline and prepared the
+  first GPU smoke job. No milestone above `none` is claimed before job results.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped.

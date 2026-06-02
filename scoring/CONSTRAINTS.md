@@ -76,3 +76,16 @@ Example checklist (for the sentiment analysis example above):
 ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
 
 -->
+# Constraints
+
+Future agents should keep the benchmark data protocol fixed: XSum validation
+documents, first 30 tokens as the machine-generation prompt, and paired
+human/machine examples scored by `scripts/evaluate.sh`.
+
+Improvements should not come from using larger source/proxy models than the
+declared experiment model without creating a new experiment entry. Report
+`proxy_params_B` so model scaling is visible in `scores.json`.
+
+Evaluation code must remain independent of `method/`. A method may write any
+extra fields it wants, but the standard scores must be computed from the JSONL
+prediction artifact rather than from evaluator-side regeneration.

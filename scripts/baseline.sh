@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+echo "The likelihood baseline is scored from the method prediction artifact."
+bash scripts/evaluate.sh "${1:-outputs/specdetect_qwen_xsum/predictions.jsonl}"

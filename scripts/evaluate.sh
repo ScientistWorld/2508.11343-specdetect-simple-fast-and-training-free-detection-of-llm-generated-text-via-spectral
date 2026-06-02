@@ -15,8 +15,7 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh outputs/specdetect_qwen_xsum/predictions.jsonl
 #
 # Called from run.sh after training, or independently.
 
@@ -26,5 +25,6 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+python eval/evaluate.py \
+    --predictions "${1:-outputs/specdetect_qwen_xsum/predictions.jsonl}" \
+    --scores scoring/scores.json

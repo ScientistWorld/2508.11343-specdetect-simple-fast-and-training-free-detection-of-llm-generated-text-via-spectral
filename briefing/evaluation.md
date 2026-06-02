@@ -13,3 +13,26 @@ How success is measured. Describe only the metrics, targets, and evaluation proc
 ## Evaluation Protocol
 
 <!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
+# Evaluation Protocol
+
+The primary metric is ROC AUC with human-written text as the positive class.
+This matches the paper's threshold-free detection protocol while making the
+score direction explicit for this environment.
+
+The runnable core experiment is `xsum_qwen17_whitebox_core`. It uses XSum
+validation articles, generates machine continuations from the first 30 tokens,
+and evaluates the resulting human/machine pairs. `scripts/evaluate.sh` reads the
+prediction artifact written by a method and writes `scoring/scores.json`; it
+does not import from `method/` or rerun generation.
+
+Reported metrics include:
+
+- `auc_human_positive`: ROC AUC for the detector score.
+- `mean_human_energy` and `mean_machine_energy`: class-conditional spectral
+  energy means, used to verify the paper's constraint that human text has
+  higher spectral energy.
+- `energy_gap`: `mean_human_energy - mean_machine_energy`.
+- `num_pairs`: number of generated human/machine pairs scored.
+- `proxy_params_B`: proxy/source model scale in billions of parameters.
+- `contrast_samples`: number of contrast samples used for SpecDetect++ when
+  applicable.

@@ -57,3 +57,13 @@ Delete this comment block and fill in your actual experiments below.
 <!-- This is high-level only. Explain WHAT the experiment is trying to show, NOT HOW the method works. -->
 
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
+# Experiments
+
+## xsum_qwen17_whitebox_core
+
+This experiment checks whether a training-free detector can separate human XSum
+articles from machine continuations generated from the same article prefix. It
+reports a simple likelihood baseline and the two proposed detector variants.
+The key claim is supported only if the proposed scores rank human text above
+machine text and the measured human spectral energy exceeds machine spectral
+energy.

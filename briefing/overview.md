@@ -12,3 +12,16 @@
 ## Key Results
 
 <!-- 2-3 bullet points: main findings or numbers in bullet points -->
+# Overview
+
+SpecDetect reframes LLM-generated text detection as signal processing. It uses
+a proxy language model to obtain per-token log probabilities, applies an FFT to
+the centered sequence, and uses total spectral energy as a human-text score.
+The paper reports that human text has consistently higher spectral energy than
+LLM text, and that the sampling-normalized SpecDetect++ variant improves AUC
+while remaining training-free.
+
+The packaged reproduction runs a scaled white-box XSum benchmark with Qwen3-1.7B
+as both source and proxy model. It preserves the paper's generation protocol
+structure and exact spectral/sampling computations while reducing model size and
+sample count for the available compute budget.

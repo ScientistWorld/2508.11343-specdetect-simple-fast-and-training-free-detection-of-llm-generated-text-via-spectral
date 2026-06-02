@@ -9,22 +9,26 @@
 #
 # Update the storage estimate below as you add downloads.
 #
-# Estimated total download size: TODO GB
-# Estimated disk usage after extraction: TODO GB
+# Estimated total download size: 4.2 GB
+# Estimated disk usage after download: 4.2 GB
 #
-# During reproduction, prefer downloading to shared directories
-# (shared/datasets/, shared/models/) so other papers can reuse them.
-# You do not need to run this script during reproduction — it exists
-# for future portability. Write it to download to workspace-local
-# paths (data/, checkpoints/) instead of the shared directories
-# so a future user with just the workspace can run this script and get everything they need.
+# This script is clone-portable: it writes every external resource to
+# data/downloads/ and does not assume any pre-existing cache.
 
 set -e
 
-cd "$(dirname "$0")"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+cd "$ROOT"
 
-# TODO: implement downloads
-# Examples:
-#   wget -nc https://example.com/dataset.tar.gz -P data/
-#   python -c "from huggingface_hub import snapshot_download; snapshot_download('model/name', local_dir='checkpoints/')"
-#   huggingface-cli download Qwen/Qwen3-1.7B --local-dir /checkpoints/Qwen3-1.7B
+mkdir -p data/downloads/xsum data/downloads/Qwen3-1.7B
+
+if [ ! -e data/downloads/xsum/validation-00000-of-00001.parquet ]; then
+    curl -L \
+        -o data/downloads/xsum/validation-00000-of-00001.parquet \
+        https://huggingface.co/datasets/EdinburghNLP/xsum/resolve/main/data/validation-00000-of-00001.parquet
+fi
+
+if [ ! -e data/downloads/Qwen3-1.7B/config.json ]; then
+    huggingface-cli download Qwen/Qwen3-1.7B \
+        --local-dir data/downloads/Qwen3-1.7B
+fi

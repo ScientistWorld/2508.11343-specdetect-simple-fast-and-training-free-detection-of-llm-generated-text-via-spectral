@@ -92,3 +92,12 @@ sequence-processing component. ...
 
 Delete this comment block and fill in your actual direction below.
 -->
+# Research Direction
+
+This gym is for training-free statistical detection of LLM-generated text using
+proxy-model token probabilities. Valid improvements should stay in that problem
+family: better signal features, better calibration, stronger sampling
+discrepancy estimates, or robustness checks around the same text-pair protocol.
+
+Do not replace the task with a supervised classifier trained on the evaluation
+pairs, watermark detection, external paid APIs, or a larger-model arms race.

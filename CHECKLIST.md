@@ -43,3 +43,15 @@ Check off items as you complete them. Order doesn't matter — work however make
 - [ ] `majority`
 - [ ] `near_complete`
 - [ ] `full`
+# Checklist
+
+- [x] Read the paper and identify the core method and evaluation protocol.
+- [x] Preserve the official code release under `method/SpecDetect-upstream/`.
+- [x] Implement SpecDetect and SpecDetect++ scoring in `method/`.
+- [x] Implement method-agnostic XSum loading under `data/`.
+- [x] Implement independent evaluation under `eval/`.
+- [x] Wire `scripts/download.sh`, `scripts/method.sh`, `scripts/evaluate.sh`, and `scripts/reproduce.sh`.
+- [x] Add environment dependencies.
+- [x] Fill briefing and scoring target documents.
+- [ ] Run GPU job and inspect `scoring/scores.json`.
+- [ ] Update milestones based on job results.

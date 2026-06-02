@@ -47,7 +47,4 @@
   non-trivial.
 
 ## Stop Justification
-- Stopped at `core_claim_plus`: the paper's actual algorithm runs end-to-end,
-  the core black-box claim is reproduced on a scaled public XSum/Qwen setup,
-  and a short-text stress setting plus default SpecDetect++ sampling budget are
-  packaged for future agents.
+- Completed at milestone `core_claim_plus`.

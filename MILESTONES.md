@@ -16,5 +16,9 @@
 - Added a short-text black-box stress experiment.
 - Reran both black-box experiments with the paper's default 100 SpecDetect++ contrast samples.
 
+### [2026-06-02 11:34] - core_claim_plus
+- Continued-agent audit verified the method implementation against the paper and upstream release.
+- `python validate.py --compare` passed, including evaluation/method separation and score comparison.
+
 ## Stop Justification
 - Completed at milestone `core_claim_plus`.

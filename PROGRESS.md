@@ -7,6 +7,15 @@ token log-probability FFT total energy for SpecDetect and sampled energy z-score
 for SpecDetect++. The runnable pipeline generates XSum human/machine pairs,
 writes JSONL artifacts, and evaluates AUC without `eval/` importing `method/`.
 
+## Continuation Audit
+
+On 2026-06-02, a continuation audit checked `method/`, `eval/`, scripts,
+briefing, scoring files, and the preserved upstream release. The implementation
+is not a surrogate: the paper's computational steps are present and the
+SpecDetect++ sampling path matches the upstream logit-sampling discrepancy
+pattern. `python validate.py --compare` passes, including import separation,
+artifact-based evaluation, and no committed `shared/` references.
+
 ## Results
 
 Job `0337ce41-a36` completed successfully for `xsum_qwen17_whitebox_core` with

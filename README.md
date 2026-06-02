@@ -218,6 +218,28 @@ Reported metrics include:
 
 </details>
 
+### Iteration 6: gpt-5.5 (designer_stage_3)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 10:45] - method_runs
+- Implemented the paper's token log-probability spectral-energy detector and sampling z-score extension.
+- Ran the pipeline end-to-end on XSum with local source/proxy models and wrote evaluable JSONL predictions.
+
+### [2026-06-02 11:05] - core_claim
+- Ran a scaled black-box XSum benchmark with distinct source and proxy models.
+- Confirmed the detector separates human and generated text with non-trivial ROC AUC and positive human-minus-machine spectral energy.
+
+### [2026-06-02 11:30] - core_claim_plus
+- Added a short-text black-box stress setting.
+- Reran both black-box experiments with 100 contrast samples for SpecDetect++, matching the paper's default sampling budget.
+
+</details>
+
 
 ---
 

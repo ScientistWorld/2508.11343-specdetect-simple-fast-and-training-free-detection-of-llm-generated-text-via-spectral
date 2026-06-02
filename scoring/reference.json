@@ -7,31 +7,48 @@
       "metrics": {
         "auc_human_positive": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+        },
+        "pairwise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "valid_pair_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Mean spectral energy assigned to human-written texts."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Mean spectral energy assigned to machine-generated texts."
         },
         "num_pairs": {
           "higher_is_better": true,
-          "coefficient": 0.05
+          "coefficient": 0.05,
+          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
         },
         "proxy_params_B": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
         },
         "contrast_samples": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
         }
       },
       "results": {
@@ -63,31 +80,48 @@
       "metrics": {
         "auc_human_positive": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+        },
+        "pairwise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "valid_pair_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Mean spectral energy assigned to human-written texts."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Mean spectral energy assigned to machine-generated texts."
         },
         "num_pairs": {
           "higher_is_better": true,
-          "coefficient": 0.05
+          "coefficient": 0.05,
+          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
         },
         "proxy_params_B": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
         },
         "contrast_samples": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
         }
       },
       "results": {
@@ -119,31 +153,48 @@
       "metrics": {
         "auc_human_positive": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+        },
+        "pairwise_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "valid_pair_fraction": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4
+          "coefficient": 0.4,
+          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1
+          "coefficient": 0.1,
+          "description": "Mean spectral energy assigned to human-written texts."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Mean spectral energy assigned to machine-generated texts."
         },
         "num_pairs": {
           "higher_is_better": true,
-          "coefficient": 0.05
+          "coefficient": 0.05,
+          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
         },
         "proxy_params_B": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
         },
         "contrast_samples": {
           "higher_is_better": false,
-          "coefficient": -0.05
+          "coefficient": -0.05,
+          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
         }
       },
       "results": {

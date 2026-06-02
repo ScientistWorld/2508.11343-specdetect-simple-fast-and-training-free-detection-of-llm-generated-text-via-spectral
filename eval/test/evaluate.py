@@ -18,6 +18,34 @@ SPLIT_SALT = "specdetect-xsum-pair-split-v1"
 DEFAULT_OUTPUTS_DIR = Path("outputs")
 DEFAULT_SCORES_PATH = Path("scoring/scores_test.json")
 DEFAULT_TRAIN_SCORES_PATH = Path("scoring/scores_train.json")
+EXPECTED_EXPERIMENTS = {
+    "xsum_qwen17_whitebox_core": {
+        "num_pairs": 32,
+        "prompt_tokens": 30,
+        "max_new_tokens": 120,
+        "max_score_tokens": 256,
+        "seed": 13,
+        "model_path_contains": "Qwen3-1.7B",
+    },
+    "xsum_qwen_blackbox_scaled": {
+        "num_pairs": 150,
+        "prompt_tokens": 30,
+        "max_new_tokens": 120,
+        "max_score_tokens": 256,
+        "seed": 13,
+        "source_model_path_contains": "Qwen3-1.7B",
+        "proxy_model_path_contains": "Qwen2.5-1.5B-Instruct",
+    },
+    "xsum_qwen_blackbox_short": {
+        "num_pairs": 150,
+        "prompt_tokens": 30,
+        "max_new_tokens": 30,
+        "max_score_tokens": 128,
+        "seed": 13,
+        "source_model_path_contains": "Qwen3-1.7B",
+        "proxy_model_path_contains": "Qwen2.5-1.5B-Instruct",
+    },
+}
 
 
 @dataclass(frozen=True)
@@ -86,7 +114,67 @@ def load_predictions(path: Path) -> tuple[dict, list[dict]]:
     labels = {row["label"] for row in rows}
     if labels != {"human", "machine"}:
         raise ValueError(f"Expected human and machine labels, found {sorted(labels)}")
+    validate_protocol_metadata(path, metadata)
+    validate_prediction_rows(path, metadata, rows)
     return metadata, rows
+
+
+def validate_protocol_metadata(path: Path, metadata: dict) -> None:
+    experiment = str(metadata.get("experiment", path.parent.name))
+    expected = EXPECTED_EXPERIMENTS.get(experiment)
+    if expected is None:
+        return
+    for key, expected_value in expected.items():
+        if key.endswith("_contains"):
+            field = key[: -len("_contains")]
+            actual = str(metadata.get(field, ""))
+            if str(expected_value) not in actual:
+                raise ValueError(
+                    f"{path} metadata field {field!r} must contain {expected_value!r}; "
+                    f"found {actual!r}"
+                )
+            continue
+        if metadata.get(key) != expected_value:
+            raise ValueError(
+                f"{path} metadata field {key!r} must be {expected_value!r}; "
+                f"found {metadata.get(key)!r}"
+            )
+
+
+def validate_prediction_rows(path: Path, metadata: dict, rows: list[dict]) -> None:
+    labels_by_id: dict[object, set[str]] = {}
+    seen_rows: set[tuple[object, str]] = set()
+    for row in rows:
+        pair_id = row.get("id")
+        label = row.get("label")
+        key = (pair_id, str(label))
+        if key in seen_rows:
+            raise ValueError(f"{path} contains duplicate prediction row for id/label {key}")
+        seen_rows.add(key)
+        labels_by_id.setdefault(pair_id, set()).add(str(label))
+        text = row.get("text")
+        if not isinstance(text, str) or not text.strip():
+            raise ValueError(f"{path} row {key} has missing or empty text")
+        if "num_tokens" in row and not finite_numeric(row.get("num_tokens")):
+            raise ValueError(f"{path} row {key} has non-finite num_tokens")
+
+    incomplete = [pair_id for pair_id, labels in labels_by_id.items() if labels != {"human", "machine"}]
+    if incomplete:
+        raise ValueError(f"{path} contains incomplete human/machine pairs: {incomplete[:5]}")
+
+    declared_pairs = metadata.get("num_pairs")
+    if declared_pairs is not None and len(labels_by_id) != int(declared_pairs):
+        raise ValueError(
+            f"{path} declares {declared_pairs} pairs but contains {len(labels_by_id)} paired ids"
+        )
+    if all(isinstance(pair_id, int) for pair_id in labels_by_id):
+        expected_ids = list(range(len(labels_by_id)))
+        actual_ids = sorted(labels_by_id)
+        if actual_ids != expected_ids:
+            raise ValueError(
+                f"{path} pair ids must be contiguous 0..{len(labels_by_id) - 1}; "
+                f"found first ids {actual_ids[:5]}"
+            )
 
 
 def pair_sort_key(experiment: str, pair_id: object) -> str:
@@ -136,6 +224,35 @@ def auc_for(rows: list[dict], key: str, sign: float = 1.0) -> float:
     if len(set(y_true.tolist())) < 2:
         raise ValueError(f"Cannot compute AUC for {key}: only one class present.")
     return float(roc_auc_score(y_true, scores))
+
+
+def paired_scores(rows: list[dict], key: str, sign: float = 1.0) -> list[tuple[float, float]]:
+    by_id: dict[object, dict[str, float]] = {}
+    for row in rows:
+        if not finite_numeric(row.get(key)):
+            continue
+        by_id.setdefault(row.get("id"), {})[row["label"]] = sign * float(row[key])
+    return [
+        (values["human"], values["machine"])
+        for values in by_id.values()
+        if "human" in values and "machine" in values
+    ]
+
+
+def pairwise_accuracy(rows: list[dict], key: str, sign: float = 1.0) -> float:
+    pairs = paired_scores(rows, key, sign=sign)
+    if not pairs:
+        raise ValueError(f"Cannot compute pairwise accuracy for {key}: no finite complete pairs.")
+    wins = [1.0 if human > machine else 0.5 if human == machine else 0.0 for human, machine in pairs]
+    return float(np.mean(wins))
+
+
+def valid_pair_fraction(rows: list[dict], key: str, sign: float = 1.0) -> float:
+    del sign
+    total_pairs = num_pairs(rows)
+    if total_pairs == 0:
+        raise ValueError(f"Cannot compute valid pair fraction for {key}: no complete pairs.")
+    return float(len(paired_scores(rows, key)) / total_pairs)
 
 
 def group_mean(rows: list[dict], label: str, key: str) -> float:
@@ -237,6 +354,8 @@ def evaluate_prediction_file(path: Path) -> tuple[str, dict]:
     for spec in score_specs(metadata, sliced):
         metrics = {
             "auc_human_positive": auc_for(sliced, spec.key, sign=spec.sign),
+            "pairwise_accuracy": pairwise_accuracy(sliced, spec.key, sign=spec.sign),
+            "valid_pair_fraction": valid_pair_fraction(sliced, spec.key, sign=spec.sign),
             "num_pairs": pair_count,
             "proxy_params_B": proxy_params_b(metadata),
         }
@@ -311,7 +430,7 @@ def main() -> None:
     required_keys = train_result_keys(Path(args.train_scores))
     enforce_train_key_match(experiments, required_keys)
 
-    output = {"experiments": experiments}
+    output = {"slice": SPLIT_NAME, "experiments": experiments}
     scores_path = Path(args.scores)
     scores_path.parent.mkdir(parents=True, exist_ok=True)
     scores_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")

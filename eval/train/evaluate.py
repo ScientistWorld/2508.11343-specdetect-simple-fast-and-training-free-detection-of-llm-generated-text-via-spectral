@@ -10,9 +10,6 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
 
-import numpy as np
-from sklearn.metrics import roc_auc_score
-
 SPLIT_NAME = "train"
 SPLIT_SALT = "specdetect-xsum-pair-split-v1"
 DEFAULT_OUTPUTS_DIR = Path("outputs")
@@ -210,11 +207,26 @@ def has_finite_key(rows: Iterable[dict], key: str) -> bool:
 
 def auc_for(rows: list[dict], key: str, sign: float = 1.0) -> float:
     filtered = [row for row in rows if finite_numeric(row.get(key))]
-    y_true = np.asarray([1 if row["label"] == "human" else 0 for row in filtered])
-    scores = np.asarray([sign * float(row[key]) for row in filtered])
-    if len(set(y_true.tolist())) < 2:
+    labels = [1 if row["label"] == "human" else 0 for row in filtered]
+    scores = [sign * float(row[key]) for row in filtered]
+    positives = sum(labels)
+    negatives = len(labels) - positives
+    if positives == 0 or negatives == 0:
         raise ValueError(f"Cannot compute AUC for {key}: only one class present.")
-    return float(roc_auc_score(y_true, scores))
+
+    ranked = sorted(zip(scores, labels), key=lambda item: item[0])
+    rank_sum_positive = 0.0
+    index = 0
+    while index < len(ranked):
+        end = index + 1
+        while end < len(ranked) and ranked[end][0] == ranked[index][0]:
+            end += 1
+        average_rank = (index + 1 + end) / 2.0
+        rank_sum_positive += average_rank * sum(label for _, label in ranked[index:end])
+        index = end
+
+    u_statistic = rank_sum_positive - positives * (positives + 1) / 2.0
+    return float(u_statistic / (positives * negatives))
 
 
 def paired_scores(rows: list[dict], key: str, sign: float = 1.0) -> list[tuple[float, float]]:
@@ -235,7 +247,17 @@ def pairwise_accuracy(rows: list[dict], key: str, sign: float = 1.0) -> float:
     if not pairs:
         raise ValueError(f"Cannot compute pairwise accuracy for {key}: no finite complete pairs.")
     wins = [1.0 if human > machine else 0.5 if human == machine else 0.0 for human, machine in pairs]
-    return float(np.mean(wins))
+    return float(sum(wins) / len(wins))
+
+
+def paired_effect_size(rows: list[dict], key: str, sign: float = 1.0) -> float:
+    pairs = paired_scores(rows, key, sign=sign)
+    if len(pairs) < 2:
+        raise ValueError(f"Cannot compute paired effect size for {key}: need at least two pairs.")
+    deltas = [human - machine for human, machine in pairs]
+    mean_delta = sum(deltas) / len(deltas)
+    variance = sum((delta - mean_delta) ** 2 for delta in deltas) / (len(deltas) - 1)
+    return float(mean_delta / (math.sqrt(variance) + 1e-12))
 
 
 def valid_pair_fraction(rows: list[dict], key: str, sign: float = 1.0) -> float:
@@ -250,7 +272,7 @@ def group_mean(rows: list[dict], label: str, key: str) -> float:
     values = [float(row[key]) for row in rows if row["label"] == label and finite_numeric(row.get(key))]
     if not values:
         raise ValueError(f"No finite {key} values for label {label}")
-    return float(np.mean(values))
+    return float(sum(values) / len(values))
 
 
 def num_pairs(rows: list[dict]) -> int:
@@ -346,6 +368,7 @@ def evaluate_prediction_file(path: Path) -> tuple[str, dict]:
         metrics = {
             "auc_human_positive": auc_for(sliced, spec.key, sign=spec.sign),
             "pairwise_accuracy": pairwise_accuracy(sliced, spec.key, sign=spec.sign),
+            "paired_effect_size": paired_effect_size(sliced, spec.key, sign=spec.sign),
             "valid_pair_fraction": valid_pair_fraction(sliced, spec.key, sign=spec.sign),
             "num_pairs": pair_count,
             "proxy_params_B": proxy_params_b(metadata),

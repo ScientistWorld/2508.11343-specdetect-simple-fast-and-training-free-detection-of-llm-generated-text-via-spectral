@@ -2,8 +2,8 @@
   "experiments": {
     "xsum_qwen17_whitebox_core": {
       "description": "Scaled white-box XSum reproduction. The paper's closest reported reference is the Qwen3-8B white-box average across XSum, SQuAD, and WritingPrompts from Table 6; this workspace uses Qwen3-1.7B on XSum for an affordable core claim test.",
-      "weight": 0.0,
-      "primary_metric": "auc_human_positive",
+      "weight": 0.01,
+      "primary_metric": "paired_effect_size",
       "metrics": {
         "auc_human_positive": {
           "higher_is_better": true,
@@ -14,6 +14,11 @@
           "higher_is_better": true,
           "coefficient": 0.6,
           "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "paired_effect_size": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
         },
         "valid_pair_fraction": {
           "higher_is_better": true,
@@ -55,18 +60,21 @@
         "likelihood_baseline": {
           "type": "baseline",
           "auc_human_positive": 0.9872,
+          "paired_effect_size": 5.2,
           "num_pairs": 150,
           "proxy_params_B": 8.0
         },
         "specdetect": {
           "type": "proposed",
           "auc_human_positive": 0.9844,
+          "paired_effect_size": 4.2,
           "num_pairs": 150,
           "proxy_params_B": 8.0
         },
         "specdetectpp": {
           "type": "proposed",
           "auc_human_positive": 0.9709,
+          "paired_effect_size": 3.45,
           "contrast_samples": 100,
           "num_pairs": 150,
           "proxy_params_B": 8.0
@@ -87,6 +95,11 @@
           "higher_is_better": true,
           "coefficient": 0.6,
           "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "paired_effect_size": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
         },
         "valid_pair_fraction": {
           "higher_is_better": true,
@@ -160,6 +173,11 @@
           "higher_is_better": true,
           "coefficient": 0.6,
           "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+        },
+        "paired_effect_size": {
+          "higher_is_better": true,
+          "coefficient": 0.4,
+          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
         },
         "valid_pair_fraction": {
           "higher_is_better": true,

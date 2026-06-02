@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash-pair train/test split; 66 train metrics, 66 test metrics; black-box AUC gaps within 0.001-0.057 by method, white-box diagnostic saturated and weight set to 0."
+notes: "Hash-pair train/test split; 75 train metrics, 75 test metrics; added paired_effect_size primary for saturated white-box slice; validate.py passes."

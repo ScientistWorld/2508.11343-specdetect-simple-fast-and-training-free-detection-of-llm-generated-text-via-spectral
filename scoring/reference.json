@@ -27,18 +27,18 @@
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Mean spectral energy assigned to human-written texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean spectral energy assigned to machine-generated texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
         },
         "num_pairs": {
           "higher_is_better": true,
@@ -108,18 +108,18 @@
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Mean spectral energy assigned to human-written texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean spectral energy assigned to machine-generated texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
         },
         "num_pairs": {
           "higher_is_better": true,
@@ -186,18 +186,18 @@
         },
         "energy_gap": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Class-conditional score separation measured as mean human spectral energy minus mean machine spectral energy."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
         },
         "mean_human_energy": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Mean spectral energy assigned to human-written texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
         },
         "mean_machine_energy": {
           "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Mean spectral energy assigned to machine-generated texts."
+          "coefficient": 0.0,
+          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
         },
         "num_pairs": {
           "higher_is_better": true,

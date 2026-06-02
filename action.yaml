@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Core claim plus is packaged: standard scores refresh from black-box artifacts, reproduce.sh regenerates final runs, and validate.py --compare passes."
+notes: "Final verification passed; method-agnostic docs and scoring coefficients were cleaned, and validate.py --compare passes."

@@ -1,4 +1,4 @@
-"""Reusable evaluation for SpecDetect-style detection outputs.
+"""Reusable evaluation for paired human-vs-machine detection outputs.
 
 The evaluator consumes prediction artifacts written by a method implementation.
 It never regenerates text or recomputes detector scores from raw text.
@@ -17,7 +17,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--predictions",
         nargs="+",
-        default=["outputs/specdetect_qwen_xsum/predictions.jsonl"],
+        default=[
+            "outputs/specdetect_qwen_xsum_blackbox_scaled/predictions.jsonl",
+            "outputs/specdetect_qwen_xsum_blackbox_short/predictions.jsonl",
+        ],
         help="One or more JSONL files written by method implementations.",
     )
     parser.add_argument(

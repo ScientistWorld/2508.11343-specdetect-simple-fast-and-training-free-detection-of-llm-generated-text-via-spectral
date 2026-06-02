@@ -1,10 +1,9 @@
 # Evaluation Targets
 
 Optimize `auc_human_positive` on the black-box XSum experiments while keeping
-the benchmark resource constraints visible. The evaluator also writes
-class-conditional energy diagnostics, including `energy_gap`, but those are not
-listed as formal targets because the paper does not report numeric reference
-values for the gap.
+the benchmark resource constraints visible. The evaluator may write
+method-specific diagnostic fields for supported artifacts, but diagnostics with
+zero coefficients in `reference.json` are not formal optimization targets.
 
 Targets:
 

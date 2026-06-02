@@ -17,4 +17,4 @@
 - Reran both black-box experiments with 100 contrast samples for SpecDetect++, matching the paper's default sampling budget.
 
 ## Stop Justification
-- Completed at milestone `core_claim_plus`. Higher milestones would require additional datasets, source models, and paper baselines beyond the current compute budget.
+- Completed at milestone `core_claim_plus`.

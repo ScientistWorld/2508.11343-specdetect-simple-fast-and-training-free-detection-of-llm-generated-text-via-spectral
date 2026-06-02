@@ -1,19 +1,5 @@
 # Overview
 
-- **Paper ID:** <!-- e.g. 1706.03762 -->
-- **Title:** <!-- e.g. Attention Is All You Need -->
-- **Domain:** <!-- e.g. Computer Vision / Object Detection -->
-- **TL;DR:** <!-- One sentence: what this paper does and why it matters -->
-
-## Short Summary
-
-<!-- 3-5 sentences covering the problem, approach, and main findings -->
-
-## Key Results
-
-<!-- 2-3 bullet points: main findings or numbers in bullet points -->
-# Overview
-
 SpecDetect reframes LLM-generated text detection as signal processing. It uses
 a proxy language model to obtain per-token log probabilities, applies an FFT to
 the centered sequence, and uses total spectral energy as a human-text score.
@@ -29,23 +15,6 @@ sample count for the available compute budget.
 
 ---
 
-# Problem Definition
-
-What problem does this paper address? Write this so that someone with no knowledge of the paper can understand what needs to be solved and how success is measured.
-
-Do NOT describe the paper's method or solution here — only the problem itself. Think about if a future scientist agent try to solve this problem from scratch without knowing what approach the paper took. If you leak the solution, you compromise the benchmark.
-
-## Research Question
-
-<!-- What problem or challenge does this paper tackle? What gap in existing work does it address? -->
-
-## Why It Matters
-
-<!-- Why is this problem important? What would a good solution enable? Make it short -->
-
-## Success Criteria
-
-<!-- What would a successful solution look like? What properties should it have? This is about the goal, not the paper's specific approach. Make it short -->
 # Problem Definition
 
 The task is binary detection of whether a text passage was written by a human
@@ -65,21 +34,6 @@ can convert into AUC metrics.
 
 ---
 
-# Paper's Method
-
-How the paper approaches the problem, i.e. the paper's core contributions.
-
-## Key Contribution
-
-<!-- What is the paper's main contribution? -->
-
-## Approach
-
-<!-- How does the paper solve the problem? Key ideas, architecture, algorithm. -->
-
-## Main Claims
-
-<!-- What are the paper's central claims? Which are primary vs. secondary? -->
 # Method
 
 SpecDetect is a training-free detector that treats a candidate text's token
@@ -101,21 +55,6 @@ and fixed GPU device variables.
 
 ---
 
-# Evaluation
-
-How success is measured. Describe only the metrics, targets, and evaluation procedure — do NOT describe the paper's method or how they achieved these results. Think of this as a general evaluation protocal for other scientists trying to solve the same problem, where they should not see this paper's solution.
-
-## Metrics
-
-<!-- What metrics are used? How are they computed? What does higher/lower mean? -->
-
-## Baselines and Targets
-
-<!-- What performance levels exist as reference points? Include the paper's reported numbers as targets, and any standard baselines. A scientist agent should know what "good" looks like. -->
-
-## Evaluation Protocol
-
-<!-- How should evaluation be run? What data split, what conditions? Any important details about how to compare fairly (e.g., fixed seeds, specific test sets, averaging over runs). -->
 # Evaluation Protocol
 
 The primary metric is ROC AUC with human-written text as the positive class.
@@ -213,12 +152,34 @@ Reported metrics include:
 
 </details>
 
+### Iteration 3: gpt-5.5
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 6m | **GPU**: 0.0h
+- **Jobs**: 3 total (3 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 10:45] - method_runs
+- Implemented the paper's token log-probability spectral-energy detector and sampling z-score extension.
+- Ran the pipeline end-to-end on XSum with local source/proxy models and wrote evaluable JSONL predictions.
+
+### [2026-06-02 11:05] - core_claim
+- Ran a scaled black-box XSum benchmark with distinct source and proxy models.
+- Confirmed the detector separates human and generated text with non-trivial ROC AUC and positive human-minus-machine spectral energy.
+
+### [2026-06-02 11:30] - core_claim_plus
+- Added a short-text black-box stress setting.
+- Reran both black-box experiments with 100 contrast samples for SpecDetect++, matching the paper's default sampling budget.
+
+</details>
+
 
 ---
 
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.

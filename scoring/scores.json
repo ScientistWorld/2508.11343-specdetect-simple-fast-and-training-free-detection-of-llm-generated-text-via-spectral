@@ -16,11 +16,11 @@
           "proxy_params_B": 1.5
         },
         "specdetectpp": {
-          "auc_human_positive": 0.9518666666666666,
+          "auc_human_positive": 0.9541333333333333,
           "mean_human_energy": 3.542524902079788,
           "mean_machine_energy": 2.015942858330545,
           "energy_gap": 1.5265820437492428,
-          "contrast_samples": 50,
+          "contrast_samples": 100,
           "num_pairs": 150,
           "proxy_params_B": 1.5
         }
@@ -42,11 +42,11 @@
           "proxy_params_B": 1.5
         },
         "specdetectpp": {
-          "auc_human_positive": 0.7491555555555556,
+          "auc_human_positive": 0.7644888888888889,
           "mean_human_energy": 4.122308697620959,
           "mean_machine_energy": 3.188327738407672,
           "energy_gap": 0.9339809592132866,
-          "contrast_samples": 20,
+          "contrast_samples": 100,
           "num_pairs": 150,
           "proxy_params_B": 1.5
         }

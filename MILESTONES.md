@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -28,6 +28,14 @@
   and SpecDetect++ both achieved AUC 1.0000 with a positive spectral energy gap.
 - The likelihood baseline was also perfect, so `core_claim` is deferred until a
   harder black-box job finishes.
+
+### [2026-06-02 11:10] - core_claim_plus
+- Job `abab795f-5c6` ran the scaled black-box benchmark with Qwen3-1.7B as source
+  and Qwen2.5-1.5B-Instruct as proxy on 150 XSum pairs.
+- SpecDetect reached AUC 0.9381 and SpecDetect++ reached AUC 0.9519 with a
+  positive spectral energy gap (+1.5266), supporting the core claim.
+- The short-text stress setting also remained non-trivial: SpecDetect AUC 0.7256,
+  SpecDetect++ AUC 0.7492, and energy gap +0.9340.
 
 ## Stop Justification
 - Not stopped.

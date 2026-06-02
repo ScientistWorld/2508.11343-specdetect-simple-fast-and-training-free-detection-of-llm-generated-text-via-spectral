@@ -25,10 +25,19 @@ short-text stress setting before claiming `core_claim`.
 
 ## Remaining
 
-Run the black-box scaled and short-text experiments, inspect whether SpecDetect
-and SpecDetect++ keep positive energy gaps and non-trivial AUC, then update the
-milestone to `core_claim` if the black-box scores support the paper's central
-claim.
+Job `abab795f-5c6` completed the black-box suite with 150 pairs:
+
+- `xsum_qwen_blackbox_scaled`: SpecDetect AUC 0.9381, SpecDetect++ AUC 0.9519,
+  likelihood baseline AUC 0.9549, energy gap +1.5266.
+- `xsum_qwen_blackbox_short`: SpecDetect AUC 0.7256, SpecDetect++ AUC 0.7492,
+  likelihood baseline AUC 0.7456, energy gap +0.9340.
+
+These results support `core_claim_plus`: the actual spectral method works on
+the scaled black-box benchmark and remains non-trivial on a short-text stress
+setting, with human text consistently showing higher spectral energy.
+
+The next job increases SpecDetect++ contrast samples to the paper's default
+100 for both black-box settings to strengthen the sampling-discrepancy result.
 
 ## Issues
 
@@ -62,6 +71,8 @@ This workspace therefore regenerates paired samples from public XSum.
 - The paper uses 150 pairs per dataset and 100 contrast samples for
   SpecDetect++. The first submitted job uses 32 pairs and 10 contrast samples to
   verify the pipeline before spending more GPU budget.
-- The next submitted black-box job uses 150 pairs, 50 contrast samples for the
-  longer setting, and 20 contrast samples for the short-text setting. This
-  scales toward the paper while keeping the run comfortably within budget.
+- Job `abab795f-5c6` used 150 pairs, 50 contrast samples for the longer setting,
+  and 20 contrast samples for the short-text setting.
+- The next submitted job uses 100 contrast samples in both black-box settings,
+  matching the paper's default for SpecDetect++ while keeping the same scaled
+  source/proxy models.

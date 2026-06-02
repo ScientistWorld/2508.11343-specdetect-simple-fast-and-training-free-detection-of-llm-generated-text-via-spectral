@@ -161,8 +161,8 @@
         },
         "specdetectpp": {
           "type": "proposed",
-          "auc_human_positive": 0.8317,
-          "contrast_samples": 10,
+          "auc_human_positive": 0.852,
+          "contrast_samples": 100,
           "num_pairs": 150,
           "proxy_params_B": 6.0
         }

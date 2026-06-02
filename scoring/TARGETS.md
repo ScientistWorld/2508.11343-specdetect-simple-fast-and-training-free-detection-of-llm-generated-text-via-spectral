@@ -56,11 +56,11 @@ average DFT energy than machine text.
 
 Targets:
 
-- `xsum_qwen17_whitebox_core/specdetect/auc_human_positive`
-- `xsum_qwen17_whitebox_core/specdetect/energy_gap`
 - `xsum_qwen_blackbox_scaled/specdetect/auc_human_positive`
 - `xsum_qwen_blackbox_scaled/specdetect/energy_gap`
 - `xsum_qwen_blackbox_scaled/specdetectpp/auc_human_positive`
+- `xsum_qwen_blackbox_scaled/specdetectpp/contrast_samples`
 - `xsum_qwen_blackbox_short/specdetect/auc_human_positive`
 - `xsum_qwen_blackbox_short/specdetect/energy_gap`
 - `xsum_qwen_blackbox_short/specdetectpp/auc_human_positive`
+- `xsum_qwen_blackbox_short/specdetectpp/contrast_samples`

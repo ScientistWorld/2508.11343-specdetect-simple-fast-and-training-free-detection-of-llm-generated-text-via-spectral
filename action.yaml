@@ -30,5 +30,5 @@
 action: submit
 gpus: 1
 test: false
-milestone: method_runs
-notes: "Run scaled black-box SpecDetect suite: Qwen3-1.7B source with Qwen2.5-1.5B-Instruct proxy on 150 XSum pairs, plus a 150-pair short-text stress setting, then merge both into scoring/scores.json."
+milestone: core_claim_plus
+notes: "Rerun the scaled and short black-box XSum SpecDetect suite with the paper-default 100 SpecDetect++ contrast samples, then merge both experiments into scoring/scores.json."

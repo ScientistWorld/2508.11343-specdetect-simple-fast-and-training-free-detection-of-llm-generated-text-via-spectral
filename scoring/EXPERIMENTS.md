@@ -59,24 +59,15 @@ Delete this comment block and fill in your actual experiments below.
 <!-- The experiment headings here should EXACTLY match the experiment-name keys in your scores.json. -->
 # Experiments
 
-## xsum_qwen17_whitebox_core
-
-This experiment checks whether a training-free detector can separate human XSum
-articles from machine continuations generated from the same article prefix. It
-reports a simple likelihood baseline and the two proposed detector variants.
-The key claim is supported only if the proposed scores rank human text above
-machine text and the measured human spectral energy exceeds machine spectral
-energy.
-
 ## xsum_qwen_blackbox_scaled
 
-This experiment checks the same detection task when the model that generates
-machine text differs from the model used for scoring. It is the main scaled
-core-claim benchmark because it avoids giving the detector white-box access to
-the generator.
+This experiment checks whether a detector can separate human XSum articles from
+machine continuations when the text-generation system differs from the scoring
+system. It is the main scaled core-claim benchmark because it avoids granting
+the evaluator direct access to the generator.
 
 ## xsum_qwen_blackbox_short
 
 This experiment repeats the black-box setup with much shorter continuations.
-It is intended to test whether the detector still works when the spectral signal
-has fewer observations, a stress axis emphasized in the paper.
+It is intended to test whether detection still works when each sample contains
+less text, a stress axis emphasized in the paper.

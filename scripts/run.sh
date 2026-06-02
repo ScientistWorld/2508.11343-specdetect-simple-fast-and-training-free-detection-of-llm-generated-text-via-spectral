@@ -20,7 +20,7 @@ export SKIP_EVALUATE=1
 EXPERIMENT_NAME=xsum_qwen_blackbox_scaled \
 PREDICTIONS_PATH=outputs/specdetect_qwen_blackbox_scaled/predictions.jsonl \
 NUM_PAIRS="${NUM_PAIRS:-150}" \
-CONTRAST_SAMPLES="${CONTRAST_SAMPLES:-50}" \
+CONTRAST_SAMPLES="${CONTRAST_SAMPLES:-100}" \
 MAX_NEW_TOKENS="${MAX_NEW_TOKENS:-120}" \
 MAX_SCORE_TOKENS="${MAX_SCORE_TOKENS:-256}" \
 bash scripts/method.sh
@@ -28,7 +28,7 @@ bash scripts/method.sh
 EXPERIMENT_NAME=xsum_qwen_blackbox_short \
 PREDICTIONS_PATH=outputs/specdetect_qwen_blackbox_short/predictions.jsonl \
 NUM_PAIRS="${SHORT_NUM_PAIRS:-150}" \
-CONTRAST_SAMPLES="${SHORT_CONTRAST_SAMPLES:-20}" \
+CONTRAST_SAMPLES="${SHORT_CONTRAST_SAMPLES:-100}" \
 MAX_NEW_TOKENS="${SHORT_MAX_NEW_TOKENS:-30}" \
 MAX_SCORE_TOKENS="${SHORT_MAX_SCORE_TOKENS:-128}" \
 bash scripts/method.sh

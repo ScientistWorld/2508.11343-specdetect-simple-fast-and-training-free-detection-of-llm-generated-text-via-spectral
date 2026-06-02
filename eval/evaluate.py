@@ -9,7 +9,17 @@ from __future__ import annotations
 import argparse
 import json
 import math
+from dataclasses import dataclass
 from pathlib import Path
+
+
+@dataclass(frozen=True)
+class ScoreSpec:
+    name: str
+    key: str
+    sign: float = 1.0
+    include_energy_metrics: bool = False
+    include_contrast_samples: bool = False
 
 
 def parse_args() -> argparse.Namespace:
@@ -18,8 +28,8 @@ def parse_args() -> argparse.Namespace:
         "--predictions",
         nargs="+",
         default=[
-            "outputs/specdetect_qwen_xsum_blackbox_scaled/predictions.jsonl",
-            "outputs/specdetect_qwen_xsum_blackbox_short/predictions.jsonl",
+            "outputs/specdetect_qwen_blackbox_scaled/predictions.jsonl",
+            "outputs/specdetect_qwen_blackbox_short/predictions.jsonl",
         ],
         help="One or more JSONL files written by method implementations.",
     )
@@ -86,6 +96,74 @@ def finite_numeric(value: object) -> bool:
 
 def has_finite_key(rows: list[dict], key: str) -> bool:
     return any(finite_numeric(row.get(key)) for row in rows)
+
+
+def score_specs(metadata: dict, rows: list[dict]) -> list[ScoreSpec]:
+    specs: list[ScoreSpec] = []
+    seen: set[str] = set()
+
+    def add(spec: ScoreSpec) -> None:
+        if spec.name in seen or not has_finite_key(rows, spec.key):
+            return
+        seen.add(spec.name)
+        specs.append(spec)
+
+    add(ScoreSpec("likelihood_baseline", "mean_log_likelihood", sign=-1.0))
+    add(ScoreSpec("specdetect", "specdetect_energy", include_energy_metrics=True))
+    add(
+        ScoreSpec(
+            "specdetectpp",
+            "specdetectpp_z",
+            include_energy_metrics=True,
+            include_contrast_samples=True,
+        )
+    )
+
+    declared = metadata.get("score_fields", {})
+    if isinstance(declared, dict):
+        for method_name, config in sorted(declared.items()):
+            if isinstance(config, str):
+                add(ScoreSpec(str(method_name), config))
+            elif isinstance(config, dict):
+                key = config.get("key") or config.get("field")
+                if key:
+                    add(
+                        ScoreSpec(
+                            str(method_name),
+                            str(key),
+                            sign=float(config.get("sign", 1.0)),
+                        )
+                    )
+
+    method_name = metadata.get("method_name") or metadata.get("method")
+    score_key = metadata.get("score_key") or metadata.get("prediction_score_key")
+    if method_name and score_key:
+        add(
+            ScoreSpec(
+                str(method_name),
+                str(score_key),
+                sign=float(metadata.get("score_sign", 1.0)),
+            )
+        )
+
+    builtin_keys = {"mean_log_likelihood", "specdetect_energy", "specdetectpp_z"}
+    reserved_keys = {"kind", "id", "label", "text", "num_tokens"}
+    candidate_keys = set().union(*(row.keys() for row in rows))
+    for key in sorted(candidate_keys):
+        if key in builtin_keys or key in reserved_keys:
+            continue
+        if not key.endswith(("_score", "_energy", "_z")):
+            continue
+        if not has_finite_key(rows, key):
+            continue
+        name = key
+        for suffix in ("_detector_score", "_score", "_energy", "_z"):
+            if name.endswith(suffix):
+                name = name[: -len(suffix)]
+                break
+        add(ScoreSpec(name, key))
+
+    return specs
 
 
 def paired_scores(rows: list[dict], key: str, sign: float = 1.0) -> list[tuple[float, float]]:
@@ -187,25 +265,21 @@ def main() -> None:
 
         experiment = metadata.get("experiment", "xsum_qwen17_whitebox_core")
 
-        results = {
-            "likelihood_baseline": base_metrics(
-                rows, "mean_log_likelihood", -1.0, metadata
-            )
-        }
-        if has_finite_key(rows, "specdetect_energy"):
-            results["specdetect"] = base_metrics(
-                rows, "specdetect_energy", 1.0, metadata
-            )
-            add_energy_metrics(results["specdetect"], rows)
-        if has_finite_key(rows, "specdetectpp_z"):
-            results["specdetectpp"] = base_metrics(
-                rows, "specdetectpp_z", 1.0, metadata
-            )
-            add_energy_metrics(results["specdetectpp"], rows)
-            results["specdetectpp"]["contrast_samples"] = int(
-                metadata.get("contrast_samples", 0)
-            )
-        experiments[experiment] = {"results": results}
+        results = {}
+        for spec in score_specs(metadata, rows):
+            results[spec.name] = base_metrics(rows, spec.key, spec.sign, metadata)
+            if spec.include_energy_metrics:
+                add_energy_metrics(results[spec.name], rows)
+            if spec.include_contrast_samples:
+                results[spec.name]["contrast_samples"] = int(
+                    metadata.get("contrast_samples", 0)
+                )
+        if not results:
+            raise ValueError(f"No finite score fields found in {predictions_path}")
+        if experiment in experiments:
+            experiments[experiment]["results"].update(results)
+        else:
+            experiments[experiment] = {"results": results}
 
     output = {"experiments": experiments}
     scores_path = Path(args.scores)

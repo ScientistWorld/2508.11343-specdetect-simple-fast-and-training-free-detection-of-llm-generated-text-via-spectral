@@ -1,12 +1,5 @@
 # Experiments
 
-## xsum_qwen17_whitebox_core
-
-This experiment is a small smoke-test setting where the same local model is
-used to generate and score XSum continuations. It validates that the prediction
-format and evaluator work, but it is not the main target because the setup is
-easier than the black-box benchmark.
-
 ## xsum_qwen_blackbox_scaled
 
 This experiment checks whether a detector can separate human XSum text from

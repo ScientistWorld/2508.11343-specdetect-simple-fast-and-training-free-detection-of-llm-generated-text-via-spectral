@@ -6,4 +6,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed; method-agnostic docs and scoring coefficients were cleaned, and validate.py --compare passes."
+notes: "Final verification passed; evaluator/docs were tightened for method-agnostic gym use and validate.py --compare passes."

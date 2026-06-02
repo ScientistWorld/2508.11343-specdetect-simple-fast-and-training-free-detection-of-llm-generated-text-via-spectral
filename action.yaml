@@ -29,6 +29,6 @@
 
 action: submit
 gpus: 1
-test: true
-milestone: none
-notes: "GPU smoke run for the implemented SpecDetect/SpecDetect++ XSum-Qwen pipeline: generate 32 pairs, score FFT energy plus 10-sample contrastive z-scores, and write scoring/scores.json."
+test: false
+milestone: method_runs
+notes: "Run scaled black-box SpecDetect suite: Qwen3-1.7B source with Qwen2.5-1.5B-Instruct proxy on 150 XSum pairs, plus a 150-pair short-text stress setting, then merge both into scoring/scores.json."

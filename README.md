@@ -69,17 +69,29 @@ experiments use distinct source and proxy models. `scripts/evaluate.sh` reads
 prediction artifacts written by a method and writes `scoring/scores.json`; it
 does not import from `method/` or rerun generation.
 
-Reported metrics include:
+Prediction artifacts are JSONL files with one metadata row and one row per
+scored text. A method may declare score fields in metadata, or expose numeric
+fields whose names end in `_score`, `_energy`, or `_z`. Higher detector scores
+must rank human-written text above machine-generated text unless the metadata
+declares the opposite sign.
+
+General reported metrics include:
 
 - `auc_human_positive`: ROC AUC for the detector score.
-- `mean_human_energy` and `mean_machine_energy`: class-conditional spectral
-  energy means, used to verify the paper's constraint that human text has
-  higher spectral energy.
-- `energy_gap`: `mean_human_energy - mean_machine_energy`.
+- `pairwise_accuracy`: fraction of prompt-matched pairs where the human text is
+  ranked above the machine text.
+- `paired_effect_size`: paired score separation normalized by the standard
+  deviation of pair differences.
+- `valid_pair_fraction`: fraction of complete prompt pairs with finite scores
+  for both classes.
 - `num_pairs`: number of generated human/machine pairs scored.
 - `proxy_params_B`: proxy/source model scale in billions of parameters.
-- `contrast_samples`: number of contrast samples used for SpecDetect++ when
-  applicable.
+- `contrast_samples`: number of auxiliary sampled texts used by methods that
+  perform sampling-based scoring, when applicable.
+
+Method-specific diagnostic fields may also appear in `scores.json`, but they
+are not optimization targets unless `scoring/reference.json` assigns them a
+nonzero coefficient.
 
 ---
 
@@ -243,6 +255,28 @@ Reported metrics include:
 ### Iteration 7: gpt-5.5 (packager)
 - **Milestone**: `core_claim_plus` | **Status**: done
 - **Working time**: 1m | **GPU**: 0.0h
+- **Jobs**: 4 total (4 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-02 10:45] - method_runs
+- Implemented the paper's token log-probability spectral-energy detector and sampling z-score extension.
+- Ran the pipeline end-to-end on XSum with local source/proxy models and wrote evaluable JSONL predictions.
+
+### [2026-06-02 11:05] - core_claim
+- Ran a scaled black-box XSum benchmark with distinct source and proxy models.
+- Confirmed the detector separates human and generated text with non-trivial ROC AUC and positive human-minus-machine spectral energy.
+
+### [2026-06-02 11:30] - core_claim_plus
+- Added a short-text black-box stress setting.
+- Reran both black-box experiments with 100 contrast samples for SpecDetect++, matching the paper's default sampling budget.
+
+</details>
+
+### Iteration 8: gpt-5.5 (verifier)
+- **Milestone**: `core_claim_plus` | **Status**: done
+- **Working time**: 8m | **GPU**: 0.0h
 - **Jobs**: 4 total (4 completed, 0 failed)
 
 <details>

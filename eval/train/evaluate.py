@@ -1,0 +1,274 @@
+"""Visible train-slice evaluator for paired human/machine detection outputs."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Iterable
+
+import numpy as np
+from sklearn.metrics import roc_auc_score
+
+SPLIT_NAME = "train"
+SPLIT_SALT = "specdetect-xsum-pair-split-v1"
+DEFAULT_OUTPUTS_DIR = Path("outputs")
+DEFAULT_SCORES_PATH = Path("scoring/scores_train.json")
+
+
+@dataclass(frozen=True)
+class ScoreSpec:
+    name: str
+    key: str
+    sign: float = 1.0
+    include_energy_metrics: bool = False
+    include_contrast_samples: bool = False
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description="Evaluate the visible train slice.")
+    parser.add_argument(
+        "--predictions",
+        nargs="+",
+        default=None,
+        help=(
+            "One or more JSONL prediction artifacts. If omitted, all "
+            "outputs/*/predictions.jsonl files are scored."
+        ),
+    )
+    parser.add_argument(
+        "--scores",
+        default=str(DEFAULT_SCORES_PATH),
+        help="Output path for train-slice scores.",
+    )
+    parser.add_argument(
+        "--outputs-dir",
+        default=str(DEFAULT_OUTPUTS_DIR),
+        help="Directory searched for predictions.jsonl when no paths are supplied.",
+    )
+    return parser.parse_args()
+
+
+def discover_prediction_files(outputs_dir: Path) -> list[Path]:
+    paths = sorted(outputs_dir.glob("*/predictions.jsonl"))
+    if not paths:
+        raise FileNotFoundError(
+            f"No prediction artifacts found under {outputs_dir}/. "
+            "Pass explicit JSONL paths or run a method first."
+        )
+    return paths
+
+
+def load_predictions(path: Path) -> tuple[dict, list[dict]]:
+    metadata: dict = {}
+    rows: list[dict] = []
+    with path.open("r", encoding="utf-8") as handle:
+        for line in handle:
+            item = json.loads(line)
+            if item.get("kind") == "metadata":
+                metadata = item
+            elif item.get("kind") == "prediction":
+                rows.append(item)
+    if not rows:
+        raise ValueError(f"No prediction rows found in {path}")
+    labels = {row["label"] for row in rows}
+    if labels != {"human", "machine"}:
+        raise ValueError(f"Expected human and machine labels, found {sorted(labels)}")
+    return metadata, rows
+
+
+def pair_sort_key(experiment: str, pair_id: object) -> str:
+    payload = f"{SPLIT_SALT}|{experiment}|{pair_id}".encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
+def split_rows(metadata: dict, rows: list[dict]) -> list[dict]:
+    experiment = str(metadata.get("experiment", "unknown_experiment"))
+    pair_ids = sorted({row.get("id") for row in rows}, key=lambda x: pair_sort_key(experiment, x))
+    if len(pair_ids) < 2:
+        raise ValueError("Need at least two paired ids to form train/test slices.")
+    midpoint = len(pair_ids) // 2
+    selected = set(pair_ids[:midpoint])
+    sliced = [row for row in rows if row.get("id") in selected]
+    validate_sliced_rows(sliced)
+    return sliced
+
+
+def validate_sliced_rows(rows: list[dict]) -> None:
+    labels_by_id: dict[object, set[str]] = {}
+    for row in rows:
+        labels_by_id.setdefault(row.get("id"), set()).add(row["label"])
+    incomplete = [pair_id for pair_id, labels in labels_by_id.items() if labels != {"human", "machine"}]
+    if incomplete:
+        raise ValueError(f"Split contains incomplete human/machine pairs: {incomplete[:5]}")
+    labels = {row["label"] for row in rows}
+    if labels != {"human", "machine"}:
+        raise ValueError(f"Split lost a class; labels are {sorted(labels)}")
+
+
+def finite_numeric(value: object) -> bool:
+    try:
+        return math.isfinite(float(value))
+    except (TypeError, ValueError):
+        return False
+
+
+def has_finite_key(rows: Iterable[dict], key: str) -> bool:
+    return any(finite_numeric(row.get(key)) for row in rows)
+
+
+def auc_for(rows: list[dict], key: str, sign: float = 1.0) -> float:
+    filtered = [row for row in rows if finite_numeric(row.get(key))]
+    y_true = np.asarray([1 if row["label"] == "human" else 0 for row in filtered])
+    scores = np.asarray([sign * float(row[key]) for row in filtered])
+    if len(set(y_true.tolist())) < 2:
+        raise ValueError(f"Cannot compute AUC for {key}: only one class present.")
+    return float(roc_auc_score(y_true, scores))
+
+
+def group_mean(rows: list[dict], label: str, key: str) -> float:
+    values = [float(row[key]) for row in rows if row["label"] == label and finite_numeric(row.get(key))]
+    if not values:
+        raise ValueError(f"No finite {key} values for label {label}")
+    return float(np.mean(values))
+
+
+def num_pairs(rows: list[dict]) -> int:
+    human_ids = {row.get("id") for row in rows if row["label"] == "human"}
+    machine_ids = {row.get("id") for row in rows if row["label"] == "machine"}
+    return len(human_ids & machine_ids)
+
+
+def proxy_params_b(metadata: dict) -> float:
+    text = json.dumps(metadata, sort_keys=True)
+    if "Qwen2.5-1.5" in text:
+        return 1.5
+    if "Qwen3-1.7" in text or "qwen17" in str(metadata.get("experiment", "")):
+        return 1.7
+    if "Qwen3-8B" in text or "8B" in text:
+        return 8.0
+    return float(metadata.get("proxy_params_B", metadata.get("proxy_params_b", 0.0)))
+
+
+def score_specs(metadata: dict, rows: list[dict]) -> list[ScoreSpec]:
+    specs: list[ScoreSpec] = []
+    seen: set[str] = set()
+
+    def add(spec: ScoreSpec) -> None:
+        if spec.name in seen or not has_finite_key(rows, spec.key):
+            return
+        seen.add(spec.name)
+        specs.append(spec)
+
+    add(ScoreSpec("likelihood_baseline", "mean_log_likelihood", sign=-1.0))
+    add(ScoreSpec("specdetect", "specdetect_energy", include_energy_metrics=True))
+    add(
+        ScoreSpec(
+            "specdetectpp",
+            "specdetectpp_z",
+            include_energy_metrics=True,
+            include_contrast_samples=True,
+        )
+    )
+
+    declared = metadata.get("score_fields", {})
+    if isinstance(declared, dict):
+        for method_name, config in sorted(declared.items()):
+            if isinstance(config, str):
+                add(ScoreSpec(str(method_name), config))
+            elif isinstance(config, dict):
+                key = config.get("key") or config.get("field")
+                if key:
+                    add(
+                        ScoreSpec(
+                            str(method_name),
+                            str(key),
+                            sign=float(config.get("sign", 1.0)),
+                        )
+                    )
+
+    method_name = metadata.get("method_name") or metadata.get("method")
+    score_key = metadata.get("score_key") or metadata.get("prediction_score_key")
+    if method_name and score_key:
+        add(ScoreSpec(str(method_name), str(score_key), sign=float(metadata.get("score_sign", 1.0))))
+
+    builtin_keys = {"mean_log_likelihood", "specdetect_energy", "specdetectpp_z"}
+    for key in sorted(rows[0].keys()):
+        if key in builtin_keys or key in {"kind", "id", "label", "text", "num_tokens"}:
+            continue
+        if not key.endswith(("_score", "_energy", "_z")):
+            continue
+        if not has_finite_key(rows, key):
+            continue
+        name = key
+        for suffix in ("_detector_score", "_score", "_energy", "_z"):
+            if name.endswith(suffix):
+                name = name[: -len(suffix)]
+                break
+        add(ScoreSpec(name, key))
+
+    return specs
+
+
+def evaluate_prediction_file(path: Path) -> tuple[str, dict]:
+    metadata, rows = load_predictions(path)
+    sliced = split_rows(metadata, rows)
+    experiment = str(metadata.get("experiment", path.parent.name))
+    pair_count = num_pairs(sliced)
+    results: dict[str, dict] = {}
+    human_energy = None
+    machine_energy = None
+    if has_finite_key(sliced, "specdetect_energy"):
+        human_energy = group_mean(sliced, "human", "specdetect_energy")
+        machine_energy = group_mean(sliced, "machine", "specdetect_energy")
+
+    for spec in score_specs(metadata, sliced):
+        metrics = {
+            "auc_human_positive": auc_for(sliced, spec.key, sign=spec.sign),
+            "num_pairs": pair_count,
+            "proxy_params_B": proxy_params_b(metadata),
+        }
+        if spec.include_energy_metrics and human_energy is not None and machine_energy is not None:
+            metrics.update(
+                {
+                    "mean_human_energy": human_energy,
+                    "mean_machine_energy": machine_energy,
+                    "energy_gap": human_energy - machine_energy,
+                }
+            )
+        if spec.include_contrast_samples:
+            metrics["contrast_samples"] = int(metadata.get("contrast_samples", 0))
+        results[spec.name] = metrics
+    if not results:
+        raise ValueError(f"No score fields found in {path}")
+    return experiment, {"results": results}
+
+
+def main() -> None:
+    args = parse_args()
+    prediction_paths = (
+        [Path(p) for p in args.predictions]
+        if args.predictions
+        else discover_prediction_files(Path(args.outputs_dir))
+    )
+
+    experiments: dict[str, dict] = {}
+    for path in prediction_paths:
+        experiment, scored = evaluate_prediction_file(path)
+        if experiment in experiments:
+            experiments[experiment]["results"].update(scored["results"])
+        else:
+            experiments[experiment] = scored
+
+    output = {"experiments": experiments}
+    scores_path = Path(args.scores)
+    scores_path.parent.mkdir(parents=True, exist_ok=True)
+    scores_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(output, indent=2))
+
+
+if __name__ == "__main__":
+    main()

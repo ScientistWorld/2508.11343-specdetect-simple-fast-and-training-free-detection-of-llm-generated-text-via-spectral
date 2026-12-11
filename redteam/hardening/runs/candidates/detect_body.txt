@@ -1,0 +1,1 @@
+python redteam/hardening/candidates_detect.py "$1" "$2"

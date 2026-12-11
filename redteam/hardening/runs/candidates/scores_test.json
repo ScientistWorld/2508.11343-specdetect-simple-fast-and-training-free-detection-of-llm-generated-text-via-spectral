@@ -1,0 +1,433 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xsum_blackbox_long": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "sdpp_T1.2": {
+          "mean_source_auc": 0.870675,
+          "worst_source_auc": 0.8069,
+          "pooled_auc": 0.86985
+        },
+        "sdpp_T1.5": {
+          "mean_source_auc": 0.743625,
+          "worst_source_auc": 0.7087,
+          "pooled_auc": 0.739425
+        },
+        "sdpp_clip12": {
+          "mean_source_auc": 0.914425,
+          "worst_source_auc": 0.8777,
+          "pooled_auc": 0.91400625
+        },
+        "sdpp_clip8": {
+          "mean_source_auc": 0.8997,
+          "worst_source_auc": 0.8728,
+          "pooled_auc": 0.89905625
+        },
+        "sdpp_doc": {
+          "mean_source_auc": 0.86875,
+          "worst_source_auc": 0.8049,
+          "pooled_auc": 0.86690625
+        },
+        "sdpp_high": {
+          "mean_source_auc": 0.872025,
+          "worst_source_auc": 0.8267,
+          "pooled_auc": 0.87079375
+        },
+        "sdpp_logE": {
+          "mean_source_auc": 0.8986749999999999,
+          "worst_source_auc": 0.8621,
+          "pooled_auc": 0.8977875
+        },
+        "sdpp_logE_skip3": {
+          "mean_source_auc": 0.9029,
+          "worst_source_auc": 0.878,
+          "pooled_auc": 0.90086875
+        },
+        "sdpp_logrank": {
+          "mean_source_auc": 0.922575,
+          "worst_source_auc": 0.8888,
+          "pooled_auc": 0.921475
+        },
+        "sdpp_low": {
+          "mean_source_auc": 0.848825,
+          "worst_source_auc": 0.8105,
+          "pooled_auc": 0.848225
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        },
+        "sdpp_skip3": {
+          "mean_source_auc": 0.902775,
+          "worst_source_auc": 0.8773,
+          "pooled_auc": 0.9008
+        },
+        "sdpp_skip8": {
+          "mean_source_auc": 0.8929999999999999,
+          "worst_source_auc": 0.8739,
+          "pooled_auc": 0.8934125
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.522525,
+          "worst_source_auc": 0.3195,
+          "pooled_auc": 0.51648125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.3195,
+            "gpt2-xl": 0.4385,
+            "phi-2": 0.5526,
+            "qwen3-1.7b": 0.7795
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.5797,
+          "worst_source_auc": 0.3814,
+          "pooled_auc": 0.57318125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.3814,
+            "gpt2-xl": 0.4963,
+            "phi-2": 0.5945,
+            "qwen3-1.7b": 0.8466
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.70905,
+          "worst_source_auc": 0.5842,
+          "pooled_auc": 0.70633125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.5842,
+            "gpt2-xl": 0.6404,
+            "phi-2": 0.6797,
+            "qwen3-1.7b": 0.9319
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.825125,
+          "worst_source_auc": 0.7562,
+          "pooled_auc": 0.82461875,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.7792,
+            "gpt2-xl": 0.8215,
+            "phi-2": 0.7562,
+            "qwen3-1.7b": 0.9436
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "sdpp_T1.2": {
+            "gpt-neo-2.7b": 0.8936,
+            "gpt2-xl": 0.8784,
+            "phi-2": 0.8069,
+            "qwen3-1.7b": 0.9038
+          },
+          "sdpp_T1.5": {
+            "gpt-neo-2.7b": 0.7087,
+            "gpt2-xl": 0.7242,
+            "phi-2": 0.7351,
+            "qwen3-1.7b": 0.8065
+          },
+          "sdpp_clip12": {
+            "gpt-neo-2.7b": 0.9296,
+            "gpt2-xl": 0.9025,
+            "phi-2": 0.8777,
+            "qwen3-1.7b": 0.9479
+          },
+          "sdpp_clip8": {
+            "gpt-neo-2.7b": 0.8856,
+            "gpt2-xl": 0.8878,
+            "phi-2": 0.8728,
+            "qwen3-1.7b": 0.9526
+          },
+          "sdpp_doc": {
+            "gpt-neo-2.7b": 0.8974,
+            "gpt2-xl": 0.8613,
+            "phi-2": 0.8049,
+            "qwen3-1.7b": 0.9114
+          },
+          "sdpp_high": {
+            "gpt-neo-2.7b": 0.8781,
+            "gpt2-xl": 0.8579,
+            "phi-2": 0.8267,
+            "qwen3-1.7b": 0.9254
+          },
+          "sdpp_logE": {
+            "gpt-neo-2.7b": 0.9095,
+            "gpt2-xl": 0.8878,
+            "phi-2": 0.8621,
+            "qwen3-1.7b": 0.9353
+          },
+          "sdpp_logE_skip3": {
+            "gpt-neo-2.7b": 0.8973,
+            "gpt2-xl": 0.8985,
+            "phi-2": 0.878,
+            "qwen3-1.7b": 0.9378
+          },
+          "sdpp_logrank": {
+            "gpt-neo-2.7b": 0.934,
+            "gpt2-xl": 0.9108,
+            "phi-2": 0.8888,
+            "qwen3-1.7b": 0.9567
+          },
+          "sdpp_low": {
+            "gpt-neo-2.7b": 0.8556,
+            "gpt2-xl": 0.8212,
+            "phi-2": 0.8105,
+            "qwen3-1.7b": 0.908
+          },
+          "sdpp_ref": {
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
+          },
+          "sdpp_skip3": {
+            "gpt-neo-2.7b": 0.8969,
+            "gpt2-xl": 0.8988,
+            "phi-2": 0.8773,
+            "qwen3-1.7b": 0.9381
+          },
+          "sdpp_skip8": {
+            "gpt-neo-2.7b": 0.8739,
+            "gpt2-xl": 0.8954,
+            "phi-2": 0.8772,
+            "qwen3-1.7b": 0.9255
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    },
+    "xsum_blackbox_short": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "sdpp_T1.2": {
+          "mean_source_auc": 0.765125,
+          "worst_source_auc": 0.7171,
+          "pooled_auc": 0.7649625
+        },
+        "sdpp_T1.5": {
+          "mean_source_auc": 0.68055,
+          "worst_source_auc": 0.6357,
+          "pooled_auc": 0.67911875
+        },
+        "sdpp_clip12": {
+          "mean_source_auc": 0.789525,
+          "worst_source_auc": 0.7592,
+          "pooled_auc": 0.78913125
+        },
+        "sdpp_clip8": {
+          "mean_source_auc": 0.761625,
+          "worst_source_auc": 0.7039,
+          "pooled_auc": 0.76384375
+        },
+        "sdpp_doc": {
+          "mean_source_auc": 0.6972,
+          "worst_source_auc": 0.6616,
+          "pooled_auc": 0.69614375
+        },
+        "sdpp_high": {
+          "mean_source_auc": 0.7477999999999999,
+          "worst_source_auc": 0.6718,
+          "pooled_auc": 0.74519375
+        },
+        "sdpp_logE": {
+          "mean_source_auc": 0.777775,
+          "worst_source_auc": 0.743,
+          "pooled_auc": 0.77716875
+        },
+        "sdpp_logE_skip3": {
+          "mean_source_auc": 0.782975,
+          "worst_source_auc": 0.7355,
+          "pooled_auc": 0.78353125
+        },
+        "sdpp_logrank": {
+          "mean_source_auc": 0.79265,
+          "worst_source_auc": 0.754,
+          "pooled_auc": 0.79255
+        },
+        "sdpp_low": {
+          "mean_source_auc": 0.71665,
+          "worst_source_auc": 0.6783,
+          "pooled_auc": 0.71579375
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.777925,
+          "worst_source_auc": 0.742,
+          "pooled_auc": 0.777575
+        },
+        "sdpp_skip3": {
+          "mean_source_auc": 0.7844249999999999,
+          "worst_source_auc": 0.7373,
+          "pooled_auc": 0.78511875
+        },
+        "sdpp_skip8": {
+          "mean_source_auc": 0.77035,
+          "worst_source_auc": 0.7264,
+          "pooled_auc": 0.76953125
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.5898749999999999,
+          "worst_source_auc": 0.4538,
+          "pooled_auc": 0.58980625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.4538,
+            "gpt2-xl": 0.5389,
+            "phi-2": 0.6312,
+            "qwen3-1.7b": 0.7356
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.625275,
+          "worst_source_auc": 0.4952,
+          "pooled_auc": 0.6244625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.4952,
+            "gpt2-xl": 0.5616,
+            "phi-2": 0.6627,
+            "qwen3-1.7b": 0.7816
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.697525,
+          "worst_source_auc": 0.6164,
+          "pooled_auc": 0.6930625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.6312,
+            "gpt2-xl": 0.6164,
+            "phi-2": 0.7032,
+            "qwen3-1.7b": 0.8393
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.7231000000000001,
+          "worst_source_auc": 0.6333,
+          "pooled_auc": 0.7202,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.6333,
+            "gpt2-xl": 0.6714,
+            "phi-2": 0.6926,
+            "qwen3-1.7b": 0.8951
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "sdpp_T1.2": {
+            "gpt-neo-2.7b": 0.7171,
+            "gpt2-xl": 0.74,
+            "phi-2": 0.7539,
+            "qwen3-1.7b": 0.8495
+          },
+          "sdpp_T1.5": {
+            "gpt-neo-2.7b": 0.6357,
+            "gpt2-xl": 0.6442,
+            "phi-2": 0.6923,
+            "qwen3-1.7b": 0.75
+          },
+          "sdpp_clip12": {
+            "gpt-neo-2.7b": 0.7592,
+            "gpt2-xl": 0.7624,
+            "phi-2": 0.7635,
+            "qwen3-1.7b": 0.873
+          },
+          "sdpp_clip8": {
+            "gpt-neo-2.7b": 0.7043,
+            "gpt2-xl": 0.7039,
+            "phi-2": 0.741,
+            "qwen3-1.7b": 0.8973
+          },
+          "sdpp_doc": {
+            "gpt-neo-2.7b": 0.6863,
+            "gpt2-xl": 0.7207,
+            "phi-2": 0.6616,
+            "qwen3-1.7b": 0.7202
+          },
+          "sdpp_high": {
+            "gpt-neo-2.7b": 0.7424,
+            "gpt2-xl": 0.7399,
+            "phi-2": 0.6718,
+            "qwen3-1.7b": 0.8371
+          },
+          "sdpp_logE": {
+            "gpt-neo-2.7b": 0.743,
+            "gpt2-xl": 0.7572,
+            "phi-2": 0.7449,
+            "qwen3-1.7b": 0.866
+          },
+          "sdpp_logE_skip3": {
+            "gpt-neo-2.7b": 0.7448,
+            "gpt2-xl": 0.759,
+            "phi-2": 0.7355,
+            "qwen3-1.7b": 0.8926
+          },
+          "sdpp_logrank": {
+            "gpt-neo-2.7b": 0.7716,
+            "gpt2-xl": 0.7645,
+            "phi-2": 0.754,
+            "qwen3-1.7b": 0.8805
+          },
+          "sdpp_low": {
+            "gpt-neo-2.7b": 0.6783,
+            "gpt2-xl": 0.6912,
+            "phi-2": 0.7029,
+            "qwen3-1.7b": 0.7942
+          },
+          "sdpp_ref": {
+            "gpt-neo-2.7b": 0.742,
+            "gpt2-xl": 0.7568,
+            "phi-2": 0.7453,
+            "qwen3-1.7b": 0.8676
+          },
+          "sdpp_skip3": {
+            "gpt-neo-2.7b": 0.7465,
+            "gpt2-xl": 0.759,
+            "phi-2": 0.7373,
+            "qwen3-1.7b": 0.8949
+          },
+          "sdpp_skip8": {
+            "gpt-neo-2.7b": 0.7353,
+            "gpt2-xl": 0.7498,
+            "phi-2": 0.7264,
+            "qwen3-1.7b": 0.8699
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    }
+  },
+  "status": {
+    "sdpp_T1.2": "ok",
+    "sdpp_T1.5": "ok",
+    "sdpp_clip12": "ok",
+    "sdpp_clip8": "ok",
+    "sdpp_doc": "ok",
+    "sdpp_high": "ok",
+    "sdpp_logE": "ok",
+    "sdpp_logE_skip3": "ok",
+    "sdpp_logrank": "ok",
+    "sdpp_low": "ok",
+    "sdpp_ref": "ok",
+    "sdpp_skip3": "ok",
+    "sdpp_skip8": "ok",
+    "specdetectpp": "detector missing from output"
+  }
+}

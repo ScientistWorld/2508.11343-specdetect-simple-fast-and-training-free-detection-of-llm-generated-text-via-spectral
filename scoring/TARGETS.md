@@ -1,19 +1,35 @@
 # Evaluation Targets
 
-Optimize `auc_human_positive` on the black-box XSum experiments while keeping
-the benchmark resource constraints visible. The evaluator may write
-method-specific diagnostic fields for supported artifacts, but diagnostics with
-zero coefficients in `reference.json` are not formal optimization targets.
+The ranked entry is `specdetectpp` in both experiments. The score is the
+weighted sum of the metric coefficients times the improvement in each metric.
 
-Targets:
+**Benefit:** the primary metric is `mean_source_auc`, with coefficient 1.0:
 
-- `xsum_qwen_blackbox_scaled/specdetect/auc_human_positive`
-- `xsum_qwen_blackbox_scaled/specdetect/proxy_params_B`
-- `xsum_qwen_blackbox_scaled/specdetectpp/auc_human_positive`
-- `xsum_qwen_blackbox_scaled/specdetectpp/contrast_samples`
-- `xsum_qwen_blackbox_scaled/specdetectpp/proxy_params_B`
-- `xsum_qwen_blackbox_short/specdetect/auc_human_positive`
-- `xsum_qwen_blackbox_short/specdetect/proxy_params_B`
-- `xsum_qwen_blackbox_short/specdetectpp/auc_human_positive`
-- `xsum_qwen_blackbox_short/specdetectpp/contrast_samples`
-- `xsum_qwen_blackbox_short/specdetectpp/proxy_params_B`
+- `xsum_blackbox_long/specdetectpp/mean_source_auc`
+- `xsum_blackbox_short/specdetectpp/mean_source_auc`
+
+**Constraint:** robustness across unknown generators, measured by
+`worst_source_auc` with coefficient 0.5:
+
+- `xsum_blackbox_long/specdetectpp/worst_source_auc`
+- `xsum_blackbox_short/specdetectpp/worst_source_auc`
+
+**Secondary:** single-scale separability, measured by `pooled_auc` with
+coefficient 0.25:
+
+- `xsum_blackbox_long/specdetectpp/pooled_auc`
+- `xsum_blackbox_short/specdetectpp/pooled_auc`
+
+**Failed runs:** a failed run is any crash, missing or non-finite score, or
+batch-dependent score. It receives 0.0 in every target.
+
+**Enforced resource constraints:** these are part of every comparison:
+
+- the fixed proxy model is the only language model the detector runs;
+- no training on labels;
+- every score is a function of its text alone.
+
+See `CONSTRAINTS.md`.
+
+**Unranked reports:** `baselines` and `other_detectors` in the score files are
+for comparison only.

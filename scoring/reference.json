@@ -1,5 +1,5 @@
 {
-  "_note": "Scaled reproduction. Paper: GPT-J-6B proxy, 12 generators, XSum/WritingPrompts/Reddit, 150 prompt-paired texts per set. Gym: fixed Qwen2.5-1.5B-Instruct proxy; XSum only; machine text from open 1.5-2.7B generators sampled with the paper's generation protocol (the hidden test adds generators that are not in the train split); continuation-only texts, one per article. The paper's numbers are kept for context and are not on this gym's scale; entries whose key starts with '_' are further paper numbers that are not the closest analogue of the experiment.",
+  "_note": "Scaled black-box reproduction. Paper: GPT-J-6B proxy, 12 generators, XSum/WritingPrompts/Reddit, 150 prompt-paired texts per set. Gym: fixed Qwen2.5-1.5B-Instruct proxy; XSum only; machine continuations from four open 1.3-2.8B generators per split (the hidden test uses two generators that are not in the train split), sampled with the paper's generation protocol (30-token prompt, transformers default sampling T=1/top-k 50, 100-200 tokens); continuation-only texts, one per article, human/machine matched within each generator group on length and type-token ratio. Only the 'specdetectpp' entry is ranked. The paper's numbers are kept for context and are not on this gym's scale; '_'-prefixed entries are paper numbers for detectors that are not ranked here or are not the closest analogue of the experiment.",
   "_paper_results_not_scored": {
     "whitebox_table6_qwen3_8b_avg_xsum_squad_writing": {
       "likelihood": 0.9872,
@@ -10,7 +10,7 @@
   },
   "experiments": {
     "xsum_blackbox_long": {
-      "description": "Black-box detection of machine continuations of XSum news articles (about 60-130 words of continuation, prompt removed), generators unknown to the detector, fixed proxy scoring model. Paper analogue: black-box Table 1 (average AUC over 12 generators and 3 datasets).",
+      "description": "Black-box detection of machine continuations of XSum news articles (60-160 words of continuation, prompt removed; four generator groups, human and machine texts matched in length and lexical diversity), generators unknown to the detector, fixed proxy scoring model. Paper analogue: black-box Table 1 (average AUC over 12 generators and 3 datasets).",
       "weight": 0.6,
       "primary_metric": "mean_source_auc",
       "metrics": {
@@ -31,17 +31,17 @@
         }
       },
       "results": {
-        "likelihood_baseline": {
-          "type": "baseline",
-          "mean_source_auc": 0.7596
-        },
-        "specdetect": {
-          "type": "proposed",
-          "mean_source_auc": 0.8875
-        },
         "specdetectpp": {
           "type": "proposed",
           "mean_source_auc": 0.9259
+        },
+        "_paper_specdetect_table1_avg": {
+          "type": "proposed",
+          "mean_source_auc": 0.8875
+        },
+        "_paper_likelihood_table1_avg": {
+          "type": "baseline",
+          "mean_source_auc": 0.7596
         },
         "_paper_fast_detectgpt_table1_avg": {
           "type": "baseline",
@@ -75,13 +75,13 @@
         }
       },
       "results": {
-        "specdetect": {
-          "type": "proposed",
-          "mean_source_auc": 0.5937
-        },
         "specdetectpp": {
           "type": "proposed",
           "mean_source_auc": 0.6276
+        },
+        "_paper_specdetect_table11_xsum_60_words": {
+          "type": "proposed",
+          "mean_source_auc": 0.5937
         },
         "_paper_fast_detectgpt_table11_xsum_60_words": {
           "type": "baseline",

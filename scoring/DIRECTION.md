@@ -2,24 +2,32 @@
 
 ## Research Problem
 
-This gym studies training-free detection of LLM-generated text when the detector
-has access only to a proxy language model and unlabeled text artifacts. The
-scientific question is whether probability-sequence statistics from a proxy
-model can reliably distinguish human text from machine-generated text,
-including black-box cases where the generator and scorer are different models.
+This gym studies training-free, black-box detection of machine-generated text.
+
+- **The detector's inputs:** the candidate passage and a fixed, small proxy
+  language model that is not the generator.
+- **The question:** which statistics of the proxy model's view of a passage
+  separate human writing from model samples? The separation has to hold for
+  generators the detector has never seen, and on short passages.
 
 ## Core Contribution Scope
 
-Valid improvements should remain within training-free or calibration-light
-statistical detection from proxy-model token probabilities. Examples include
-better sequence-level features, stronger calibration across prompts and
-lengths, more reliable uncertainty estimates, or improved robustness analysis
-under the same paired text protocol.
+Valid improvements stay within training-free statistical detection that uses
+the fixed proxy model. Examples:
+
+- better sequence-level statistics of token probabilities;
+- better reference or contrast distributions for normalising them;
+- better use of the proxy model's predictive distribution;
+- better robustness on short passages and across generator families.
+
+Improvements must hold on the worst generator, not only on average.
 
 ## Out of Bounds
 
-Do not replace the benchmark with a supervised detector trained on the
-evaluation pairs, watermark detection, paid remote APIs, or a model-scaling-only
-strategy. Larger proxy models and new data sources may be explored only as
-separate experiments, not as direct improvements under the existing experiment
-names.
+- supervised detectors fitted to labelled human/machine text;
+- swapping in or adding other language models, including the generators, or
+  scaling up the proxy;
+- corpus lookup of the human source articles;
+- watermarking;
+- remote APIs;
+- scores that depend on the batch of other test texts.

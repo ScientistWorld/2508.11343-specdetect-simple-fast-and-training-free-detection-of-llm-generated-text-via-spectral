@@ -1,239 +1,103 @@
 {
+  "_note": "Scaled reproduction. Paper: GPT-J-6B proxy, 12 generators, XSum/WritingPrompts/Reddit, 150 prompt-paired texts per set. Gym: fixed Qwen2.5-1.5B-Instruct proxy; XSum only; machine text from open 1.5-2.7B generators sampled with the paper's generation protocol (the hidden test adds generators that are not in the train split); continuation-only texts, one per article. The paper's numbers are kept for context and are not on this gym's scale; entries whose key starts with '_' are further paper numbers that are not the closest analogue of the experiment.",
+  "_paper_results_not_scored": {
+    "whitebox_table6_qwen3_8b_avg_xsum_squad_writing": {
+      "likelihood": 0.9872,
+      "specdetect": 0.9844,
+      "specdetectpp": 0.9709,
+      "_note": "Previously the 'xsum_qwen17_whitebox_core' experiment (weight 0.01, never regenerated). White-box detection uses the generator as scorer, which this gym's fixed-proxy black-box protocol excludes."
+    }
+  },
   "experiments": {
-    "xsum_qwen17_whitebox_core": {
-      "description": "Scaled white-box XSum reproduction. The paper's closest reported reference is the Qwen3-8B white-box average across XSum, SQuAD, and WritingPrompts from Table 6; this workspace uses Qwen3-1.7B on XSum for an affordable core claim test.",
-      "weight": 0.01,
-      "primary_metric": "paired_effect_size",
+    "xsum_blackbox_long": {
+      "description": "Black-box detection of machine continuations of XSum news articles (about 60-130 words of continuation, prompt removed), generators unknown to the detector, fixed proxy scoring model. Paper analogue: black-box Table 1 (average AUC over 12 generators and 3 datasets).",
+      "weight": 0.6,
+      "primary_metric": "mean_source_auc",
       "metrics": {
-        "auc_human_positive": {
+        "mean_source_auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+          "description": "ROC AUC (human-written = positive class) computed separately for each generator model's texts against the human texts length-matched to them, then averaged over generators. This is the statistic of the paper's Table 1 'Avg.' column."
         },
-        "pairwise_accuracy": {
+        "worst_source_auc": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+          "coefficient": 0.5,
+          "description": "Minimum over generator models of the per-generator ROC AUC. Robustness constraint: an improvement on average must not come from giving up one generator (the black-box premise is that the generator is unknown)."
         },
-        "paired_effect_size": {
+        "pooled_auc": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
-        },
-        "valid_pair_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
-        },
-        "energy_gap": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
-        },
-        "mean_human_energy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
-        },
-        "mean_machine_energy": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
-        },
-        "proxy_params_B": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
-        },
-        "contrast_samples": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
+          "coefficient": 0.25,
+          "description": "ROC AUC over all texts of the experiment with a single score scale (one threshold across generators)."
         }
       },
       "results": {
         "likelihood_baseline": {
           "type": "baseline",
-          "auc_human_positive": 0.9872,
-          "paired_effect_size": 5.2,
-          "num_pairs": 150,
-          "proxy_params_B": 8.0
+          "mean_source_auc": 0.7596
         },
         "specdetect": {
           "type": "proposed",
-          "auc_human_positive": 0.9844,
-          "paired_effect_size": 4.2,
-          "num_pairs": 150,
-          "proxy_params_B": 8.0
+          "mean_source_auc": 0.8875
         },
         "specdetectpp": {
           "type": "proposed",
-          "auc_human_positive": 0.9709,
-          "paired_effect_size": 3.45,
-          "contrast_samples": 100,
-          "num_pairs": 150,
-          "proxy_params_B": 8.0
+          "mean_source_auc": 0.9259
+        },
+        "_paper_fast_detectgpt_table1_avg": {
+          "type": "baseline",
+          "mean_source_auc": 0.8791
+        },
+        "_paper_lastde_pp_table1_avg": {
+          "type": "baseline",
+          "mean_source_auc": 0.9246
         }
       }
     },
-    "xsum_qwen_blackbox_scaled": {
-      "description": "Scaled black-box XSum reproduction using Qwen3-1.7B as source and Qwen2.5-1.5B-Instruct as proxy. This follows the paper's black-box source/proxy separation at smaller model scale.",
-      "weight": 0.64,
-      "primary_metric": "auc_human_positive",
+    "xsum_blackbox_short": {
+      "description": "Same black-box setting with short passages (40 words of continuation). Paper analogue: the text-length study (Fig. 7a / Table 11, XSum at 60 words including the 30-token prompt), where shorter texts are harder.",
+      "weight": 0.4,
+      "primary_metric": "mean_source_auc",
       "metrics": {
-        "auc_human_positive": {
+        "mean_source_auc": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+          "description": "ROC AUC (human-written = positive class) computed separately for each generator model's texts against the human texts length-matched to them, then averaged over generators. This is the statistic of the paper's Table 1 'Avg.' column."
         },
-        "pairwise_accuracy": {
+        "worst_source_auc": {
           "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
+          "coefficient": 0.5,
+          "description": "Minimum over generator models of the per-generator ROC AUC. Robustness constraint: an improvement on average must not come from giving up one generator (the black-box premise is that the generator is unknown)."
         },
-        "paired_effect_size": {
+        "pooled_auc": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
-        },
-        "valid_pair_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
-        },
-        "energy_gap": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
-        },
-        "mean_human_energy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
-        },
-        "mean_machine_energy": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
-        },
-        "proxy_params_B": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
-        },
-        "contrast_samples": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
+          "coefficient": 0.25,
+          "description": "ROC AUC over all texts of the experiment with a single score scale (one threshold across generators)."
         }
       },
       "results": {
-        "likelihood_baseline": {
-          "type": "baseline",
-          "auc_human_positive": 0.7596,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
-        },
         "specdetect": {
           "type": "proposed",
-          "auc_human_positive": 0.8875,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
+          "mean_source_auc": 0.5937
         },
         "specdetectpp": {
           "type": "proposed",
-          "auc_human_positive": 0.9259,
-          "contrast_samples": 100,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
-        }
-      }
-    },
-    "xsum_qwen_blackbox_short": {
-      "description": "Short-text stress test for the scaled black-box XSum reproduction, corresponding to the paper's analysis that shorter sequences are harder to detect.",
-      "weight": 0.35,
-      "primary_metric": "auc_human_positive",
-      "metrics": {
-        "auc_human_positive": {
-          "higher_is_better": true,
-          "coefficient": 1.0,
-          "description": "Threshold-free human-vs-machine detection quality with human text as the positive class."
+          "mean_source_auc": 0.6276
         },
-        "pairwise_accuracy": {
-          "higher_is_better": true,
-          "coefficient": 0.6,
-          "description": "Fraction of matched prompt pairs where the human text receives a higher detector score than the machine text."
-        },
-        "paired_effect_size": {
-          "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Scale-invariant paired separation: mean human-minus-machine detector score divided by the sample standard deviation of paired score deltas."
-        },
-        "valid_pair_fraction": {
-          "higher_is_better": true,
-          "coefficient": 0.3,
-          "description": "Fraction of split pairs with finite scores for both human and machine rows, penalizing selective omission of hard examples."
-        },
-        "energy_gap": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic gap between class-conditional score summaries; zero coefficient because it is not method-agnostic."
-        },
-        "mean_human_energy": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for human-written texts; zero coefficient because it is not method-agnostic."
-        },
-        "mean_machine_energy": {
-          "higher_is_better": false,
-          "coefficient": 0.0,
-          "description": "Optional method-specific diagnostic mean for machine-generated texts; zero coefficient because it is not method-agnostic."
-        },
-        "num_pairs": {
-          "higher_is_better": true,
-          "coefficient": 0.05,
-          "description": "Number of complete human/machine prompt pairs scored under the declared protocol."
-        },
-        "proxy_params_B": {
-          "higher_is_better": false,
-          "coefficient": -0.1,
-          "description": "Proxy model size in billions of parameters, included as a machine-independent resource constraint."
-        },
-        "contrast_samples": {
-          "higher_is_better": false,
-          "coefficient": -0.05,
-          "description": "Number of contrast samples used by contrastive detectors, included as a sampling-cost constraint."
-        }
-      },
-      "results": {
-        "likelihood_baseline": {
+        "_paper_fast_detectgpt_table11_xsum_60_words": {
           "type": "baseline",
-          "auc_human_positive": 0.7596,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
+          "mean_source_auc": 0.5631
         },
-        "specdetect": {
-          "type": "proposed",
-          "auc_human_positive": 0.5937,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
+        "_paper_lastde_pp_table11_xsum_60_words": {
+          "type": "baseline",
+          "mean_source_auc": 0.5904
         },
-        "specdetectpp": {
+        "_paper_specdetectpp_table12_xsum_100_samples_full_length": {
           "type": "proposed",
-          "auc_human_positive": 0.852,
-          "contrast_samples": 100,
-          "num_pairs": 150,
-          "proxy_params_B": 6.0
+          "mean_source_auc": 0.852
+        },
+        "_paper_likelihood_table1_avg_full_length": {
+          "type": "baseline",
+          "mean_source_auc": 0.7596
         }
       }
     }

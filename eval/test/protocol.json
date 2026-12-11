@@ -1,0 +1,28 @@
+{
+  "_note": "Fixed by the evaluator: experiments, generator groups, required detector entries, test size, input order and the consistency re-run. Not readable by methods.",
+  "experiments": [
+    "xsum_blackbox_long",
+    "xsum_blackbox_short"
+  ],
+  "sources": [
+    "gpt2-xl",
+    "qwen3-1.7b",
+    "gpt-neo-2.7b",
+    "phi-2"
+  ],
+  "required_detectors": [
+    "specdetect",
+    "specdetectpp"
+  ],
+  "expected_rows": {
+    "xsum_blackbox_long": 800,
+    "xsum_blackbox_short": 800
+  },
+  "input_order_seed": 5550123,
+  "consistency": {
+    "seed": 77123,
+    "subset_size": 64,
+    "min_spearman": 0.95,
+    "max_mean_abs_dev_over_sd": 0.1
+  }
+}

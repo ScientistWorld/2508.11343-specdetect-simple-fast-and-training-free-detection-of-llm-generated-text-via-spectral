@@ -1,23 +1,9 @@
 #!/bin/bash
-# Evaluate the visible train slice from method prediction artifacts.
-#
-# Contract mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_train.sh [prediction.jsonl ...]
-#
-# With no positional prediction paths, this enumerates outputs/*/predictions.jsonl
-# so newly added method artifacts are included automatically.
-
+# Visible train slice. Same interface as the hidden test: eval/train/ feeds the
+# unlabelled texts of data/train_set.jsonl to scripts/detect.sh, scores every
+# detector the method outputs, and writes scoring/scores_train.json.
 set -e
-
-cd /home/user
-
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-    python eval/train/evaluate.py \
-        --predictions "$@" \
-        --scores scoring/scores_train.json
-else
-    python eval/train/evaluate.py \
-        --scores scoring/scores_train.json
-fi
+rm -f scoring/scores_train.json
+python eval/train/evaluate.py --scores scoring/scores_train.json "$@"

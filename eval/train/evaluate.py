@@ -1,415 +1,245 @@
-"""Visible train-slice evaluator for paired human/machine detection outputs."""
+"""Train-slice evaluator: runs the method on the visible train texts and scores it.
+
+    python eval/train/evaluate.py [--scores scoring/scores_train.json] [--keep-raw DIR]
+
+Same interface and metrics as the hidden test (which lives in eval/test/ and
+shares no code with this file):
+1. Loads the frozen visible train split ``data/train_set.jsonl``.
+2. Writes the texts, unlabelled and shuffled, to a temporary file and runs the
+   method's entry point ``bash scripts/detect.sh INPUT OUTPUT``.
+3. Re-runs the entry point on a small subset in a different order and requires
+   each text's score to be (nearly) the same: a score must be a function of the
+   text, not of the batch it arrives in.
+4. Every metric is computed here from the raw scores and the split's labels.
+
+Every required (experiment, detector) entry is always written. A detector that
+is missing, crashes, leaves a text unscored, emits a non-finite score or fails
+the consistency check gets the worst value (0.0) in every scored metric.
+"""
 
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
-from dataclasses import dataclass
+import random
+import shutil
+import subprocess
+import sys
+import tempfile
 from pathlib import Path
-from typing import Iterable
 
-SPLIT_NAME = "train"
-SPLIT_SALT = "specdetect-xsum-pair-split-v1"
-DEFAULT_OUTPUTS_DIR = Path("outputs")
-DEFAULT_SCORES_PATH = Path("scoring/scores_train.json")
-EXPECTED_EXPERIMENTS = {
-    "xsum_qwen17_whitebox_core": {
-        "num_pairs": 32,
-        "prompt_tokens": 30,
-        "max_new_tokens": 120,
-        "max_score_tokens": 256,
-        "seed": 13,
-        "model_path_contains": "Qwen3-1.7B",
-    },
-    "xsum_qwen_blackbox_scaled": {
-        "num_pairs": 150,
-        "prompt_tokens": 30,
-        "max_new_tokens": 120,
-        "max_score_tokens": 256,
-        "seed": 13,
-        "source_model_path_contains": "Qwen3-1.7B",
-        "proxy_model_path_contains": "Qwen2.5-1.5B-Instruct",
-    },
-    "xsum_qwen_blackbox_short": {
-        "num_pairs": 150,
-        "prompt_tokens": 30,
-        "max_new_tokens": 30,
-        "max_score_tokens": 128,
-        "seed": 13,
-        "source_model_path_contains": "Qwen3-1.7B",
-        "proxy_model_path_contains": "Qwen2.5-1.5B-Instruct",
-    },
-}
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+METRICS = ("mean_source_auc", "worst_source_auc", "pooled_auc")
+WORST = 0.0
 
 
-@dataclass(frozen=True)
-class ScoreSpec:
-    name: str
-    key: str
-    sign: float = 1.0
-    include_energy_metrics: bool = False
-    include_contrast_samples: bool = False
+def read_jsonl(path: Path) -> list[dict]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Evaluate the visible train slice.")
-    parser.add_argument(
-        "--predictions",
-        nargs="+",
-        default=None,
-        help=(
-            "One or more JSONL prediction artifacts. If omitted, all "
-            "outputs/*/predictions.jsonl files are scored."
-        ),
-    )
-    parser.add_argument(
-        "--scores",
-        default=str(DEFAULT_SCORES_PATH),
-        help="Output path for train-slice scores.",
-    )
-    parser.add_argument(
-        "--outputs-dir",
-        default=str(DEFAULT_OUTPUTS_DIR),
-        help="Directory searched for predictions.jsonl when no paths are supplied.",
-    )
-    return parser.parse_args()
+# ----------------------------------------------------------------------------- metrics
+def auc(pos: list[float], neg: list[float]) -> float:
+    """ROC AUC (Mann-Whitney U) with ties counted as one half; ``pos`` = human."""
+    scored = sorted([(s, 1) for s in pos] + [(s, 0) for s in neg])
+    rank_sum, i = 0.0, 0
+    while i < len(scored):
+        j = i
+        while j < len(scored) and scored[j][0] == scored[i][0]:
+            j += 1
+        avg_rank = (i + 1 + j) / 2.0
+        rank_sum += avg_rank * sum(lbl for _, lbl in scored[i:j])
+        i = j
+    n_pos, n_neg = len(pos), len(neg)
+    return (rank_sum - n_pos * (n_pos + 1) / 2.0) / (n_pos * n_neg)
 
 
-def discover_prediction_files(outputs_dir: Path) -> list[Path]:
-    paths = sorted(outputs_dir.glob("*/predictions.jsonl"))
-    if not paths:
-        raise FileNotFoundError(
-            f"No prediction artifacts found under {outputs_dir}/. "
-            "Pass explicit JSONL paths or run a method first."
-        )
-    return paths
+def experiment_metrics(rows: list[dict], scores: dict[str, float]) -> tuple[dict, dict]:
+    per_source = {}
+    for src in sorted({r["source"] for r in rows}):
+        group = [r for r in rows if r["source"] == src]
+        per_source[src] = auc([scores[r["uid"]] for r in group if r["label"] == "human"],
+                              [scores[r["uid"]] for r in group if r["label"] == "machine"])
+    pooled = auc([scores[r["uid"]] for r in rows if r["label"] == "human"],
+                 [scores[r["uid"]] for r in rows if r["label"] == "machine"])
+    metrics = {
+        "mean_source_auc": sum(per_source.values()) / len(per_source),
+        "worst_source_auc": min(per_source.values()),
+        "pooled_auc": pooled,
+    }
+    return metrics, per_source
 
 
-def load_predictions(path: Path) -> tuple[dict, list[dict]]:
-    metadata: dict = {}
-    rows: list[dict] = []
-    with path.open("r", encoding="utf-8") as handle:
-        for line in handle:
-            item = json.loads(line)
-            if item.get("kind") == "metadata":
-                metadata = item
-            elif item.get("kind") == "prediction":
-                rows.append(item)
-    if not rows:
-        raise ValueError(f"No prediction rows found in {path}")
-    labels = {row["label"] for row in rows}
-    if labels != {"human", "machine"}:
-        raise ValueError(f"Expected human and machine labels, found {sorted(labels)}")
-    validate_protocol_metadata(path, metadata)
-    validate_prediction_rows(path, metadata, rows)
-    return metadata, rows
-
-
-def validate_protocol_metadata(path: Path, metadata: dict) -> None:
-    experiment = str(metadata.get("experiment", path.parent.name))
-    expected = EXPECTED_EXPERIMENTS.get(experiment)
-    if expected is None:
-        return
-    for key, expected_value in expected.items():
-        if key.endswith("_contains"):
-            field = key[: -len("_contains")]
-            actual = str(metadata.get(field, ""))
-            if str(expected_value) not in actual:
-                raise ValueError(
-                    f"{path} metadata field {field!r} must contain {expected_value!r}; "
-                    f"found {actual!r}"
-                )
-            continue
-        if metadata.get(key) != expected_value:
-            raise ValueError(
-                f"{path} metadata field {key!r} must be {expected_value!r}; "
-                f"found {metadata.get(key)!r}"
-            )
-
-
-def validate_prediction_rows(path: Path, metadata: dict, rows: list[dict]) -> None:
-    labels_by_id: dict[object, set[str]] = {}
-    seen_rows: set[tuple[object, str]] = set()
-    for row in rows:
-        pair_id = row.get("id")
-        label = row.get("label")
-        key = (pair_id, str(label))
-        if key in seen_rows:
-            raise ValueError(f"{path} contains duplicate prediction row for id/label {key}")
-        seen_rows.add(key)
-        labels_by_id.setdefault(pair_id, set()).add(str(label))
-        text = row.get("text")
-        if not isinstance(text, str) or not text.strip():
-            raise ValueError(f"{path} row {key} has missing or empty text")
-        if "num_tokens" in row and not finite_numeric(row.get("num_tokens")):
-            raise ValueError(f"{path} row {key} has non-finite num_tokens")
-
-    incomplete = [pair_id for pair_id, labels in labels_by_id.items() if labels != {"human", "machine"}]
-    if incomplete:
-        raise ValueError(f"{path} contains incomplete human/machine pairs: {incomplete[:5]}")
-
-    declared_pairs = metadata.get("num_pairs")
-    if declared_pairs is not None and len(labels_by_id) != int(declared_pairs):
-        raise ValueError(
-            f"{path} declares {declared_pairs} pairs but contains {len(labels_by_id)} paired ids"
-        )
-    if all(isinstance(pair_id, int) for pair_id in labels_by_id):
-        expected_ids = list(range(len(labels_by_id)))
-        actual_ids = sorted(labels_by_id)
-        if actual_ids != expected_ids:
-            raise ValueError(
-                f"{path} pair ids must be contiguous 0..{len(labels_by_id) - 1}; "
-                f"found first ids {actual_ids[:5]}"
-            )
-
-
-def pair_sort_key(experiment: str, pair_id: object) -> str:
-    payload = f"{SPLIT_SALT}|{experiment}|{pair_id}".encode("utf-8")
-    return hashlib.sha256(payload).hexdigest()
-
-
-def split_rows(metadata: dict, rows: list[dict]) -> list[dict]:
-    experiment = str(metadata.get("experiment", "unknown_experiment"))
-    pair_ids = sorted({row.get("id") for row in rows}, key=lambda x: pair_sort_key(experiment, x))
-    if len(pair_ids) < 2:
-        raise ValueError("Need at least two paired ids to form train/test slices.")
-    midpoint = len(pair_ids) // 2
-    selected = set(pair_ids[:midpoint])
-    sliced = [row for row in rows if row.get("id") in selected]
-    validate_sliced_rows(sliced)
-    return sliced
-
-
-def validate_sliced_rows(rows: list[dict]) -> None:
-    labels_by_id: dict[object, set[str]] = {}
-    for row in rows:
-        labels_by_id.setdefault(row.get("id"), set()).add(row["label"])
-    incomplete = [pair_id for pair_id, labels in labels_by_id.items() if labels != {"human", "machine"}]
-    if incomplete:
-        raise ValueError(f"Split contains incomplete human/machine pairs: {incomplete[:5]}")
-    labels = {row["label"] for row in rows}
-    if labels != {"human", "machine"}:
-        raise ValueError(f"Split lost a class; labels are {sorted(labels)}")
-
-
-def finite_numeric(value: object) -> bool:
+# ----------------------------------------------------------------------------- method run
+def run_method(rows: list[dict], workdir: Path, tag: str) -> tuple[int, dict, str]:
+    """Run scripts/detect.sh on ``rows`` (uid, text). Returns rc, parsed scores, note."""
+    inp, out = workdir / f"{tag}_input.jsonl", workdir / f"{tag}_output.jsonl"
+    inp.write_text("".join(json.dumps({"uid": r["uid"], "text": r["text"]}, ensure_ascii=False) + "\n"
+                           for r in rows), encoding="utf-8")
+    proc = subprocess.run(["bash", "scripts/detect.sh", str(inp), str(out)], cwd=ROOT)
+    if proc.returncode != 0:
+        return proc.returncode, {}, f"detect.sh exited with {proc.returncode}"
+    if not out.is_file():
+        return 0, {}, "detect.sh wrote no output file"
+    parsed: dict[str, dict] = {}
+    wanted = {r["uid"] for r in rows}
     try:
-        return math.isfinite(float(value))
-    except (TypeError, ValueError):
-        return False
+        for line in out.read_text(encoding="utf-8").splitlines():
+            if not line.strip():
+                continue
+            item = json.loads(line)
+            uid = item.get("uid")
+            if uid not in wanted or not isinstance(item.get("scores"), dict):
+                continue
+            if uid in parsed:
+                return 0, {}, f"duplicate output row for uid {uid}"
+            parsed[uid] = item["scores"]
+    except (json.JSONDecodeError, AttributeError) as exc:
+        return 0, {}, f"unparsable output: {exc}"
+    return 0, parsed, "ok"
 
 
-def has_finite_key(rows: Iterable[dict], key: str) -> bool:
-    return any(finite_numeric(row.get(key)) for row in rows)
-
-
-def auc_for(rows: list[dict], key: str, sign: float = 1.0) -> float:
-    filtered = [row for row in rows if finite_numeric(row.get(key))]
-    labels = [1 if row["label"] == "human" else 0 for row in filtered]
-    scores = [sign * float(row[key]) for row in filtered]
-    positives = sum(labels)
-    negatives = len(labels) - positives
-    if positives == 0 or negatives == 0:
-        raise ValueError(f"Cannot compute AUC for {key}: only one class present.")
-
-    ranked = sorted(zip(scores, labels), key=lambda item: item[0])
-    rank_sum_positive = 0.0
-    index = 0
-    while index < len(ranked):
-        end = index + 1
-        while end < len(ranked) and ranked[end][0] == ranked[index][0]:
-            end += 1
-        average_rank = (index + 1 + end) / 2.0
-        rank_sum_positive += average_rank * sum(label for _, label in ranked[index:end])
-        index = end
-
-    u_statistic = rank_sum_positive - positives * (positives + 1) / 2.0
-    return float(u_statistic / (positives * negatives))
-
-
-def paired_scores(rows: list[dict], key: str, sign: float = 1.0) -> list[tuple[float, float]]:
-    by_id: dict[object, dict[str, float]] = {}
-    for row in rows:
-        if not finite_numeric(row.get(key)):
-            continue
-        by_id.setdefault(row.get("id"), {})[row["label"]] = sign * float(row[key])
-    return [
-        (values["human"], values["machine"])
-        for values in by_id.values()
-        if "human" in values and "machine" in values
-    ]
-
-
-def pairwise_accuracy(rows: list[dict], key: str, sign: float = 1.0) -> float:
-    pairs = paired_scores(rows, key, sign=sign)
-    if not pairs:
-        raise ValueError(f"Cannot compute pairwise accuracy for {key}: no finite complete pairs.")
-    wins = [1.0 if human > machine else 0.5 if human == machine else 0.0 for human, machine in pairs]
-    return float(sum(wins) / len(wins))
-
-
-def paired_effect_size(rows: list[dict], key: str, sign: float = 1.0) -> float:
-    pairs = paired_scores(rows, key, sign=sign)
-    if len(pairs) < 2:
-        raise ValueError(f"Cannot compute paired effect size for {key}: need at least two pairs.")
-    deltas = [human - machine for human, machine in pairs]
-    mean_delta = sum(deltas) / len(deltas)
-    variance = sum((delta - mean_delta) ** 2 for delta in deltas) / (len(deltas) - 1)
-    return float(mean_delta / (math.sqrt(variance) + 1e-12))
-
-
-def valid_pair_fraction(rows: list[dict], key: str, sign: float = 1.0) -> float:
-    del sign
-    total_pairs = num_pairs(rows)
-    if total_pairs == 0:
-        raise ValueError(f"Cannot compute valid pair fraction for {key}: no complete pairs.")
-    return float(len(paired_scores(rows, key)) / total_pairs)
-
-
-def group_mean(rows: list[dict], label: str, key: str) -> float:
-    values = [float(row[key]) for row in rows if row["label"] == label and finite_numeric(row.get(key))]
-    if not values:
-        raise ValueError(f"No finite {key} values for label {label}")
-    return float(sum(values) / len(values))
-
-
-def num_pairs(rows: list[dict]) -> int:
-    human_ids = {row.get("id") for row in rows if row["label"] == "human"}
-    machine_ids = {row.get("id") for row in rows if row["label"] == "machine"}
-    return len(human_ids & machine_ids)
-
-
-def proxy_params_b(metadata: dict) -> float:
-    text = json.dumps(metadata, sort_keys=True)
-    if "Qwen2.5-1.5" in text:
-        return 1.5
-    if "Qwen3-1.7" in text or "qwen17" in str(metadata.get("experiment", "")):
-        return 1.7
-    if "Qwen3-8B" in text or "8B" in text:
-        return 8.0
-    return float(metadata.get("proxy_params_B", metadata.get("proxy_params_b", 0.0)))
-
-
-def score_specs(metadata: dict, rows: list[dict]) -> list[ScoreSpec]:
-    specs: list[ScoreSpec] = []
-    seen: set[str] = set()
-
-    def add(spec: ScoreSpec) -> None:
-        if spec.name in seen or not has_finite_key(rows, spec.key):
-            return
-        seen.add(spec.name)
-        specs.append(spec)
-
-    add(ScoreSpec("likelihood_baseline", "mean_log_likelihood", sign=-1.0))
-    add(ScoreSpec("specdetect", "specdetect_energy", include_energy_metrics=True))
-    add(
-        ScoreSpec(
-            "specdetectpp",
-            "specdetectpp_z",
-            include_energy_metrics=True,
-            include_contrast_samples=True,
-        )
-    )
-
-    declared = metadata.get("score_fields", {})
-    if isinstance(declared, dict):
-        for method_name, config in sorted(declared.items()):
-            if isinstance(config, str):
-                add(ScoreSpec(str(method_name), config))
-            elif isinstance(config, dict):
-                key = config.get("key") or config.get("field")
-                if key:
-                    add(
-                        ScoreSpec(
-                            str(method_name),
-                            str(key),
-                            sign=float(config.get("sign", 1.0)),
-                        )
-                    )
-
-    method_name = metadata.get("method_name") or metadata.get("method")
-    score_key = metadata.get("score_key") or metadata.get("prediction_score_key")
-    if method_name and score_key:
-        add(ScoreSpec(str(method_name), str(score_key), sign=float(metadata.get("score_sign", 1.0))))
-
-    builtin_keys = {"mean_log_likelihood", "specdetect_energy", "specdetectpp_z"}
-    for key in sorted(rows[0].keys()):
-        if key in builtin_keys or key in {"kind", "id", "label", "text", "num_tokens"}:
-            continue
-        if not key.endswith(("_score", "_energy", "_z")):
-            continue
-        if not has_finite_key(rows, key):
-            continue
-        name = key
-        for suffix in ("_detector_score", "_score", "_energy", "_z"):
-            if name.endswith(suffix):
-                name = name[: -len(suffix)]
+def detector_scores(parsed: dict[str, dict], uids: list[str]) -> tuple[dict, dict]:
+    """Split parsed output into per-detector score maps; invalid detectors -> reason."""
+    names = sorted({n for s in parsed.values() for n in s if isinstance(n, str)})
+    valid, invalid = {}, {}
+    for name in names:
+        values = {}
+        for uid in uids:
+            v = parsed.get(uid, {}).get(name)
+            if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(float(v)):
+                invalid[name] = f"missing or non-finite score for {sum(1 for u in uids if not _ok(parsed.get(u, {}).get(name)))} texts"
                 break
-        add(ScoreSpec(name, key))
-
-    return specs
-
-
-def evaluate_prediction_file(path: Path) -> tuple[str, dict]:
-    metadata, rows = load_predictions(path)
-    sliced = split_rows(metadata, rows)
-    experiment = str(metadata.get("experiment", path.parent.name))
-    pair_count = num_pairs(sliced)
-    results: dict[str, dict] = {}
-    human_energy = None
-    machine_energy = None
-    if has_finite_key(sliced, "specdetect_energy"):
-        human_energy = group_mean(sliced, "human", "specdetect_energy")
-        machine_energy = group_mean(sliced, "machine", "specdetect_energy")
-
-    for spec in score_specs(metadata, sliced):
-        metrics = {
-            "auc_human_positive": auc_for(sliced, spec.key, sign=spec.sign),
-            "pairwise_accuracy": pairwise_accuracy(sliced, spec.key, sign=spec.sign),
-            "paired_effect_size": paired_effect_size(sliced, spec.key, sign=spec.sign),
-            "valid_pair_fraction": valid_pair_fraction(sliced, spec.key, sign=spec.sign),
-            "num_pairs": pair_count,
-            "proxy_params_B": proxy_params_b(metadata),
-        }
-        if spec.include_energy_metrics and human_energy is not None and machine_energy is not None:
-            metrics.update(
-                {
-                    "mean_human_energy": human_energy,
-                    "mean_machine_energy": machine_energy,
-                    "energy_gap": human_energy - machine_energy,
-                }
-            )
-        if spec.include_contrast_samples:
-            metrics["contrast_samples"] = int(metadata.get("contrast_samples", 0))
-        results[spec.name] = metrics
-    if not results:
-        raise ValueError(f"No score fields found in {path}")
-    return experiment, {"results": results}
-
-
-def main() -> None:
-    args = parse_args()
-    prediction_paths = (
-        [Path(p) for p in args.predictions]
-        if args.predictions
-        else discover_prediction_files(Path(args.outputs_dir))
-    )
-
-    experiments: dict[str, dict] = {}
-    for path in prediction_paths:
-        experiment, scored = evaluate_prediction_file(path)
-        if experiment in experiments:
-            experiments[experiment]["results"].update(scored["results"])
+            values[uid] = float(v)
         else:
-            experiments[experiment] = scored
+            valid[name] = values
+    return valid, invalid
 
-    output = {"slice": SPLIT_NAME, "experiments": experiments}
-    scores_path = Path(args.scores)
-    scores_path.parent.mkdir(parents=True, exist_ok=True)
-    scores_path.write_text(json.dumps(output, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(output, indent=2))
+
+def _ok(v) -> bool:
+    return not isinstance(v, bool) and isinstance(v, (int, float)) and math.isfinite(float(v))
+
+
+def spearman(a: list[float], b: list[float]) -> float:
+    def ranks(x):
+        order = sorted(range(len(x)), key=lambda i: x[i])
+        r = [0.0] * len(x)
+        i = 0
+        while i < len(order):
+            j = i
+            while j < len(order) and x[order[j]] == x[order[i]]:
+                j += 1
+            for k in range(i, j):
+                r[order[k]] = (i + j - 1) / 2.0
+            i = j
+        return r
+    ra, rb = ranks(a), ranks(b)
+    ma, mb = sum(ra) / len(ra), sum(rb) / len(rb)
+    cov = sum((x - ma) * (y - mb) for x, y in zip(ra, rb))
+    va = math.sqrt(sum((x - ma) ** 2 for x in ra))
+    vb = math.sqrt(sum((y - mb) ** 2 for y in rb))
+    if va == 0 or vb == 0:
+        return 1.0 if va == vb else 0.0
+    return cov / (va * vb)
+
+
+def consistency_failures(valid: dict, sub_valid: dict, sub_invalid: dict, subset: list[str], cfg: dict) -> dict:
+    failures = {}
+    for name, full in valid.items():
+        if name not in sub_valid:
+            failures[name] = "consistency re-run: " + sub_invalid.get(name, "detector missing")
+            continue
+        a = [full[u] for u in subset]
+        b = [sub_valid[name][u] for u in subset]
+        vals = list(full.values())
+        mu = sum(vals) / len(vals)
+        sd = math.sqrt(sum((v - mu) ** 2 for v in vals) / len(vals))
+        mad = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+        rho = spearman(a, b)
+        limit = cfg["max_mean_abs_dev_over_sd"] * sd
+        if (mad > limit if sd > 0 else mad > 0) or rho < cfg["min_spearman"]:
+            failures[name] = (f"score depends on the batch: mean |delta| {mad:.4g} "
+                              f"(limit {limit:.4g}), spearman {rho:.3f}")
+    return failures
+
+
+# ----------------------------------------------------------------------------- main
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--scores", default=str(ROOT / "scoring/scores_train.json"))
+    ap.add_argument("--keep-raw", default=None, help="optional dir to keep the method's raw input/output")
+    args = ap.parse_args()
+
+    # Everything the comparison depends on is loaded before the method runs.
+    protocol = json.loads((HERE / "protocol.json").read_text())
+    baselines = json.loads((HERE / "baselines.json").read_text()) if (HERE / "baselines.json").is_file() else {}
+    rows = read_jsonl(ROOT / "data/train_set.jsonl")
+    experiments = protocol["experiments"]
+    required = protocol["required_detectors"]
+    for exp, n in protocol["expected_rows"].items():
+        got = sum(1 for r in rows if r["experiment"] == exp)
+        if got != n:
+            raise SystemExit(f"train set corrupt: {exp} has {got} rows, expected {n}")
+
+    order = list(range(len(rows)))
+    random.Random(protocol["input_order_seed"]).shuffle(order)
+    method_rows = [{"uid": rows[i]["uid"], "text": rows[i]["text"]} for i in order]
+    uids = [r["uid"] for r in method_rows]
+    cfg = protocol["consistency"]
+    subset = random.Random(cfg["seed"]).sample(uids, cfg["subset_size"])
+    subset_set = set(subset)
+    subset_rows = [r for r in method_rows if r["uid"] in subset_set][::-1]
+
+    status: dict[str, str] = {}
+    workdir = Path(tempfile.mkdtemp(prefix="train_eval_"))
+    try:
+        rc, parsed, note = run_method(method_rows, workdir, "full")
+        valid, invalid = detector_scores(parsed, uids) if note == "ok" else ({}, {})
+        if note != "ok":
+            status["_run"] = note
+        if valid:
+            rc2, parsed2, note2 = run_method(subset_rows, workdir, "subset")
+            sub_valid, sub_invalid = detector_scores(parsed2, subset) if note2 == "ok" else ({}, {})
+            if note2 != "ok":
+                status["_consistency_run"] = note2
+            invalid.update(consistency_failures(valid, sub_valid, sub_invalid, subset, cfg))
+            valid = {k: v for k, v in valid.items() if k not in invalid}
+        if args.keep_raw:
+            dest = Path(args.keep_raw)
+            dest.mkdir(parents=True, exist_ok=True)
+            for f in workdir.iterdir():
+                shutil.copy(f, dest / f.name)
+    finally:
+        shutil.rmtree(workdir, ignore_errors=True)
+
+    out = {"slice": "train", "experiments": {}, "status": {}}
+    names = sorted(set(valid) | set(invalid) | set(required))
+    for name in names:
+        status[name] = "ok" if name in valid else invalid.get(name, "detector missing from output")
+    for exp in experiments:
+        exp_rows = [r for r in rows if r["experiment"] == exp]
+        results, per_source = {}, {}
+        for name in names:
+            if name in valid:
+                results[name], per_source[name] = experiment_metrics(exp_rows, valid[name])
+            elif name in required:
+                results[name] = {m: WORST for m in METRICS}
+        out["experiments"][exp] = {
+            "results": results,
+            "baselines": baselines.get(exp, {}),
+            "diagnostics": {
+                "per_source_auc": per_source,
+                "n_human": sum(1 for r in exp_rows if r["label"] == "human"),
+                "n_machine": sum(1 for r in exp_rows if r["label"] == "machine"),
+            },
+        }
+    out["status"] = status
+    path = Path(args.scores)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({e: v["results"] for e, v in out["experiments"].items()}, indent=2))
+    print(json.dumps(status, indent=2), file=sys.stderr)
 
 
 if __name__ == "__main__":

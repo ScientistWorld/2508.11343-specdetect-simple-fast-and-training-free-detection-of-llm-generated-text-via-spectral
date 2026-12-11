@@ -1,21 +1,9 @@
 #!/bin/bash
-# Run a baseline method from the paper.
-#
-# Baselines are simple reference methods the paper compares against. 
-# Implement this only if applicable, i.e. the paper has baselines.
-# You do not need to implement all baselines to begin — 
-# just enough to validate that the evaluation pipeline works 
-# and provide a reference point. You can decide to expand more baselines later.
-# Each baseline must be actually run and scored through evaluate.sh
-# so the numbers are verified, not self-reported.
-# You can decide what this baseline script should do yourself.
-#
-# Usage:
-#   bash scripts/baseline.sh <name>
-
+# Evaluator-owned baselines (likelihood, log-rank, LRR, Fast-DetectGPT in closed
+# form) with the fixed proxy model, on the train split and the hidden test split.
+# They are written to eval/{train,test}/baselines.json and copied, unranked, into
+# the score files. Methods cannot change them.
 set -e
-
-cd /home/user
-
-echo "The likelihood baseline is scored from the method prediction artifact."
-bash scripts/evaluate.sh "${1:-outputs/specdetect_qwen_xsum/predictions.jsonl}"
+cd "$(dirname "$0")/.."
+python eval/train/compute_baselines.py
+python eval/test/compute_baselines.py

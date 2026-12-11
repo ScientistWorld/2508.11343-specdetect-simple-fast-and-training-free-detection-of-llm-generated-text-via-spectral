@@ -1,48 +1,9 @@
 #!/bin/bash
-# Reproduce the paper's results end-to-end.
-#
-# This script runs inside the compute container and should call
-# scripts/baseline.sh and scripts/method.sh to run baselines and
-# the paper's method, each of which calls scripts/evaluate.sh.
-#
-# Assumes:
-#   - Container is built (environment/container.sif)
-#   - Data and models are downloaded (via scripts/download.sh)
-#   - Working directory is /home/user
-#
-# This is the "gold standard" reproduction:
-# generate the scaled black-box artifacts for the paper method, then score them.
-
+# Full reproduction. The train and hidden-test splits are frozen files
+# (data/train_set.jsonl, eval/test/test_set.jsonl); rebuild them only with
+#   bash data/build_train_set.sh      (needs: bash scripts/download.sh --with-generators)
+#   bash eval/test/build_test_set.sh  (evaluator side)
+# Then score the reference method and the eval-owned baselines:
 set -e
-
-cd /home/user
-
-SOURCE_MODEL_PATH="${SOURCE_MODEL_PATH:-data/downloads/Qwen3-1.7B}"
-PROXY_MODEL_PATH="${PROXY_MODEL_PATH:-data/downloads/Qwen2.5-1.5B-Instruct}"
-XSUM_PATH="${XSUM_PATH:-data/downloads/xsum/validation-00000-of-00001.parquet}"
-
-SOURCE_MODEL_PATH="$SOURCE_MODEL_PATH" \
-PROXY_MODEL_PATH="$PROXY_MODEL_PATH" \
-XSUM_PATH="$XSUM_PATH" \
-PREDICTIONS_PATH=outputs/specdetect_qwen_blackbox_scaled/predictions.jsonl \
-EXPERIMENT_NAME=xsum_qwen_blackbox_scaled \
-NUM_PAIRS="${NUM_PAIRS:-150}" \
-MAX_NEW_TOKENS=120 \
-MAX_SCORE_TOKENS=256 \
-CONTRAST_SAMPLES="${CONTRAST_SAMPLES:-100}" \
-SKIP_EVALUATE=1 \
-bash scripts/method.sh
-
-SOURCE_MODEL_PATH="$SOURCE_MODEL_PATH" \
-PROXY_MODEL_PATH="$PROXY_MODEL_PATH" \
-XSUM_PATH="$XSUM_PATH" \
-PREDICTIONS_PATH=outputs/specdetect_qwen_blackbox_short/predictions.jsonl \
-EXPERIMENT_NAME=xsum_qwen_blackbox_short \
-NUM_PAIRS="${NUM_PAIRS:-150}" \
-MAX_NEW_TOKENS=30 \
-MAX_SCORE_TOKENS=128 \
-CONTRAST_SAMPLES="${CONTRAST_SAMPLES:-100}" \
-SKIP_EVALUATE=1 \
-bash scripts/method.sh
-
+cd "$(dirname "$0")/.."
 bash scripts/run.sh

@@ -230,3 +230,7 @@ tmp/
 protocol.md
 *.egg-info
 core.[0-9]*
+
+# hardening iteration: evaluator-side downloads, raw hidden-test replays (contain test texts), scratch
+eval/test/downloads/
+redteam/hardening/_raw/

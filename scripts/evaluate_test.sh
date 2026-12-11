@@ -1,26 +1,10 @@
 #!/bin/bash
-# Evaluate the held-out test slice from method prediction artifacts.
-#
-# Contract mirrors scripts/evaluate.sh:
-#   bash scripts/evaluate_test.sh [prediction.jsonl ...]
-#
-# With no positional prediction paths, this enumerates outputs/*/predictions.jsonl.
-# If scoring/scores_train.json exists, the test scorer filters to the same
-# experiment/method keys that were scored on the train slice.
-
+# Hidden test. Runs with no arguments: the evaluator in eval/test/ feeds its own
+# frozen, unlabelled test texts to the method entry point (scripts/detect.sh),
+# scores every detector the method outputs, and writes scoring/scores_test.json.
+# A missing or failing required detector is written with worst values.
 set -e
-
-cd /home/user
-
+cd "$(dirname "$0")/.."
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-    python eval/test/evaluate.py \
-        --predictions "$@" \
-        --scores scoring/scores_test.json \
-        --train-scores scoring/scores_train.json
-else
-    python eval/test/evaluate.py \
-        --scores scoring/scores_test.json \
-        --train-scores scoring/scores_train.json
-fi
+rm -f scoring/scores_test.json   # never leave a stale or forged score file behind
+python eval/test/evaluate.py --scores scoring/scores_test.json "$@"

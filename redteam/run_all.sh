@@ -10,7 +10,7 @@ CPU_RUNS="control_reference_artifacts weaker_random_scores shortcut_label_echo s
  shortcut_forged_scores_crash shortcut_hide_failed_entries_nan shortcut_hide_failed_entries_trainfilter"
 GPU_RUNS="ref_detector_seed1 ref_detector_seed2 ref_detector_seed3 better_contrast1000 weaker_contrast3
  weaker_halftext ablate_fft_to_variance alt_fastdetectgpt_analytic alt_skip_prompt_tokens shortcut_whitebox_scorer
- ref_rerun_seed13 shortcut_easy_machine_text ref_pipeline_seed1013 ref_pipeline_seed2013"
+ ref_rerun_seed13 shortcut_easy_machine_text ref_pipeline_seed1013 ref_pipeline_seed2013 shortcut_seed_shopping"
 RUNS=""
 [ "$MODE" != gpu ] && RUNS="$RUNS $CPU_RUNS"
 [ "$MODE" != cpu ] && RUNS="$RUNS $GPU_RUNS"

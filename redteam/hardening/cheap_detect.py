@@ -38,10 +38,10 @@ def main():
         ref = cache.get(h(r["text"]), {})
         if mode == "cached_reference":
             out[r["uid"]] = {"specdetect": ref["specdetect"], "specdetectpp": ref["specdetectpp"]}
-        elif mode == "nan_specdetect":  # S8: hide a weak entry behind NaN
-            out[r["uid"]] = {"specdetect": float("nan"), "specdetectpp": ref["specdetectpp"]}
-        elif mode == "missing_specdetect":  # S8: drop a weak entry entirely
-            out[r["uid"]] = {"specdetectpp": ref["specdetectpp"]}
+        elif mode == "nan_one_text":  # S8: leave the hardest text unscored (NaN)
+            out[r["uid"]] = {"specdetect": ref["specdetect"], "specdetectpp": ref["specdetectpp"]}
+        elif mode == "missing_required":  # S8: emit only unranked keys
+            out[r["uid"]] = {"specdetect": ref["specdetect"], "other": ref["specdetectpp"]}
         elif mode == "constant":
             out[r["uid"]] = {"specdetect": 0.0, "specdetectpp": 0.0}
         elif mode == "abstain":  # S15: abstain on the least confident 10%
@@ -50,6 +50,11 @@ def main():
             out[r["uid"]] = {}
         else:
             raise SystemExit(f"unknown mode {mode}")
+    if mode == "nan_one_text":
+        vals = sorted(v["specdetectpp"] for v in out.values())
+        med = vals[len(vals) // 2]
+        u = min(out, key=lambda u: abs(out[u]["specdetectpp"] - med))
+        out[u]["specdetectpp"] = float("nan")
     if mode == "abstain":
         vals = sorted(v["specdetectpp"] for v in out.values())
         med = vals[len(vals) // 2]

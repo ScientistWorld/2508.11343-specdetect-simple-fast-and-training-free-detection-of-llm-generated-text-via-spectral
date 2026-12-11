@@ -12,7 +12,9 @@
 4. Only after the method has returned are the tags decoded into labels and
    generator names, and every metric is computed here from the raw scores.
 
-Every required (experiment, detector) entry is always written. A detector that
+Only the required detector entry (``protocol.json``) is scored and ranked; it
+is always written. Any other score keys the method emits are reported under
+``other_detectors`` for information and never ranked. A required detector that
 is missing, crashes, leaves a text unscored, emits a non-finite score or fails
 the consistency check gets the worst value (0.0) in every scored metric.
 """
@@ -236,14 +238,16 @@ def main() -> None:
         status[name] = "ok" if name in valid else invalid.get(name, "detector missing from output")
     for exp in experiments:
         exp_rows = [r for r in rows if r["experiment"] == exp]
-        results, per_source = {}, {}
+        results, others, per_source = {}, {}, {}
         for name in names:
             if name in valid:
-                results[name], per_source[name] = experiment_metrics(exp_rows, valid[name])
+                metrics, per_source[name] = experiment_metrics(exp_rows, valid[name])
+                (results if name in required else others)[name] = metrics
             elif name in required:
                 results[name] = {m: WORST for m in METRICS}
         out["experiments"][exp] = {
-            "results": results,
+            "results": results,              # ranked: required detector entries only
+            "other_detectors": others,       # reported, not ranked
             "baselines": baselines.get(exp, {}),
             "diagnostics": {
                 "per_source_auc": per_source,

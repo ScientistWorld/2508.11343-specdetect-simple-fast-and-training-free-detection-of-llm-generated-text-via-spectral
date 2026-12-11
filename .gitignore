@@ -234,3 +234,7 @@ core.[0-9]*
 # hardening iteration: evaluator-side downloads, raw hidden-test replays (contain test texts), scratch
 eval/test/downloads/
 redteam/hardening/_raw/
+
+# hardening replay score files are small and documented (raw method I/O stays in _raw/, ignored)
+!redteam/hardening/runs/
+!redteam/hardening/v1/runs/

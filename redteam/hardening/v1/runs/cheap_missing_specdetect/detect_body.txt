@@ -1,0 +1,1 @@
+python redteam/hardening/cheap_detect.py missing_specdetect "$1" "$2"

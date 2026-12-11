@@ -3,4 +3,4 @@ action: submit
 gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Hardening job: build frozen train split (gpt2-xl, Qwen3-1.7B) and hidden test split (4 generators, XSum test) with the paper's generation protocol; eval-owned baselines; reference SpecDetect/SpecDetect++ through train + hidden test; replay variants and shortcuts through the hidden test."
+notes: "Hardening job 2: rebuild train (gpt2-xl, Qwen3-1.7B, Pythia-2.8B, Phi-1.5) and hidden test (4 generators, XSum test) with uniform T=1/top-k 50 decoding and per-group length+type-token-ratio matching of human/machine texts; single ranked detector entry (specdetectpp); recompute eval-owned baselines; replay reference, candidate improvements (selected on train), weaker variants, hand-written rules and structural shortcuts through train and hidden test; paired bootstrap."

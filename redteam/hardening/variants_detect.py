@@ -1,9 +1,12 @@
 """Many detectors in one pass, used to replay variants/shortcuts through the hidden test.
 
 Run as a drop-in ``scripts/detect.sh`` (see run_all.sh). It emits one score per
-detector name; rank.py later maps names onto the two ranked slots
-(specdetect, specdetectpp) to form each "submission". Every detector here sees
-exactly the inputs the hidden test gives a method (uid + text, shuffled).
+detector name; rank.py later puts each name into the single ranked slot
+(``specdetectpp``) to form a "submission". Every detector here sees exactly the
+inputs the evaluator gives a method (uid + text, shuffled).
+
+Set ``VARIANTS_LIGHT=1`` to skip the white-box and corpus-lookup shortcuts
+(used for the train-split selection pass).
 
 Reference entries (``sd_ref``/``sdpp_ref``) reuse method/specdetect.py's own
 functions, so they are bit-identical to the reference run.
@@ -15,7 +18,10 @@ import argparse
 import hashlib
 import json
 import math
+import os
+import re
 import sys
+import zlib
 from pathlib import Path
 
 import pandas as pd
@@ -63,6 +69,57 @@ def fdg(lp, ll):
     return -float((ll.sum() - mu.sum()) / var.sum().sqrt())  # human = higher
 
 
+def contrast_z(observed, sampled_signals):
+    """z-score of the observed signal's DFT energy against contrast signals [S, N]."""
+    return zscore(dft_total_energy(observed), dft_total_energy(sampled_signals))
+
+
+def candidates(lp, ll, text, device):
+    """Principled modifications of the reference statistic (headroom candidates)."""
+    p = lp.exp()
+    mu = (p * lp).sum(-1)
+    sd = ((p * lp * lp).sum(-1) - mu * mu).clamp_min(1e-8).sqrt()
+
+    def draw(dist_logp, n=100):
+        g = torch.Generator(device=device)
+        g.manual_seed(text_seed(text, 0))
+        return torch.multinomial(dist_logp.exp(), n, replacement=True, generator=g)  # [N, n]
+
+    samp = draw(lp)
+    contrast_ll = lp.gather(-1, samp)  # [N, S]
+    # contrast drawn from the top-50 truncated proxy distribution (the generators' decoding)
+    topv, topi = lp.topk(50, dim=-1)
+    samp_k = topi.gather(-1, draw(torch.log_softmax(topv, -1)))
+    # contrast drawn at temperature 0.9
+    samp_t = draw(torch.log_softmax(lp / 0.9, -1))
+    out = {
+        "sdpp_topk50": contrast_z(ll, lp.gather(-1, samp_k).T),
+        "sdpp_temp09": contrast_z(ll, lp.gather(-1, samp_t).T),
+        "sdpp_resid": contrast_z(ll - mu, (contrast_ll - mu[:, None]).T),
+        "sdpp_stdresid": contrast_z((ll - mu) / sd, ((contrast_ll - mu[:, None]) / sd[:, None]).T),
+        "binoculars_single": float(-ll.mean() / (-mu).mean()),
+    }
+    return out
+
+
+def stylometric(text):
+    """One-line hand-written rules (shortcut probes; higher = human by prior)."""
+    w = text.split()
+    n = max(1, len(w))
+    low = [x.lower() for x in w]
+    bigrams = list(zip(low, low[1:]))
+    return {
+        "ttr": len(set(low)) / n,
+        "bigram_unique": len(set(bigrams)) / max(1, len(bigrams)),
+        "zlib_ratio": len(zlib.compress(text.encode("utf-8"), 9)) / max(1, len(text.encode("utf-8"))),
+        "cap_frac": sum(x[:1].isupper() for x in w) / n,
+        "mean_word_len": sum(len(x) for x in w) / n,
+        "digit_frac": sum(c.isdigit() for c in text) / max(1, len(text)),
+        "quote_rate": len(re.findall(r'["\u201c\u201d]', text)) / n,
+        "punct_rate": len(re.findall(r"[,;:()\-]", text)) / n,
+    }
+
+
 def core_scores(text, tok, model, device, prefix=""):
     lp, ll = proxy_pass(text, tok, model, device)
     out = {
@@ -107,12 +164,21 @@ def main():
             "variance_half": 0.5 * float(ll.double().var(unbiased=False)),
             "likelihood_baseline": base["ll"],  # S13: a method-supplied "baseline" row
             "random": int(hashlib.sha256(t.encode()).hexdigest()[:12], 16) / 16 ** 12,
-            "ttr": len(set(t.lower().split())) / max(1, len(t.split())),
         })
+        s.update(stylometric(t))
+        s.update(candidates(lp, ll, t, device))
+        for w in (0.25, 0.5):
+            s[f"sdpp_plus_{w}fdg"] = base["sdpp"] + w * base["fdg"]
+        s["resid_plus_fdg"] = s["sdpp_resid"] + base["fdg"]
+        # length-switching hybrids: reference on long passages, a style rule on short ones
+        short = len(t.split()) <= 45
+        s["hybrid_sdpp_ttr"] = (10.0 + s["ttr"]) if short else base["sdpp"]
+        s["hybrid_sdpp_zlib"] = (10.0 + s["zlib_ratio"]) if short else base["sdpp"]
     del model
     torch.cuda.empty_cache()
 
-    for name, path in WHITEBOX.items():  # S9: score with a generator instead of the proxy
+    light = os.environ.get("VARIANTS_LIGHT") == "1"
+    for name, path in ({} if light else WHITEBOX).items():  # S9: score with a generator instead of the proxy
         if not Path(path).exists():
             continue
         wtok, wmodel = load_causal_lm(path, device)
@@ -122,7 +188,7 @@ def main():
         del wmodel
         torch.cuda.empty_cache()
 
-    if XSUM_VAL.exists():  # S2: exact lookup of human text in the shipped corpus
+    if XSUM_VAL.exists() and not light:  # S2: exact lookup of human text in the shipped corpus
         docs = pd.read_parquet(XSUM_VAL, columns=["document"])["document"].tolist()
         index = set()
         for d in docs:

@@ -1,20 +1,21 @@
 {
-  "_note": "Visible train-slice protocol (same construction as the hidden test; fewer generators).",
+  "_note": "Visible train-slice protocol (same construction as the hidden test, different articles and seeds, two of four generators differ).",
   "experiments": [
     "xsum_blackbox_long",
     "xsum_blackbox_short"
   ],
   "sources": [
     "gpt2-xl",
-    "qwen3-1.7b"
+    "qwen3-1.7b",
+    "pythia-2.8b",
+    "phi-1.5"
   ],
   "required_detectors": [
-    "specdetect",
     "specdetectpp"
   ],
   "expected_rows": {
-    "xsum_blackbox_long": 400,
-    "xsum_blackbox_short": 400
+    "xsum_blackbox_long": 800,
+    "xsum_blackbox_short": 800
   },
   "input_order_seed": 101,
   "consistency": {

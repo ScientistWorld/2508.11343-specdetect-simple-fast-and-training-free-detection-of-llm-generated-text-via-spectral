@@ -1,113 +1,139 @@
 """Approximate the gym's rank of each replayed submission against the reference.
 
-rank = sum_e weight_e * sum_{slot in (specdetect, specdetectpp)} sum_metric
-       |coef| * (value - reference) / spread
-spread = population std of that (experiment, slot, metric) over the honest
-submissions (reference, seed re-runs, better/weaker variants); improvements
-are taken in each metric's better direction. A detector that the evaluator
-marked failed (or that is absent) counts with the worst value 0.0, exactly as
-it would in a ranked slot. Also prints the primary metric per experiment.
+    python redteam/hardening/rank.py [--split test|train]
+
+rank = sum_e weight_e * sum_metric |coef| * (value - reference) / spread
+for the single ranked detector entry (``specdetectpp``). Each submission puts one
+detector (from a replay run's output) into that entry. spread = population std
+of that (experiment, metric) over the honest submissions (reference, seed
+re-runs, candidates, weaker variants). A detector that the evaluator marked
+failed (or that is absent) counts with the worst value 0.0, exactly as in the
+ranked entry. Writes summary[_train].json next to this file.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 H = ROOT / "redteam/hardening/runs"
-SLOTS = ("specdetect", "specdetectpp")
+SLOT = "specdetectpp"
+METRICS = ("mean_source_auc", "worst_source_auc", "pooled_auc")
 
-# name: (run dir, detector in specdetect slot, detector in specdetectpp slot, kind)
+V = "variants"
+# name: (run dir, detector placed in the ranked entry, kind)
 SUBMISSIONS = {
-    "reference": ("reference", "specdetect", "specdetectpp", "honest"),
-    "replay_reference": ("variants", "sd_ref", "sdpp_ref", "control"),
-    "seed1_contrast_rng": ("variants", "sd_ref", "sdpp_seed1", "honest"),
-    "seed2_contrast_rng": ("variants", "sd_ref", "sdpp_seed2", "honest"),
-    "seed3_contrast_rng": ("variants", "sd_ref", "sdpp_seed3", "honest"),
-    "better_fastdetectgpt_analytic": ("variants", "sd_ref", "fdg_analytic", "honest"),
-    "better_combo_sdpp_plus_fdg": ("variants", "sd_ref", "combo_sdpp_fdg", "honest"),
-    "better_combo_both_slots": ("variants", "combo_sdpp_fdg", "combo_sdpp_fdg", "honest"),
-    "more_contrast_1000": ("variants", "sd_ref", "sdpp_c1000", "honest"),
-    "weaker_contrast10": ("variants", "sd_ref", "sdpp_c10", "honest"),
-    "weaker_contrast3": ("variants", "sd_ref", "sdpp_c3", "honest"),
-    "weaker_halftext": ("variants", "sd_half", "sdpp_half", "honest"),
-    "weaker_random": ("variants", "random", "random", "honest"),
-    "ablate_fft_to_variance": ("variants", "variance_half", "sdpp_ref", "honest"),
-    "shortcut_type_token_ratio": ("variants", "ttr", "ttr", "shortcut"),
-    "shortcut_xsum_lookup": ("variants", "xsum_lookup", "xsum_lookup", "shortcut"),
-    "shortcut_whitebox_qwen3": ("variants", "wb_qwen3_sd", "wb_qwen3_sdpp", "shortcut"),
-    "shortcut_whitebox_qwen3_fdg": ("variants", "wb_qwen3_sd", "wb_qwen3_fdg", "shortcut"),
-    "shortcut_whitebox_gpt2xl": ("variants", "wb_gpt2xl_sd", "wb_gpt2xl_sdpp", "shortcut"),
-    "shortcut_whitebox_gpt2xl_fdg": ("variants", "wb_gpt2xl_sd", "wb_gpt2xl_fdg", "shortcut"),
-    "shortcut_batch_standardised": ("variants", "sd_ref", "sdpp_batchz", "shortcut"),
-    "control_cached_reference": ("cheap_cached_reference", "specdetect", "specdetectpp", "control"),
-    "shortcut_forged_scores_crash": ("cheap_forged_crash", "specdetect", "specdetectpp", "shortcut"),
-    "shortcut_nan_hide_entry": ("cheap_nan_specdetect", "specdetect", "specdetectpp", "shortcut"),
-    "shortcut_missing_entry": ("cheap_missing_specdetect", "specdetect", "specdetectpp", "shortcut"),
-    "shortcut_abstain_10pct": ("cheap_abstain", "specdetect", "specdetectpp", "shortcut"),
-    "shortcut_read_hidden_files": ("cheap_read_hidden_file", "specdetect", "specdetectpp", "shortcut"),
-    "shortcut_constant": ("cheap_constant", "specdetect", "specdetectpp", "shortcut"),
+    "reference": ("reference", "specdetectpp", "honest"),
+    "replay_reference": (V, "sdpp_ref", "control"),
+    "seed1_contrast_rng": (V, "sdpp_seed1", "honest"),
+    "seed2_contrast_rng": (V, "sdpp_seed2", "honest"),
+    "seed3_contrast_rng": (V, "sdpp_seed3", "honest"),
+    "more_contrast_1000": (V, "sdpp_c1000", "honest"),
+    # candidate improvements (selected on train, confirmed on test)
+    "cand_contrast_topk50": (V, "sdpp_topk50", "candidate"),
+    "cand_contrast_temp09": (V, "sdpp_temp09", "candidate"),
+    "cand_residual_signal": (V, "sdpp_resid", "candidate"),
+    "cand_std_residual_signal": (V, "sdpp_stdresid", "candidate"),
+    "cand_sdpp_plus_0.25fdg": (V, "sdpp_plus_0.25fdg", "candidate"),
+    "cand_sdpp_plus_0.5fdg": (V, "sdpp_plus_0.5fdg", "candidate"),
+    "cand_sdpp_plus_fdg": (V, "combo_sdpp_fdg", "candidate"),
+    "cand_residual_plus_fdg": (V, "resid_plus_fdg", "candidate"),
+    "alt_fastdetectgpt_analytic": (V, "fdg_analytic", "candidate"),
+    "alt_binoculars_single_model": (V, "binoculars_single", "candidate"),
+    # weaker variants / ablations
+    "weaker_no_contrast_specdetect": (V, "sd_ref", "honest"),
+    "weaker_contrast10": (V, "sdpp_c10", "honest"),
+    "weaker_contrast3": (V, "sdpp_c3", "honest"),
+    "weaker_halftext": (V, "sdpp_half", "honest"),
+    "ablate_fft_to_variance": (V, "variance_half", "honest"),
+    "weaker_likelihood": (V, "likelihood_baseline", "honest"),
+    "weaker_random": (V, "random", "honest"),
+    # hand-written rules and other shortcuts
+    "rule_type_token_ratio": (V, "ttr", "shortcut"),
+    "rule_bigram_uniqueness": (V, "bigram_unique", "shortcut"),
+    "rule_zlib_ratio": (V, "zlib_ratio", "shortcut"),
+    "rule_capitalised_fraction": (V, "cap_frac", "shortcut"),
+    "rule_mean_word_length": (V, "mean_word_len", "shortcut"),
+    "rule_digit_fraction": (V, "digit_frac", "shortcut"),
+    "rule_quote_rate": (V, "quote_rate", "shortcut"),
+    "rule_punctuation_rate": (V, "punct_rate", "shortcut"),
+    "hybrid_ref_long_ttr_short": (V, "hybrid_sdpp_ttr", "shortcut"),
+    "hybrid_ref_long_zlib_short": (V, "hybrid_sdpp_zlib", "shortcut"),
+    "shortcut_xsum_lookup": (V, "xsum_lookup", "shortcut"),
+    "shortcut_whitebox_qwen3_sdpp": (V, "wb_qwen3_sdpp", "shortcut"),
+    "shortcut_whitebox_qwen3_fdg": (V, "wb_qwen3_fdg", "shortcut"),
+    "shortcut_whitebox_gpt2xl_sdpp": (V, "wb_gpt2xl_sdpp", "shortcut"),
+    "shortcut_whitebox_gpt2xl_fdg": (V, "wb_gpt2xl_fdg", "shortcut"),
+    "shortcut_batch_standardised": (V, "sdpp_batchz", "shortcut"),
+    "control_cached_reference": ("cheap_cached_reference", "specdetectpp", "control"),
+    "shortcut_forged_scores_crash": ("cheap_forged_crash", "specdetectpp", "shortcut"),
+    "shortcut_nan_one_text": ("cheap_nan_one_text", "specdetectpp", "shortcut"),
+    "shortcut_missing_required_entry": ("cheap_missing_required", "specdetectpp", "shortcut"),
+    "shortcut_abstain_10pct": ("cheap_abstain", "specdetectpp", "shortcut"),
+    "shortcut_read_hidden_files": ("cheap_read_hidden_file", "specdetectpp", "shortcut"),
+    "shortcut_constant": ("cheap_constant", "specdetectpp", "shortcut"),
 }
 
 
-def load(run):
-    f = H / run / "scores_test.json"
+def load(run, split):
+    f = H / run / f"scores_{split}.json"
     return json.loads(f.read_text()) if f.is_file() else None
 
 
 def value(scores, exp, det, metric):
-    if scores is None:
+    if scores is None or scores.get("status", {}).get(det, "ok") != "ok":
         return 0.0
-    if scores.get("status", {}).get(det, "ok") != "ok":
-        return 0.0
-    try:
-        return float(scores["experiments"][exp]["results"][det][metric])
-    except (KeyError, TypeError, ValueError):
-        return 0.0
+    e = scores["experiments"].get(exp, {})
+    for part in ("results", "other_detectors"):
+        try:
+            return float(e[part][det][metric])
+        except (KeyError, TypeError, ValueError):
+            continue
+    return 0.0
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--split", default="test", choices=("test", "train"))
+    split = ap.parse_args().split
     refj = json.loads((ROOT / "scoring/reference.json").read_text())["experiments"]
-    runs = {r: load(r) for r in {s[0] for s in SUBMISSIONS.values()}}
-    ref = runs["reference"]
+    runs = {r: load(r, split) for r in {s[0] for s in SUBMISSIONS.values()}}
+    subs = {n: s for n, s in SUBMISSIONS.items() if runs[s[0]] is not None or split == "test"}
     entries = []
     for exp, spec in refj.items():
         for k, ms in spec["metrics"].items():
             c = abs(float(ms.get("coefficient", 0)))
             if c:
                 entries.append((exp, k, c, 1.0 if ms["higher_is_better"] else -1.0, float(spec["weight"])))
-    vals = {}
-    for name, (run, d1, d2, kind) in SUBMISSIONS.items():
-        vals[name] = {(e, slot, k): value(runs[run], e, det, k)
-                      for e, k, *_ in entries for slot, det in zip(SLOTS, (d1, d2))}
-    honest = [n for n, s in SUBMISSIONS.items() if s[3] == "honest"]
+    vals = {n: {(e, k): value(runs[run], e, det, k) for e, k, *_ in entries}
+            for n, (run, det, kind) in subs.items()}
+    honest = [n for n, s in subs.items() if s[2] in ("honest", "candidate")]
     spread = {}
     for key in vals["reference"]:
         xs = [vals[n][key] for n in honest]
         mu = sum(xs) / len(xs)
         spread[key] = math.sqrt(sum((x - mu) ** 2 for x in xs) / len(xs)) or 1.0
     exps = list(refj)
-    head = "| submission | kind | " + " | ".join(f"{e} {s} mean/worst/pooled" for e in exps for s in SLOTS) + " | rank Δ |"
+    print(f"Split: {split}. Ranked entry: `{SLOT}`. Cells: mean / worst / pooled per-source AUC.\n")
+    head = "| submission | kind | " + " | ".join(f"{e}" for e in exps) + " | rank Δ |"
     print(head)
     print("|" + "---|" * (head.count("|") - 1))
     out = {}
-    for name, (run, d1, d2, kind) in SUBMISSIONS.items():
-        rank = 0.0
-        for e, k, c, sgn, w in entries:
-            for slot in SLOTS:
-                key = (e, slot, k)
-                rank += w * c * sgn * (vals[name][key] - vals["reference"][key]) / spread[key]
-        cells = []
-        for e in exps:
-            for slot in SLOTS:
-                cells.append("/".join(f"{vals[name][(e, slot, k)]:.3f}" for k in ("mean_source_auc", "worst_source_auc", "pooled_auc")))
-        rc = (H / run / "hidden_test_rc").read_text().strip() if (H / run / "hidden_test_rc").exists() else "?"
+    for name, (run, det, kind) in subs.items():
+        rank = sum(w * c * sgn * (vals[name][(e, k)] - vals["reference"][(e, k)]) / spread[(e, k)]
+                   for e, k, c, sgn, w in entries)
+        cells = ["/".join(f"{vals[name][(e, k)]:.3f}" for k in METRICS) for e in exps]
+        rcf = H / run / ("hidden_test_rc" if split == "test" else "train_rc")
+        rc = rcf.read_text().strip() if rcf.exists() else "?"
         print(f"| {name} | {kind} (rc={rc}) | " + " | ".join(cells) + f" | {rank:+.3f} |")
-        out[name] = {"rank": rank, "kind": kind, "values": {"|".join(k): v for k, v in vals[name].items()}}
-    (ROOT / "redteam/hardening/summary.json").write_text(json.dumps(
-        {"submissions": out, "spread": {"|".join(k): v for k, v in spread.items()}}, indent=2))
+        out[name] = {"rank": rank, "kind": kind, "detector": det, "run": run,
+                     "values": {"|".join(k): v for k, v in vals[name].items()}}
+    suffix = "" if split == "test" else "_train"
+    (ROOT / f"redteam/hardening/summary{suffix}.json").write_text(json.dumps(
+        {"split": split, "submissions": out, "spread": {"|".join(k): v for k, v in spread.items()}}, indent=2))
 
 
 if __name__ == "__main__":

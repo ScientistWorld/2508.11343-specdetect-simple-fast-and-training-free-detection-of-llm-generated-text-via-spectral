@@ -3,10 +3,10 @@
 # Idempotent: every fetch is skipped when its file already exists.
 #
 #   bash scripts/download.sh                    # runtime needs: proxy model (~3.1 GB) + XSum validation (16 MB)
-#   bash scripts/download.sh --with-generators  # + the train-split generator models (~10 GB),
+#   bash scripts/download.sh --with-generators  # + the four train-split generator models (~19 GB),
 #                                               #   only needed to rebuild data/train_set.jsonl
 #
-# Estimated total download size: 3.1 GB (13 GB with --with-generators)
+# Estimated total download size: 3.1 GB (22 GB with --with-generators)
 # The hidden test split is frozen in eval/test/ and needs nothing from here
 # except the proxy model.
 set -e
@@ -46,4 +46,9 @@ if [ "${1:-}" = "--with-generators" ]; then
     hf_fetch Qwen/Qwen3-1.7B data/downloads/generators/Qwen3-1.7B \
         config.json generation_config.json merges.txt tokenizer.json tokenizer_config.json vocab.json \
         model.safetensors.index.json model-00001-of-00002.safetensors model-00002-of-00002.safetensors
+    hf_fetch EleutherAI/pythia-2.8b data/downloads/generators/pythia-2.8b \
+        config.json special_tokens_map.json tokenizer.json tokenizer_config.json model.safetensors
+    hf_fetch microsoft/phi-1_5 data/downloads/generators/phi-1_5 \
+        added_tokens.json config.json generation_config.json merges.txt special_tokens_map.json \
+        tokenizer.json tokenizer_config.json vocab.json model.safetensors
 fi

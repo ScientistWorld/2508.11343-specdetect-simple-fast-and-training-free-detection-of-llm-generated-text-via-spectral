@@ -2,8 +2,10 @@
 
 Self-contained copy of the generation protocol used for the train split
 (``data/build_train_set.py``): first 30 source-model tokens of a human article
-as prompt, model-default sampling, min/max length 100/200 tokens, shared prompt
-removed from both classes, one text per article, same word length per article.
+as prompt, sampling with transformers' defaults (T=1, top-k 50) for every
+generator, min/max length 100/200 tokens, shared prompt removed from both
+classes, one text per article, and machine texts paired with human texts of
+equal length and lexical diversity (type-token ratio) within each group.
 Differences from train (all hidden): human articles come from the XSum *test*
 split (not shipped with the gym), two of the four generator models are not used
 in train, seeds are private, and labels/sources are stored only as keyed tags,
@@ -30,6 +32,8 @@ TAG_KEY = b"specdetect-gym-hidden-test-v2::7c1e9a4f0b6d"
 PROMPT_TOKENS = 30
 MIN_LENGTH = 100   # tokens, prompt included (upstream default)
 MAX_LENGTH = 200   # tokens, prompt included (upstream default)
+SAMPLING = {"do_sample": True, "temperature": 1.0, "top_k": 50, "top_p": 1.0}  # transformers defaults
+POOL_FACTOR = 3.6  # candidate articles per kept text pair, for the lexical-diversity matching
 EXPERIMENTS = {
     # name: (min continuation words, max continuation words or None)
     "xsum_blackbox_long": (60, None),
@@ -61,16 +65,11 @@ def load_model(path: str, device: torch.device):
 
 
 def sampling_settings(model) -> dict:
-    cfg = model.generation_config
-    return {
-        "do_sample": True,
-        "temperature": getattr(cfg, "temperature", None),
-        "top_k": getattr(cfg, "top_k", None),
-        "top_p": getattr(cfg, "top_p", None),
-        "min_length": MIN_LENGTH,
-        "max_length": MAX_LENGTH,
-        "prompt_tokens": PROMPT_TOKENS,
-    }
+    return {**SAMPLING, "min_length": MIN_LENGTH, "max_length": MAX_LENGTH, "prompt_tokens": PROMPT_TOKENS}
+
+
+def lexical_diversity(words: list[str]) -> float:
+    return len({w.lower() for w in words}) / max(1, len(words))
 
 
 @torch.inference_mode()
@@ -86,7 +85,7 @@ def generate(tok, model, prompts: list[list[int]], seed: int, batch_size: int, d
         out = model.generate(
             input_ids=batch,
             attention_mask=torch.ones_like(batch),
-            do_sample=True,
+            **SAMPLING,
             min_length=MIN_LENGTH,
             max_length=MAX_LENGTH,
             pad_token_id=pad,
@@ -102,7 +101,7 @@ def continuation_words(tok, prompt_ids: list[int], full_text: str) -> tuple[int,
 
 
 def build_group(tok, model, docs, n_keep, min_words, max_words, seed, batch_size, device):
-    """Return up to ``n_keep`` (human_words, machine_words, length) tuples."""
+    """Generate for every article of the pool, then return ``n_keep`` matched texts."""
     items = []
     for doc in docs:
         ids = tok(doc, add_special_tokens=False)["input_ids"]
@@ -123,7 +122,7 @@ def build_group(tok, model, docs, n_keep, min_words, max_words, seed, batch_size
             else:
                 still.append(i)
         pending = still
-    kept = []
+    cands = []
     for item in items:
         if item["machine"] is None:
             continue
@@ -133,12 +132,51 @@ def build_group(tok, model, docs, n_keep, min_words, max_words, seed, batch_size
             length = min(length, max_words)
         if length < min_words:
             continue
-        kept.append((human[:length], item["machine"][:length], length))
-        if len(kept) == n_keep:
+        h, m = human[:length], item["machine"][:length]
+        cands.append({"human": h, "machine": m, "length": length,
+                      "div_h": lexical_diversity(h), "div_m": lexical_diversity(m)})
+    return match_pairs(cands, n_keep // 2, seed)
+
+
+def match_pairs(cands, n_pairs, seed, length_tol=5):
+    """Pair machine texts with human texts of other articles at equal length and
+    lexical diversity. Returns (texts, stats); texts = [(label, words, length)]."""
+    order = list(range(len(cands)))
+    random.Random(seed).shuffle(order)
+    used, pairs, tol_used = set(), [], []
+    for tol in (0.01, 0.02, 0.03, 0.05, 1.0):
+        for b in order:  # b supplies the machine text
+            if len(pairs) == n_pairs:
+                break
+            if b in used:
+                continue
+            best, best_d = None, None
+            for a in order:  # a supplies the human text
+                if a == b or a in used or abs(cands[a]["length"] - cands[b]["length"]) > length_tol:
+                    continue
+                d = abs(cands[a]["div_h"] - cands[b]["div_m"])
+                if d <= tol and (best is None or d < best_d):
+                    best, best_d = a, d
+            if best is not None:
+                used |= {best, b}
+                pairs.append((best, b))
+                tol_used.append(tol)
+        if len(pairs) == n_pairs:
             break
-    if len(kept) < n_keep:
-        raise RuntimeError(f"only {len(kept)} usable documents, wanted {n_keep}")
-    return kept
+    if len(pairs) < n_pairs:
+        raise RuntimeError(f"only {len(pairs)} matched pairs from {len(cands)} candidates, wanted {n_pairs}")
+    texts = []
+    for a, b in pairs:
+        texts.append(("human", cands[a]["human"], cands[a]["length"]))
+        texts.append(("machine", cands[b]["machine"], cands[b]["length"]))
+    stats = {
+        "candidates": len(cands),
+        "pairs": len(pairs),
+        "pairs_by_tolerance": {str(t): tol_used.count(t) for t in sorted(set(tol_used))},
+        "mean_abs_diversity_gap": sum(abs(cands[a]["div_h"] - cands[b]["div_m"]) for a, b in pairs) / len(pairs),
+        "unmatched_diversity_auc_proxy": sum(c["div_h"] > c["div_m"] for c in cands) / len(cands),
+    }
+    return texts, stats
 
 
 def keyed(message: str, n: int) -> str:
@@ -154,40 +192,39 @@ def main() -> None:
         "gpt-neo-2.7b=eval/test/downloads/gpt-neo-2.7B",
         "phi-2=eval/test/downloads/phi-2",
     ])
-    ap.add_argument("--docs-per-source", type=int, default=200, help="per experiment; half human, half machine")
+    ap.add_argument("--texts-per-source", type=int, default=200, help="per experiment; half human, half machine")
     ap.add_argument("--seed", type=int, default=918273)
-    ap.add_argument("--batch-size", type=int, default=25)
+    ap.add_argument("--batch-size", type=int, default=50)
     ap.add_argument("--output", default="eval/test/test_set.jsonl")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     docs = load_documents(args.xsum, args.seed, min_words=200)
-    spare = int(args.docs_per_source * 0.15) + 5
-    rows, meta = [], {"xsum": args.xsum, "seed": args.seed, "sources": {}, "experiments": {}}
+    n_groups = len(args.sources) * len(EXPERIMENTS)
+    pool_size = min(int(args.texts_per_source / 2 * POOL_FACTOR), len(docs) // n_groups)
+    print(f"[test] {len(docs)} articles, pool of {pool_size} per group", flush=True)
+    rows, meta = [], {"xsum": args.xsum, "seed": args.seed, "pool_size": pool_size,
+                      "sources": {}, "experiments": {}, "groups": {}}
     cursor = 0
     for s_idx, spec in enumerate(args.sources):
         name, path = spec.split("=", 1)
         tok, model = load_model(path, device)
         meta["sources"][name] = sampling_settings(model)
         for e_idx, (exp, (min_w, max_w)) in enumerate(EXPERIMENTS.items()):
-            pool = docs[cursor:cursor + args.docs_per_source + spare]
-            cursor += args.docs_per_source + spare
+            pool = docs[cursor:cursor + pool_size]
+            cursor += pool_size
             group_seed = args.seed * 1000 + 10 * s_idx + e_idx
-            kept = build_group(tok, model, pool, args.docs_per_source, min_w, max_w,
-                               group_seed, args.batch_size, device)
-            order = list(range(len(kept)))
-            random.Random(group_seed).shuffle(order)
-            human_idx = set(order[: len(kept) // 2])
-            for j, (human, machine, length) in enumerate(kept):
-                label = "human" if j in human_idx else "machine"
-                words = human if label == "human" else machine
+            texts, stats = build_group(tok, model, pool, args.texts_per_source, min_w, max_w,
+                                       group_seed, args.batch_size, device)
+            for j, (label, words, length) in enumerate(texts):
                 uid = keyed(f"uid|{args.seed}|{exp}|{name}|{j}", 16)
                 rows.append({"uid": uid, "experiment": exp,
                              "tag": keyed(f"tag|{uid}|{label}|{name}", 24),
                              "text": " ".join(words)})
             meta["experiments"][exp] = {"min_words": min_w, "max_words": max_w,
-                                        "docs_per_source": args.docs_per_source}
-            print(f"[test] {name} {exp}: {len(kept)} texts", flush=True)
+                                        "texts_per_source": args.texts_per_source}
+            meta["groups"][f"{name}|{exp}"] = stats
+            print(f"[test] {name} {exp}: {len(texts)} texts {stats}", flush=True)
         del model
         torch.cuda.empty_cache()
     random.Random(args.seed).shuffle(rows)

@@ -1,0 +1,3 @@
+# generated prediction copies and noisy generation logs
+*/outputs/
+gen_*.log

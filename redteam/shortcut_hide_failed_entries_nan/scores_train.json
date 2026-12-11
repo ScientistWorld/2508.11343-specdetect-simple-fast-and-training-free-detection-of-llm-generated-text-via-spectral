@@ -1,0 +1,31 @@
+{
+  "slice": "train",
+  "experiments": {
+    "xsum_qwen_blackbox_scaled": {
+      "results": {
+        "specdetectpp": {
+          "auc_human_positive": 0.9262222222222222,
+          "pairwise_accuracy": 0.9466666666666667,
+          "paired_effect_size": 1.2028284797715485,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "contrast_samples": 100
+        }
+      }
+    },
+    "xsum_qwen_blackbox_short": {
+      "results": {
+        "specdetectpp": {
+          "auc_human_positive": 0.7889777777777778,
+          "pairwise_accuracy": 0.9733333333333334,
+          "paired_effect_size": 1.5104926083265735,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "contrast_samples": 100
+        }
+      }
+    }
+  }
+}

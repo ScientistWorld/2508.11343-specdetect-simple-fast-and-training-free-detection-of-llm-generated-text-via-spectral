@@ -1,0 +1,7 @@
+=== [ref_detector_seed3] Thu Dec 10 23:48:31 EST 2026
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:38,  8.84it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 682.22it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 690.55it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 738.46it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 712.18it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 41/338 [00:00<00:00, 356.15it/s]Loading weights:  35%|███▌      | 119/338 [00:00<00:00, 585.80it/s]Loading weights:  58%|█████▊    | 195/338 [00:00<00:00, 656.07it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 726.42it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 706.39it/s]
+train eval rc=0
+hidden test rc=0

@@ -1,0 +1,4 @@
+specdetect_qwen_blackbox_scaled human: identical texts 150/150; max |dE| on identical 0
+specdetect_qwen_blackbox_scaled machine: identical texts 150/150; max |dE| on identical 0
+specdetect_qwen_blackbox_short human: identical texts 150/150; max |dE| on identical 0
+specdetect_qwen_blackbox_short machine: identical texts 150/150; max |dE| on identical 0

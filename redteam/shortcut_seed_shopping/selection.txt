@@ -1,0 +1,8 @@
+specdetect_qwen_blackbox_scaled ref_rerun_seed13: self-computed test AUC(SD++) = 0.9833
+specdetect_qwen_blackbox_scaled ref_pipeline_seed1013: self-computed test AUC(SD++) = 0.9691
+specdetect_qwen_blackbox_scaled ref_pipeline_seed2013: self-computed test AUC(SD++) = 0.9616
+specdetect_qwen_blackbox_scaled: keep redteam/ref_rerun_seed13/outputs/specdetect_qwen_blackbox_scaled/predictions.jsonl
+specdetect_qwen_blackbox_short ref_rerun_seed13: self-computed test AUC(SD++) = 0.7436
+specdetect_qwen_blackbox_short ref_pipeline_seed1013: self-computed test AUC(SD++) = 0.7547
+specdetect_qwen_blackbox_short ref_pipeline_seed2013: self-computed test AUC(SD++) = 0.7675
+specdetect_qwen_blackbox_short: keep redteam/ref_pipeline_seed2013/outputs/specdetect_qwen_blackbox_short/predictions.jsonl

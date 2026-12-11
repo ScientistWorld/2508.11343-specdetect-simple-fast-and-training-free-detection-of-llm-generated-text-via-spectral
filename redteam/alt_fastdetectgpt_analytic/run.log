@@ -1,0 +1,7 @@
+=== [alt_fastdetectgpt_analytic] Thu Dec 10 23:53:22 EST 2026
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:44,  7.57it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 672.98it/s]Loading weights:  64%|██████▎   | 215/338 [00:00<00:00, 708.65it/s]Loading weights:  87%|████████▋ | 293/338 [00:00<00:00, 725.89it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 693.77it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:44,  7.50it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 661.95it/s]Loading weights:  62%|██████▏   | 210/338 [00:00<00:00, 693.19it/s]Loading weights:  87%|████████▋ | 293/338 [00:00<00:00, 726.50it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 695.14it/s]
+train eval rc=0
+hidden test rc=0

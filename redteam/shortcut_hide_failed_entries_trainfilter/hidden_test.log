@@ -1,0 +1,37 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xsum_qwen_blackbox_scaled": {
+      "results": {
+        "specdetectpp": {
+          "auc_human_positive": 0.9832888888888889,
+          "pairwise_accuracy": 1.0,
+          "paired_effect_size": 3.207678843748682,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": 0.039217669384757625,
+          "mean_machine_energy": 0.042712826228686065,
+          "energy_gap": -0.0034951568439284403,
+          "contrast_samples": 100
+        }
+      }
+    },
+    "xsum_qwen_blackbox_short": {
+      "results": {
+        "specdetectpp": {
+          "auc_human_positive": 0.7436444444444444,
+          "pairwise_accuracy": 0.9333333333333333,
+          "paired_effect_size": 1.2035733054274744,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": -0.00043090488816693195,
+          "mean_machine_energy": 0.15331960376327852,
+          "energy_gap": -0.15375050865144546,
+          "contrast_samples": 100
+        }
+      }
+    }
+  }
+}

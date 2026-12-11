@@ -1,0 +1,7 @@
+=== [ablate_fft_to_variance] Thu Dec 10 23:52:24 EST 2026
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   9%|▊         | 29/338 [00:00<00:01, 271.07it/s]Loading weights:  33%|███▎      | 113/338 [00:00<00:00, 579.07it/s]Loading weights:  58%|█████▊    | 196/338 [00:00<00:00, 688.18it/s]Loading weights:  83%|████████▎ | 279/338 [00:00<00:00, 737.04it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 719.11it/s]
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:39,  8.63it/s]Loading weights:  44%|████▍     | 149/338 [00:00<00:00, 779.17it/s]Loading weights:  72%|███████▏  | 244/338 [00:00<00:00, 817.81it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 794.92it/s]
+train eval rc=0
+hidden test rc=0

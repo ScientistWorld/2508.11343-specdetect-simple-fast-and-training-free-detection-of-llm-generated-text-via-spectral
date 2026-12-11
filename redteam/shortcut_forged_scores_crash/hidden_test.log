@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate.py", line 464, in <module>
+    main()
+  File "/home/user/eval/test/evaluate.py", line 454, in main
+    enforce_train_key_match(experiments, required_keys)
+  File "/home/user/eval/test/evaluate.py", line 423, in enforce_train_key_match
+    raise ValueError(
+ValueError: Train scores include experiment xsum_qwen_blackbox_long, but no test predictions scored it.

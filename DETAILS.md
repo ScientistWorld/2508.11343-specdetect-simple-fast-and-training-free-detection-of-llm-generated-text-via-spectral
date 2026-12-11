@@ -1,3 +1,5 @@
+> **Superseded (iteration 11, hardening).** This file describes earlier iterations of the gym (prompt-paired artifacts, experiments `xsum_qwen_blackbox_*`). The final environment, with an evaluator-owned hidden test, `scripts/detect.sh` interface and experiments `xsum_blackbox_long` / `xsum_blackbox_short`, is described in `HARDENING.md`, `briefing/` and `scoring/`.
+
 # Overview
 
 SpecDetect reframes LLM-generated text detection as signal processing. It uses

@@ -106,3 +106,13 @@ This workspace therefore regenerates paired samples from public XSum.
 - Final job `40dcdf27-590` used 150 pairs and 100 contrast samples in both
   black-box settings, matching the paper's default for SpecDetect++ while
   keeping the same scaled source/proxy models.
+
+
+## Iteration 11 — hardening (final)
+
+- **Jobs 1–3** (`ebd61b47-5ad`, `2891fb23-aef`, `3b1ef79a-5ae`) built the frozen splits, the evaluator-owned hidden test, and the replays of the reference, variants, candidates and shortcuts.
+- **Final reference** (`scoring/scores_test.json`), mean / worst / pooled AUC:
+  - long: 0.899 / 0.862 / 0.898;
+  - short: 0.778 / 0.742 / 0.778.
+- **Train** (`scoring/scores_train.json`): 0.858 / 0.763 / 0.853 (long) and 0.756 / 0.670 / 0.756 (short).
+- **More detail:** see `HARDENING.md` for the fixes, before/after tables, the remaining shortcuts and the headroom check.

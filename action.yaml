@@ -1,6 +1,4 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening job 3: second candidate round (fixed proxy: log-energy z, burn-in skip, log-prob floor, log-rank signal, spectral bands, proxy temperature, document-start token) on train (selection) and hidden test (confirmation, paired bootstrap); then the final reference pipeline end to end (baselines, evaluate, evaluate_train, evaluate_test) to regenerate score files from reference runs only."
+notes: "Hardening complete. The hidden test is evaluator-owned: frozen XSum-test texts with HMAC-keyed labels; detect.sh interface; consistency re-run; worst value 0.0 on any failure; single ranked entry (specdetectpp). Data: prompt removed, unpaired, length- and TTR-matched, four generators per split, two held out on test. Final reference, test (mean/worst/pooled AUC): long 0.899/0.862/0.898, short 0.778/0.742/0.778; train: 0.858/0.763/0.853 and 0.756/0.670/0.756. Paper direction holds: SD++ > SD > Fast-DetectGPT > LL, with paired CIs excluding 0. Headroom: the train-selected candidate (log-prob floor) scores +0.016/+0.012 mean AUC on test, CIs exclude 0, rank +0.32 vs seed noise up to 0.07. All structural shortcuts score 0.0; all hand-written rules rank <= -3.1. The white-box scorer (+0.08) and XSum-test lookup are left to the grader via CONSTRAINTS.md. See HARDENING.md."

@@ -1,0 +1,34 @@
+{
+  "xsum": "data/downloads/xsum/validation-00000-of-00001.parquet",
+  "seed": 2024,
+  "sources": {
+    "gpt2-xl": {
+      "do_sample": true,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "qwen3-1.7b": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    }
+  },
+  "experiments": {
+    "xsum_blackbox_long": {
+      "min_words": 60,
+      "max_words": null
+    },
+    "xsum_blackbox_short": {
+      "min_words": 40,
+      "max_words": 40
+    }
+  }
+}

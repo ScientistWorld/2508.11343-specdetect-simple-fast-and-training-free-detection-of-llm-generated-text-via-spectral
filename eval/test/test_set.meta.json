@@ -1,0 +1,54 @@
+{
+  "xsum": "eval/test/downloads/xsum_test.parquet",
+  "seed": 918273,
+  "sources": {
+    "gpt2-xl": {
+      "do_sample": true,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "qwen3-1.7b": {
+      "do_sample": true,
+      "temperature": 0.6,
+      "top_k": 20,
+      "top_p": 0.95,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "gpt-neo-2.7b": {
+      "do_sample": true,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "phi-2": {
+      "do_sample": true,
+      "temperature": null,
+      "top_k": null,
+      "top_p": null,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    }
+  },
+  "experiments": {
+    "xsum_blackbox_long": {
+      "min_words": 60,
+      "max_words": null,
+      "docs_per_source": 200
+    },
+    "xsum_blackbox_short": {
+      "min_words": 40,
+      "max_words": 40,
+      "docs_per_source": 200
+    }
+  }
+}

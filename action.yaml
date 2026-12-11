@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
-# Do NOT sleep, poll, or wait for jobs. The system reads this file
-# only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening job: build frozen train split (gpt2-xl, Qwen3-1.7B) and hidden test split (4 generators, XSum test) with the paper's generation protocol; eval-owned baselines; reference SpecDetect/SpecDetect++ through train + hidden test; replay variants and shortcuts through the hidden test."

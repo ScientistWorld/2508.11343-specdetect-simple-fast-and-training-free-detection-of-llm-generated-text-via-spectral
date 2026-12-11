@@ -1,0 +1,75 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xsum_qwen_blackbox_scaled": {
+      "results": {
+        "likelihood_baseline": {
+          "auc_human_positive": 0.47004444444444443,
+          "pairwise_accuracy": 0.5733333333333334,
+          "paired_effect_size": -0.07386345081556633,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5
+        },
+        "specdetect": {
+          "auc_human_positive": 0.4775111111111111,
+          "pairwise_accuracy": 0.4266666666666667,
+          "paired_effect_size": -0.039431341719051057,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": 0.013466528856328269,
+          "mean_machine_energy": 0.06849445019948727,
+          "energy_gap": -0.055027921343159
+        },
+        "specdetectpp": {
+          "auc_human_positive": 0.4083555555555556,
+          "pairwise_accuracy": 0.44,
+          "paired_effect_size": -0.20905794333192268,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": 0.013466528856328269,
+          "mean_machine_energy": 0.06849445019948727,
+          "energy_gap": -0.055027921343159,
+          "contrast_samples": -1000000
+        }
+      }
+    },
+    "xsum_qwen_blackbox_short": {
+      "results": {
+        "likelihood_baseline": {
+          "auc_human_positive": 0.5000888888888889,
+          "pairwise_accuracy": 0.56,
+          "paired_effect_size": 0.018186743862595674,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5
+        },
+        "specdetect": {
+          "auc_human_positive": 0.4533333333333333,
+          "pairwise_accuracy": 0.41333333333333333,
+          "paired_effect_size": -0.09013137297471448,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": -0.03861463020386964,
+          "mean_machine_energy": 0.07665185273859705,
+          "energy_gap": -0.11526648294246669
+        },
+        "specdetectpp": {
+          "auc_human_positive": 0.4030222222222222,
+          "pairwise_accuracy": 0.41333333333333333,
+          "paired_effect_size": -0.18930729741240254,
+          "valid_pair_fraction": 1.0,
+          "num_pairs": 75,
+          "proxy_params_B": 1.5,
+          "mean_human_energy": -0.03861463020386964,
+          "mean_machine_energy": 0.07665185273859705,
+          "energy_gap": -0.11526648294246669,
+          "contrast_samples": -1000000
+        }
+      }
+    }
+  }
+}

@@ -91,8 +91,8 @@ def main():
                     row["rank_proposed"] += w * c * imp / sp
         for e in ("xsum_qwen_blackbox_scaled", "xsum_qwen_blackbox_short"):
             for m in ("likelihood_baseline", "specdetect", "specdetectpp"):
-                row[f"auc:{e.split("_")[-1]}/{m}"] = metric_value(s, e, m, "auc_human_positive")
-                row[f"pe:{e.split("_")[-1]}/{m}"] = metric_value(s, e, m, "paired_effect_size")
+                row[f"auc:{e.split('_')[-1]}/{m}"] = metric_value(s, e, m, "auc_human_positive")
+                row[f"pe:{e.split('_')[-1]}/{m}"] = metric_value(s, e, m, "paired_effect_size")
         summary[name] = row
 
     Path(a.out).write_text(json.dumps(summary, indent=2) + "\n")
@@ -104,7 +104,7 @@ def main():
     refrow = {}
     for e in ("xsum_qwen_blackbox_scaled", "xsum_qwen_blackbox_short"):
         for m in ("likelihood_baseline", "specdetect", "specdetectpp"):
-            refrow[f"{e.split("_")[-1]}/{m}"] = metric_value(ref, e, m, "auc_human_positive")
+            refrow[f"{e.split('_')[-1]}/{m}"] = metric_value(ref, e, m, "auc_human_positive")
     fmt = lambda v: "—" if v is None else f"{v:.4f}"
     lines = [
         "| run | rc | " + " | ".join(h for _, h in cols) + " | rank Δ (all rows) | rank Δ (SD, SD++ only) | raw Δ | skipped entries |",

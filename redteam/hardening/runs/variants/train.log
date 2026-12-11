@@ -1,0 +1,55 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:39,  8.48it/s]Loading weights:  40%|███▉      | 135/338 [00:00<00:00, 730.53it/s]Loading weights:  68%|██████▊   | 231/338 [00:00<00:00, 789.10it/s]Loading weights:  93%|█████████▎| 316/338 [00:00<00:00, 801.24it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 768.08it/s]
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:34,  9.80it/s]Loading weights:  36%|███▋      | 123/338 [00:00<00:00, 688.61it/s]Loading weights:  58%|█████▊    | 197/338 [00:00<00:00, 686.73it/s]Loading weights:  83%|████████▎ | 280/338 [00:00<00:00, 729.11it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 723.86it/s]
+{
+  "xsum_blackbox_long": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  },
+  "xsum_blackbox_short": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  }
+}
+{
+  "bigram_unique": "ok",
+  "binoculars_single": "ok",
+  "cap_frac": "ok",
+  "combo_sdpp_fdg": "ok",
+  "digit_frac": "ok",
+  "fdg_analytic": "ok",
+  "hybrid_sdpp_ttr": "ok",
+  "hybrid_sdpp_zlib": "ok",
+  "likelihood_baseline": "ok",
+  "mean_word_len": "ok",
+  "punct_rate": "ok",
+  "quote_rate": "ok",
+  "random": "ok",
+  "resid_plus_fdg": "ok",
+  "sd_half": "ok",
+  "sd_ref": "ok",
+  "sdpp_batchz": "score depends on the batch: mean |delta| 0.1196 (limit 0.1), spearman 1.000",
+  "sdpp_c10": "ok",
+  "sdpp_c1000": "ok",
+  "sdpp_c3": "ok",
+  "sdpp_half": "ok",
+  "sdpp_plus_0.25fdg": "ok",
+  "sdpp_plus_0.5fdg": "ok",
+  "sdpp_ref": "ok",
+  "sdpp_resid": "ok",
+  "sdpp_seed1": "ok",
+  "sdpp_seed2": "ok",
+  "sdpp_seed3": "ok",
+  "sdpp_stdresid": "ok",
+  "sdpp_temp09": "ok",
+  "sdpp_topk50": "ok",
+  "specdetectpp": "detector missing from output",
+  "ttr": "ok",
+  "variance_half": "ok",
+  "zlib_ratio": "ok"
+}

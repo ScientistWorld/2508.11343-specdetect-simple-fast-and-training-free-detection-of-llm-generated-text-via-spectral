@@ -1,0 +1,20 @@
+{
+  "xsum_blackbox_long": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  },
+  "xsum_blackbox_short": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  }
+}
+{
+  "specdetect": "missing or non-finite score for 160 texts",
+  "specdetectpp": "missing or non-finite score for 160 texts"
+}

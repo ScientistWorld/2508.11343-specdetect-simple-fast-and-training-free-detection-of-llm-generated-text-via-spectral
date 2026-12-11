@@ -1,0 +1,1 @@
+python redteam/hardening/variants_detect.py "$1" "$2"

@@ -1,0 +1,20 @@
+{
+  "xsum_blackbox_long": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  },
+  "xsum_blackbox_short": {
+    "specdetectpp": {
+      "mean_source_auc": 0.0,
+      "worst_source_auc": 0.0,
+      "pooled_auc": 0.0
+    }
+  }
+}
+{
+  "_run": "detect.sh exited with 1",
+  "specdetectpp": "detector missing from output"
+}

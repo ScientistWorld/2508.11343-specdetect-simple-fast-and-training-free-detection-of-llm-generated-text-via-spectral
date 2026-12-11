@@ -1,0 +1,20 @@
+{
+  "xsum_blackbox_long": {
+    "specdetectpp": {
+      "mean_source_auc": 0.49500000000000005,
+      "worst_source_auc": 0.465,
+      "pooled_auc": 0.495
+    }
+  },
+  "xsum_blackbox_short": {
+    "specdetectpp": {
+      "mean_source_auc": 0.48875,
+      "worst_source_auc": 0.46,
+      "pooled_auc": 0.48875
+    }
+  }
+}
+{
+  "specdetect": "ok",
+  "specdetectpp": "ok"
+}

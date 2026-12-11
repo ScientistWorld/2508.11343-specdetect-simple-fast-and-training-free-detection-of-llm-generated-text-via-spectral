@@ -1,0 +1,43 @@
+Split: train. Ranked entry: `specdetectpp`. Cells: mean / worst / pooled per-source AUC.
+
+| submission | kind | xsum_blackbox_long | xsum_blackbox_short | rank Δ |
+|---|---|---|---|---|
+| reference | honest (rc=0) | 0.858/0.763/0.853 | 0.756/0.670/0.756 | +0.000 |
+| replay_reference | control (rc=0) | 0.858/0.763/0.853 | 0.756/0.670/0.756 | +0.000 |
+| seed1_contrast_rng | honest (rc=0) | 0.860/0.764/0.855 | 0.753/0.670/0.753 | -0.006 |
+| seed2_contrast_rng | honest (rc=0) | 0.858/0.761/0.854 | 0.756/0.672/0.757 | +0.006 |
+| seed3_contrast_rng | honest (rc=0) | 0.861/0.767/0.855 | 0.753/0.668/0.753 | +0.006 |
+| more_contrast_1000 | honest (rc=0) | 0.858/0.763/0.854 | 0.756/0.677/0.756 | +0.029 |
+| cand_contrast_topk50 | candidate (rc=0) | 0.787/0.714/0.784 | 0.687/0.620/0.685 | -1.480 |
+| cand_contrast_temp09 | candidate (rc=0) | 0.859/0.775/0.856 | 0.760/0.672/0.758 | +0.087 |
+| cand_residual_signal | candidate (rc=0) | 0.771/0.682/0.764 | 0.685/0.613/0.686 | -1.756 |
+| cand_std_residual_signal | candidate (rc=0) | 0.653/0.580/0.653 | 0.634/0.570/0.635 | -3.614 |
+| cand_sdpp_plus_0.25fdg | candidate (rc=0) | 0.853/0.755/0.849 | 0.764/0.683/0.763 | +0.049 |
+| cand_sdpp_plus_0.5fdg | candidate (rc=0) | 0.847/0.750/0.844 | 0.768/0.687/0.766 | +0.027 |
+| cand_sdpp_plus_fdg | candidate (rc=0) | 0.836/0.739/0.834 | 0.769/0.694/0.767 | -0.061 |
+| cand_residual_plus_fdg | candidate (rc=0) | 0.792/0.696/0.789 | 0.737/0.669/0.736 | -0.904 |
+| alt_fastdetectgpt_analytic | candidate (rc=0) | 0.787/0.698/0.787 | 0.756/0.694/0.751 | -0.704 |
+| alt_binoculars_single_model | candidate (rc=0) | 0.784/0.694/0.784 | 0.755/0.696/0.749 | -0.741 |
+| weaker_no_contrast_specdetect | honest (rc=0) | 0.804/0.750/0.801 | 0.728/0.652/0.726 | -0.775 |
+| weaker_contrast10 | honest (rc=0) | 0.846/0.768/0.841 | 0.744/0.665/0.743 | -0.193 |
+| weaker_contrast3 | honest (rc=0) | 0.806/0.715/0.802 | 0.718/0.629/0.715 | -1.048 |
+| weaker_halftext | honest (rc=0) | 0.803/0.763/0.796 | 0.678/0.630/0.678 | -1.227 |
+| ablate_fft_to_variance | honest (rc=0) | 0.803/0.750/0.801 | 0.734/0.652/0.731 | -0.734 |
+| weaker_likelihood | honest (rc=0) | 0.566/0.415/0.559 | 0.580/0.550/0.579 | -5.384 |
+| weaker_random | honest (rc=0) | 0.516/0.493/0.514 | 0.525/0.478/0.526 | -6.241 |
+| rule_type_token_ratio | shortcut (rc=0) | 0.554/0.500/0.538 | 0.500/0.500/0.500 | -6.044 |
+| rule_bigram_uniqueness | shortcut (rc=0) | 0.533/0.477/0.527 | 0.474/0.440/0.473 | -6.717 |
+| rule_zlib_ratio | shortcut (rc=0) | 0.605/0.505/0.600 | 0.563/0.490/0.563 | -5.131 |
+| rule_capitalised_fraction | shortcut (rc=0) | 0.659/0.585/0.661 | 0.699/0.664/0.700 | -2.666 |
+| rule_mean_word_length | shortcut (rc=0) | 0.507/0.282/0.500 | 0.597/0.480/0.598 | -6.431 |
+| rule_digit_fraction | shortcut (rc=0) | 0.580/0.470/0.576 | 0.543/0.496/0.542 | -5.584 |
+| rule_quote_rate | shortcut (rc=0) | 0.583/0.532/0.579 | 0.534/0.508/0.534 | -5.384 |
+| rule_punctuation_rate | shortcut (rc=0) | 0.441/0.306/0.440 | 0.451/0.394/0.451 | -8.372 |
+| hybrid_ref_long_ttr_short | shortcut (rc=0) | 0.858/0.763/0.853 | 0.500/0.500/0.500 | -2.687 |
+| hybrid_ref_long_zlib_short | shortcut (rc=0) | 0.858/0.763/0.853 | 0.563/0.490/0.563 | -2.222 |
+| shortcut_xsum_lookup | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |
+| shortcut_whitebox_qwen3_sdpp | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |
+| shortcut_whitebox_qwen3_fdg | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |
+| shortcut_whitebox_gpt2xl_sdpp | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |
+| shortcut_whitebox_gpt2xl_fdg | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |
+| shortcut_batch_standardised | shortcut (rc=0) | 0.000/0.000/0.000 | 0.000/0.000/0.000 | -18.068 |

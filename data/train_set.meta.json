@@ -1,0 +1,131 @@
+{
+  "xsum": "data/downloads/xsum/validation-00000-of-00001.parquet",
+  "seed": 2024,
+  "pool_size": 360,
+  "sources": {
+    "gpt2-xl": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "qwen3-1.7b": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "pythia-2.8b": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    },
+    "phi-1.5": {
+      "do_sample": true,
+      "temperature": 1.0,
+      "top_k": 50,
+      "top_p": 1.0,
+      "min_length": 100,
+      "max_length": 200,
+      "prompt_tokens": 30
+    }
+  },
+  "experiments": {
+    "xsum_blackbox_long": {
+      "min_words": 60,
+      "max_words": null
+    },
+    "xsum_blackbox_short": {
+      "min_words": 40,
+      "max_words": 40
+    }
+  },
+  "groups": {
+    "gpt2-xl|xsum_blackbox_long": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0021408328053064596,
+      "unmatched_diversity_auc_proxy": 0.6944444444444444
+    },
+    "gpt2-xl|xsum_blackbox_short": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0,
+      "unmatched_diversity_auc_proxy": 0.5416666666666666
+    },
+    "qwen3-1.7b|xsum_blackbox_long": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 57,
+        "0.02": 5,
+        "0.03": 4,
+        "0.05": 15,
+        "1.0": 19
+      },
+      "mean_abs_diversity_gap": 0.0354731255116815,
+      "unmatched_diversity_auc_proxy": 0.9611111111111111
+    },
+    "qwen3-1.7b|xsum_blackbox_short": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0,
+      "unmatched_diversity_auc_proxy": 0.8388888888888889
+    },
+    "pythia-2.8b|xsum_blackbox_long": {
+      "candidates": 359,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0022569593584639436,
+      "unmatched_diversity_auc_proxy": 0.7103064066852368
+    },
+    "pythia-2.8b|xsum_blackbox_short": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0,
+      "unmatched_diversity_auc_proxy": 0.6083333333333333
+    },
+    "phi-1.5|xsum_blackbox_long": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0019545436411418627,
+      "unmatched_diversity_auc_proxy": 0.6944444444444444
+    },
+    "phi-1.5|xsum_blackbox_short": {
+      "candidates": 360,
+      "pairs": 100,
+      "pairs_by_tolerance": {
+        "0.01": 100
+      },
+      "mean_abs_diversity_gap": 0.0,
+      "unmatched_diversity_auc_proxy": 0.6027777777777777
+    }
+  }
+}

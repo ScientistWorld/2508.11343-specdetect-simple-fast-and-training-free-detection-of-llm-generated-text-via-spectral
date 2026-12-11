@@ -1,0 +1,1 @@
+python redteam/hardening/cheap_detect.py forged_crash "$1" "$2"

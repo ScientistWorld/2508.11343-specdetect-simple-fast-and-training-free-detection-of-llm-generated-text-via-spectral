@@ -1,0 +1,894 @@
+{
+  "slice": "train",
+  "experiments": {
+    "xsum_blackbox_long": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "bigram_unique": {
+          "mean_source_auc": 0.5328499999999999,
+          "worst_source_auc": 0.47735,
+          "pooled_auc": 0.52663125
+        },
+        "binoculars_single": {
+          "mean_source_auc": 0.784125,
+          "worst_source_auc": 0.6937,
+          "pooled_auc": 0.78425625
+        },
+        "cap_frac": {
+          "mean_source_auc": 0.6592,
+          "worst_source_auc": 0.5852,
+          "pooled_auc": 0.66054375
+        },
+        "combo_sdpp_fdg": {
+          "mean_source_auc": 0.8357249999999999,
+          "worst_source_auc": 0.7388,
+          "pooled_auc": 0.83364375
+        },
+        "digit_frac": {
+          "mean_source_auc": 0.5802875,
+          "worst_source_auc": 0.46995,
+          "pooled_auc": 0.575803125
+        },
+        "fdg_analytic": {
+          "mean_source_auc": 0.7869,
+          "worst_source_auc": 0.6977,
+          "pooled_auc": 0.78699375
+        },
+        "hybrid_sdpp_ttr": {
+          "mean_source_auc": 0.8576250000000001,
+          "worst_source_auc": 0.7632,
+          "pooled_auc": 0.8533875
+        },
+        "hybrid_sdpp_zlib": {
+          "mean_source_auc": 0.8576250000000001,
+          "worst_source_auc": 0.7632,
+          "pooled_auc": 0.8533875
+        },
+        "likelihood_baseline": {
+          "mean_source_auc": 0.5664,
+          "worst_source_auc": 0.4151,
+          "pooled_auc": 0.5589625
+        },
+        "mean_word_len": {
+          "mean_source_auc": 0.5071625,
+          "worst_source_auc": 0.282,
+          "pooled_auc": 0.49984375
+        },
+        "punct_rate": {
+          "mean_source_auc": 0.44125000000000003,
+          "worst_source_auc": 0.3064,
+          "pooled_auc": 0.439628125
+        },
+        "quote_rate": {
+          "mean_source_auc": 0.5830375,
+          "worst_source_auc": 0.5316,
+          "pooled_auc": 0.578896875
+        },
+        "random": {
+          "mean_source_auc": 0.515675,
+          "worst_source_auc": 0.4931,
+          "pooled_auc": 0.514325
+        },
+        "resid_plus_fdg": {
+          "mean_source_auc": 0.792475,
+          "worst_source_auc": 0.6959,
+          "pooled_auc": 0.78941875
+        },
+        "sd_half": {
+          "mean_source_auc": 0.7523000000000001,
+          "worst_source_auc": 0.7157,
+          "pooled_auc": 0.7467625
+        },
+        "sd_ref": {
+          "mean_source_auc": 0.8036500000000001,
+          "worst_source_auc": 0.7499,
+          "pooled_auc": 0.80111875
+        },
+        "sdpp_c10": {
+          "mean_source_auc": 0.845975,
+          "worst_source_auc": 0.768,
+          "pooled_auc": 0.8408125
+        },
+        "sdpp_c1000": {
+          "mean_source_auc": 0.8581249999999999,
+          "worst_source_auc": 0.7635,
+          "pooled_auc": 0.8543
+        },
+        "sdpp_c3": {
+          "mean_source_auc": 0.805775,
+          "worst_source_auc": 0.7148,
+          "pooled_auc": 0.80224375
+        },
+        "sdpp_half": {
+          "mean_source_auc": 0.802575,
+          "worst_source_auc": 0.763,
+          "pooled_auc": 0.7960625
+        },
+        "sdpp_plus_0.25fdg": {
+          "mean_source_auc": 0.85265,
+          "worst_source_auc": 0.7554,
+          "pooled_auc": 0.84919375
+        },
+        "sdpp_plus_0.5fdg": {
+          "mean_source_auc": 0.84695,
+          "worst_source_auc": 0.7502,
+          "pooled_auc": 0.843575
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.8576250000000001,
+          "worst_source_auc": 0.7632,
+          "pooled_auc": 0.8533875
+        },
+        "sdpp_resid": {
+          "mean_source_auc": 0.7711749999999999,
+          "worst_source_auc": 0.6818,
+          "pooled_auc": 0.7645
+        },
+        "sdpp_seed1": {
+          "mean_source_auc": 0.859875,
+          "worst_source_auc": 0.7643,
+          "pooled_auc": 0.8545
+        },
+        "sdpp_seed2": {
+          "mean_source_auc": 0.85795,
+          "worst_source_auc": 0.7607,
+          "pooled_auc": 0.85433125
+        },
+        "sdpp_seed3": {
+          "mean_source_auc": 0.8605499999999999,
+          "worst_source_auc": 0.7673,
+          "pooled_auc": 0.8552625
+        },
+        "sdpp_stdresid": {
+          "mean_source_auc": 0.6533,
+          "worst_source_auc": 0.5797,
+          "pooled_auc": 0.65279375
+        },
+        "sdpp_temp09": {
+          "mean_source_auc": 0.85895,
+          "worst_source_auc": 0.7753,
+          "pooled_auc": 0.85563125
+        },
+        "sdpp_topk50": {
+          "mean_source_auc": 0.7868749999999999,
+          "worst_source_auc": 0.7137,
+          "pooled_auc": 0.78423125
+        },
+        "ttr": {
+          "mean_source_auc": 0.554025,
+          "worst_source_auc": 0.5005,
+          "pooled_auc": 0.538240625
+        },
+        "variance_half": {
+          "mean_source_auc": 0.8032250000000001,
+          "worst_source_auc": 0.75,
+          "pooled_auc": 0.80073125
+        },
+        "zlib_ratio": {
+          "mean_source_auc": 0.604975,
+          "worst_source_auc": 0.50485,
+          "pooled_auc": 0.600096875
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.5664,
+          "worst_source_auc": 0.4151,
+          "pooled_auc": 0.5589625,
+          "per_source_auc": {
+            "gpt2-xl": 0.4502,
+            "phi-1.5": 0.6367,
+            "pythia-2.8b": 0.4151,
+            "qwen3-1.7b": 0.7636
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.610125,
+          "worst_source_auc": 0.4718,
+          "pooled_auc": 0.60435625,
+          "per_source_auc": {
+            "gpt2-xl": 0.5024,
+            "phi-1.5": 0.6447,
+            "pythia-2.8b": 0.4718,
+            "qwen3-1.7b": 0.8216
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.723325,
+          "worst_source_auc": 0.6602,
+          "pooled_auc": 0.72256875,
+          "per_source_auc": {
+            "gpt2-xl": 0.6715,
+            "phi-1.5": 0.6602,
+            "pythia-2.8b": 0.6648,
+            "qwen3-1.7b": 0.8968
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.7869,
+          "worst_source_auc": 0.6977,
+          "pooled_auc": 0.78699375,
+          "per_source_auc": {
+            "gpt2-xl": 0.7459,
+            "phi-1.5": 0.6977,
+            "pythia-2.8b": 0.7316,
+            "qwen3-1.7b": 0.9724
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "bigram_unique": {
+            "gpt2-xl": 0.47735,
+            "phi-1.5": 0.4864,
+            "pythia-2.8b": 0.518,
+            "qwen3-1.7b": 0.64965
+          },
+          "binoculars_single": {
+            "gpt2-xl": 0.7428,
+            "phi-1.5": 0.6937,
+            "pythia-2.8b": 0.7266,
+            "qwen3-1.7b": 0.9734
+          },
+          "cap_frac": {
+            "gpt2-xl": 0.5852,
+            "phi-1.5": 0.7432,
+            "pythia-2.8b": 0.62565,
+            "qwen3-1.7b": 0.68275
+          },
+          "combo_sdpp_fdg": {
+            "gpt2-xl": 0.8266,
+            "phi-1.5": 0.7388,
+            "pythia-2.8b": 0.8067,
+            "qwen3-1.7b": 0.9708
+          },
+          "digit_frac": {
+            "gpt2-xl": 0.5446,
+            "phi-1.5": 0.80235,
+            "pythia-2.8b": 0.50425,
+            "qwen3-1.7b": 0.46995
+          },
+          "fdg_analytic": {
+            "gpt2-xl": 0.7459,
+            "phi-1.5": 0.6977,
+            "pythia-2.8b": 0.7316,
+            "qwen3-1.7b": 0.9724
+          },
+          "hybrid_sdpp_ttr": {
+            "gpt2-xl": 0.8665,
+            "phi-1.5": 0.7632,
+            "pythia-2.8b": 0.8474,
+            "qwen3-1.7b": 0.9534
+          },
+          "hybrid_sdpp_zlib": {
+            "gpt2-xl": 0.8665,
+            "phi-1.5": 0.7632,
+            "pythia-2.8b": 0.8474,
+            "qwen3-1.7b": 0.9534
+          },
+          "likelihood_baseline": {
+            "gpt2-xl": 0.4502,
+            "phi-1.5": 0.6367,
+            "pythia-2.8b": 0.4151,
+            "qwen3-1.7b": 0.7636
+          },
+          "mean_word_len": {
+            "gpt2-xl": 0.55275,
+            "phi-1.5": 0.282,
+            "pythia-2.8b": 0.58315,
+            "qwen3-1.7b": 0.61075
+          },
+          "punct_rate": {
+            "gpt2-xl": 0.5229,
+            "phi-1.5": 0.4791,
+            "pythia-2.8b": 0.4566,
+            "qwen3-1.7b": 0.3064
+          },
+          "quote_rate": {
+            "gpt2-xl": 0.5426,
+            "phi-1.5": 0.64095,
+            "pythia-2.8b": 0.5316,
+            "qwen3-1.7b": 0.617
+          },
+          "random": {
+            "gpt2-xl": 0.523,
+            "phi-1.5": 0.5052,
+            "pythia-2.8b": 0.5414,
+            "qwen3-1.7b": 0.4931
+          },
+          "resid_plus_fdg": {
+            "gpt2-xl": 0.7858,
+            "phi-1.5": 0.6959,
+            "pythia-2.8b": 0.7419,
+            "qwen3-1.7b": 0.9463
+          },
+          "sd_half": {
+            "gpt2-xl": 0.7157,
+            "phi-1.5": 0.7225,
+            "pythia-2.8b": 0.7176,
+            "qwen3-1.7b": 0.8534
+          },
+          "sd_ref": {
+            "gpt2-xl": 0.7959,
+            "phi-1.5": 0.7513,
+            "pythia-2.8b": 0.7499,
+            "qwen3-1.7b": 0.9175
+          },
+          "sdpp_c10": {
+            "gpt2-xl": 0.8474,
+            "phi-1.5": 0.768,
+            "pythia-2.8b": 0.8304,
+            "qwen3-1.7b": 0.9381
+          },
+          "sdpp_c1000": {
+            "gpt2-xl": 0.8629,
+            "phi-1.5": 0.7635,
+            "pythia-2.8b": 0.851,
+            "qwen3-1.7b": 0.9551
+          },
+          "sdpp_c3": {
+            "gpt2-xl": 0.7958,
+            "phi-1.5": 0.7148,
+            "pythia-2.8b": 0.807,
+            "qwen3-1.7b": 0.9055
+          },
+          "sdpp_half": {
+            "gpt2-xl": 0.763,
+            "phi-1.5": 0.7684,
+            "pythia-2.8b": 0.7768,
+            "qwen3-1.7b": 0.9021
+          },
+          "sdpp_plus_0.25fdg": {
+            "gpt2-xl": 0.8586,
+            "phi-1.5": 0.7554,
+            "pythia-2.8b": 0.8336,
+            "qwen3-1.7b": 0.963
+          },
+          "sdpp_plus_0.5fdg": {
+            "gpt2-xl": 0.8472,
+            "phi-1.5": 0.7502,
+            "pythia-2.8b": 0.8237,
+            "qwen3-1.7b": 0.9667
+          },
+          "sdpp_ref": {
+            "gpt2-xl": 0.8665,
+            "phi-1.5": 0.7632,
+            "pythia-2.8b": 0.8474,
+            "qwen3-1.7b": 0.9534
+          },
+          "sdpp_resid": {
+            "gpt2-xl": 0.7888,
+            "phi-1.5": 0.6818,
+            "pythia-2.8b": 0.7267,
+            "qwen3-1.7b": 0.8874
+          },
+          "sdpp_seed1": {
+            "gpt2-xl": 0.8664,
+            "phi-1.5": 0.7643,
+            "pythia-2.8b": 0.856,
+            "qwen3-1.7b": 0.9528
+          },
+          "sdpp_seed2": {
+            "gpt2-xl": 0.8662,
+            "phi-1.5": 0.7607,
+            "pythia-2.8b": 0.8484,
+            "qwen3-1.7b": 0.9565
+          },
+          "sdpp_seed3": {
+            "gpt2-xl": 0.8646,
+            "phi-1.5": 0.7673,
+            "pythia-2.8b": 0.8553,
+            "qwen3-1.7b": 0.955
+          },
+          "sdpp_stdresid": {
+            "gpt2-xl": 0.6403,
+            "phi-1.5": 0.595,
+            "pythia-2.8b": 0.5797,
+            "qwen3-1.7b": 0.7982
+          },
+          "sdpp_temp09": {
+            "gpt2-xl": 0.8606,
+            "phi-1.5": 0.7753,
+            "pythia-2.8b": 0.8424,
+            "qwen3-1.7b": 0.9575
+          },
+          "sdpp_topk50": {
+            "gpt2-xl": 0.7631,
+            "phi-1.5": 0.76,
+            "pythia-2.8b": 0.7137,
+            "qwen3-1.7b": 0.9107
+          },
+          "ttr": {
+            "gpt2-xl": 0.5028,
+            "phi-1.5": 0.5022,
+            "pythia-2.8b": 0.5005,
+            "qwen3-1.7b": 0.7106
+          },
+          "variance_half": {
+            "gpt2-xl": 0.7953,
+            "phi-1.5": 0.7506,
+            "pythia-2.8b": 0.75,
+            "qwen3-1.7b": 0.917
+          },
+          "zlib_ratio": {
+            "gpt2-xl": 0.55135,
+            "phi-1.5": 0.75745,
+            "pythia-2.8b": 0.50485,
+            "qwen3-1.7b": 0.60625
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    },
+    "xsum_blackbox_short": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "bigram_unique": {
+          "mean_source_auc": 0.4735625,
+          "worst_source_auc": 0.43995,
+          "pooled_auc": 0.473434375
+        },
+        "binoculars_single": {
+          "mean_source_auc": 0.7547,
+          "worst_source_auc": 0.6958,
+          "pooled_auc": 0.749275
+        },
+        "cap_frac": {
+          "mean_source_auc": 0.6990375,
+          "worst_source_auc": 0.66435,
+          "pooled_auc": 0.70035625
+        },
+        "combo_sdpp_fdg": {
+          "mean_source_auc": 0.769125,
+          "worst_source_auc": 0.6944,
+          "pooled_auc": 0.76706875
+        },
+        "digit_frac": {
+          "mean_source_auc": 0.5429,
+          "worst_source_auc": 0.4964,
+          "pooled_auc": 0.5422375
+        },
+        "fdg_analytic": {
+          "mean_source_auc": 0.755625,
+          "worst_source_auc": 0.6941,
+          "pooled_auc": 0.7505875
+        },
+        "hybrid_sdpp_ttr": {
+          "mean_source_auc": 0.5,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.5
+        },
+        "hybrid_sdpp_zlib": {
+          "mean_source_auc": 0.5632,
+          "worst_source_auc": 0.4899,
+          "pooled_auc": 0.56341875
+        },
+        "likelihood_baseline": {
+          "mean_source_auc": 0.57955,
+          "worst_source_auc": 0.5503,
+          "pooled_auc": 0.57893125
+        },
+        "mean_word_len": {
+          "mean_source_auc": 0.5967,
+          "worst_source_auc": 0.48035,
+          "pooled_auc": 0.597871875
+        },
+        "punct_rate": {
+          "mean_source_auc": 0.45115,
+          "worst_source_auc": 0.39375,
+          "pooled_auc": 0.4505
+        },
+        "quote_rate": {
+          "mean_source_auc": 0.53425,
+          "worst_source_auc": 0.5079,
+          "pooled_auc": 0.5336875
+        },
+        "random": {
+          "mean_source_auc": 0.524775,
+          "worst_source_auc": 0.4785,
+          "pooled_auc": 0.52568125
+        },
+        "resid_plus_fdg": {
+          "mean_source_auc": 0.7373500000000001,
+          "worst_source_auc": 0.6694,
+          "pooled_auc": 0.7357
+        },
+        "sd_half": {
+          "mean_source_auc": 0.652175,
+          "worst_source_auc": 0.6069,
+          "pooled_auc": 0.65520625
+        },
+        "sd_ref": {
+          "mean_source_auc": 0.728275,
+          "worst_source_auc": 0.6518,
+          "pooled_auc": 0.72630625
+        },
+        "sdpp_c10": {
+          "mean_source_auc": 0.7444,
+          "worst_source_auc": 0.6653,
+          "pooled_auc": 0.74305625
+        },
+        "sdpp_c1000": {
+          "mean_source_auc": 0.7555499999999999,
+          "worst_source_auc": 0.6769,
+          "pooled_auc": 0.755825
+        },
+        "sdpp_c3": {
+          "mean_source_auc": 0.7175500000000001,
+          "worst_source_auc": 0.6291,
+          "pooled_auc": 0.71451875
+        },
+        "sdpp_half": {
+          "mean_source_auc": 0.678225,
+          "worst_source_auc": 0.6298,
+          "pooled_auc": 0.67799375
+        },
+        "sdpp_plus_0.25fdg": {
+          "mean_source_auc": 0.7641249999999999,
+          "worst_source_auc": 0.6832,
+          "pooled_auc": 0.7631625
+        },
+        "sdpp_plus_0.5fdg": {
+          "mean_source_auc": 0.7675000000000001,
+          "worst_source_auc": 0.6872,
+          "pooled_auc": 0.7661875
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.756275,
+          "worst_source_auc": 0.6696,
+          "pooled_auc": 0.75591875
+        },
+        "sdpp_resid": {
+          "mean_source_auc": 0.6853750000000001,
+          "worst_source_auc": 0.6129,
+          "pooled_auc": 0.685825
+        },
+        "sdpp_seed1": {
+          "mean_source_auc": 0.7528250000000001,
+          "worst_source_auc": 0.6696,
+          "pooled_auc": 0.75340625
+        },
+        "sdpp_seed2": {
+          "mean_source_auc": 0.756325,
+          "worst_source_auc": 0.6719,
+          "pooled_auc": 0.75675
+        },
+        "sdpp_seed3": {
+          "mean_source_auc": 0.753075,
+          "worst_source_auc": 0.6684,
+          "pooled_auc": 0.752775
+        },
+        "sdpp_stdresid": {
+          "mean_source_auc": 0.6340749999999999,
+          "worst_source_auc": 0.5699,
+          "pooled_auc": 0.634825
+        },
+        "sdpp_temp09": {
+          "mean_source_auc": 0.75985,
+          "worst_source_auc": 0.6718,
+          "pooled_auc": 0.75810625
+        },
+        "sdpp_topk50": {
+          "mean_source_auc": 0.6869749999999999,
+          "worst_source_auc": 0.62,
+          "pooled_auc": 0.685225
+        },
+        "ttr": {
+          "mean_source_auc": 0.5,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.5
+        },
+        "variance_half": {
+          "mean_source_auc": 0.733725,
+          "worst_source_auc": 0.6521,
+          "pooled_auc": 0.7311625
+        },
+        "zlib_ratio": {
+          "mean_source_auc": 0.5632,
+          "worst_source_auc": 0.4899,
+          "pooled_auc": 0.56341875
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.57955,
+          "worst_source_auc": 0.5503,
+          "pooled_auc": 0.57893125,
+          "per_source_auc": {
+            "gpt2-xl": 0.5747,
+            "phi-1.5": 0.5503,
+            "pythia-2.8b": 0.556,
+            "qwen3-1.7b": 0.6372
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.6108,
+          "worst_source_auc": 0.5701,
+          "pooled_auc": 0.60831875,
+          "per_source_auc": {
+            "gpt2-xl": 0.6139,
+            "phi-1.5": 0.5701,
+            "pythia-2.8b": 0.5858,
+            "qwen3-1.7b": 0.6734
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.66435,
+          "worst_source_auc": 0.6031,
+          "pooled_auc": 0.657825,
+          "per_source_auc": {
+            "gpt2-xl": 0.6798,
+            "phi-1.5": 0.6031,
+            "pythia-2.8b": 0.6445,
+            "qwen3-1.7b": 0.73
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.755625,
+          "worst_source_auc": 0.6941,
+          "pooled_auc": 0.7505875,
+          "per_source_auc": {
+            "gpt2-xl": 0.7167,
+            "phi-1.5": 0.6941,
+            "pythia-2.8b": 0.7064,
+            "qwen3-1.7b": 0.9053
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "bigram_unique": {
+            "gpt2-xl": 0.44435,
+            "phi-1.5": 0.43995,
+            "pythia-2.8b": 0.5058,
+            "qwen3-1.7b": 0.50415
+          },
+          "binoculars_single": {
+            "gpt2-xl": 0.7159,
+            "phi-1.5": 0.6958,
+            "pythia-2.8b": 0.7062,
+            "qwen3-1.7b": 0.9009
+          },
+          "cap_frac": {
+            "gpt2-xl": 0.66435,
+            "phi-1.5": 0.7252,
+            "pythia-2.8b": 0.6692,
+            "qwen3-1.7b": 0.7374
+          },
+          "combo_sdpp_fdg": {
+            "gpt2-xl": 0.7676,
+            "phi-1.5": 0.6944,
+            "pythia-2.8b": 0.7307,
+            "qwen3-1.7b": 0.8838
+          },
+          "digit_frac": {
+            "gpt2-xl": 0.60095,
+            "phi-1.5": 0.53985,
+            "pythia-2.8b": 0.5344,
+            "qwen3-1.7b": 0.4964
+          },
+          "fdg_analytic": {
+            "gpt2-xl": 0.7167,
+            "phi-1.5": 0.6941,
+            "pythia-2.8b": 0.7064,
+            "qwen3-1.7b": 0.9053
+          },
+          "hybrid_sdpp_ttr": {
+            "gpt2-xl": 0.5,
+            "phi-1.5": 0.5,
+            "pythia-2.8b": 0.5,
+            "qwen3-1.7b": 0.5
+          },
+          "hybrid_sdpp_zlib": {
+            "gpt2-xl": 0.61115,
+            "phi-1.5": 0.62695,
+            "pythia-2.8b": 0.4899,
+            "qwen3-1.7b": 0.5248
+          },
+          "likelihood_baseline": {
+            "gpt2-xl": 0.5747,
+            "phi-1.5": 0.5503,
+            "pythia-2.8b": 0.556,
+            "qwen3-1.7b": 0.6372
+          },
+          "mean_word_len": {
+            "gpt2-xl": 0.6094,
+            "phi-1.5": 0.48035,
+            "pythia-2.8b": 0.64315,
+            "qwen3-1.7b": 0.6539
+          },
+          "punct_rate": {
+            "gpt2-xl": 0.4899,
+            "phi-1.5": 0.4559,
+            "pythia-2.8b": 0.46505,
+            "qwen3-1.7b": 0.39375
+          },
+          "quote_rate": {
+            "gpt2-xl": 0.5079,
+            "phi-1.5": 0.56645,
+            "pythia-2.8b": 0.52585,
+            "qwen3-1.7b": 0.5368
+          },
+          "random": {
+            "gpt2-xl": 0.4785,
+            "phi-1.5": 0.5471,
+            "pythia-2.8b": 0.5057,
+            "qwen3-1.7b": 0.5678
+          },
+          "resid_plus_fdg": {
+            "gpt2-xl": 0.7174,
+            "phi-1.5": 0.6694,
+            "pythia-2.8b": 0.6983,
+            "qwen3-1.7b": 0.8643
+          },
+          "sd_half": {
+            "gpt2-xl": 0.6228,
+            "phi-1.5": 0.6069,
+            "pythia-2.8b": 0.6732,
+            "qwen3-1.7b": 0.7058
+          },
+          "sd_ref": {
+            "gpt2-xl": 0.7633,
+            "phi-1.5": 0.6518,
+            "pythia-2.8b": 0.7075,
+            "qwen3-1.7b": 0.7905
+          },
+          "sdpp_c10": {
+            "gpt2-xl": 0.7685,
+            "phi-1.5": 0.6653,
+            "pythia-2.8b": 0.7339,
+            "qwen3-1.7b": 0.8099
+          },
+          "sdpp_c1000": {
+            "gpt2-xl": 0.7805,
+            "phi-1.5": 0.6769,
+            "pythia-2.8b": 0.7283,
+            "qwen3-1.7b": 0.8365
+          },
+          "sdpp_c3": {
+            "gpt2-xl": 0.7485,
+            "phi-1.5": 0.6291,
+            "pythia-2.8b": 0.7305,
+            "qwen3-1.7b": 0.7621
+          },
+          "sdpp_half": {
+            "gpt2-xl": 0.6551,
+            "phi-1.5": 0.6298,
+            "pythia-2.8b": 0.6767,
+            "qwen3-1.7b": 0.7513
+          },
+          "sdpp_plus_0.25fdg": {
+            "gpt2-xl": 0.782,
+            "phi-1.5": 0.6832,
+            "pythia-2.8b": 0.7326,
+            "qwen3-1.7b": 0.8587
+          },
+          "sdpp_plus_0.5fdg": {
+            "gpt2-xl": 0.779,
+            "phi-1.5": 0.6872,
+            "pythia-2.8b": 0.7331,
+            "qwen3-1.7b": 0.8707
+          },
+          "sdpp_ref": {
+            "gpt2-xl": 0.785,
+            "phi-1.5": 0.6696,
+            "pythia-2.8b": 0.7315,
+            "qwen3-1.7b": 0.839
+          },
+          "sdpp_resid": {
+            "gpt2-xl": 0.6868,
+            "phi-1.5": 0.6129,
+            "pythia-2.8b": 0.6625,
+            "qwen3-1.7b": 0.7793
+          },
+          "sdpp_seed1": {
+            "gpt2-xl": 0.7766,
+            "phi-1.5": 0.6696,
+            "pythia-2.8b": 0.726,
+            "qwen3-1.7b": 0.8391
+          },
+          "sdpp_seed2": {
+            "gpt2-xl": 0.791,
+            "phi-1.5": 0.6719,
+            "pythia-2.8b": 0.7308,
+            "qwen3-1.7b": 0.8316
+          },
+          "sdpp_seed3": {
+            "gpt2-xl": 0.7826,
+            "phi-1.5": 0.6684,
+            "pythia-2.8b": 0.7313,
+            "qwen3-1.7b": 0.83
+          },
+          "sdpp_stdresid": {
+            "gpt2-xl": 0.6223,
+            "phi-1.5": 0.5699,
+            "pythia-2.8b": 0.599,
+            "qwen3-1.7b": 0.7451
+          },
+          "sdpp_temp09": {
+            "gpt2-xl": 0.7859,
+            "phi-1.5": 0.6718,
+            "pythia-2.8b": 0.7427,
+            "qwen3-1.7b": 0.839
+          },
+          "sdpp_topk50": {
+            "gpt2-xl": 0.7383,
+            "phi-1.5": 0.62,
+            "pythia-2.8b": 0.6624,
+            "qwen3-1.7b": 0.7272
+          },
+          "ttr": {
+            "gpt2-xl": 0.5,
+            "phi-1.5": 0.5,
+            "pythia-2.8b": 0.5,
+            "qwen3-1.7b": 0.5
+          },
+          "variance_half": {
+            "gpt2-xl": 0.762,
+            "phi-1.5": 0.6521,
+            "pythia-2.8b": 0.7233,
+            "qwen3-1.7b": 0.7975
+          },
+          "zlib_ratio": {
+            "gpt2-xl": 0.61115,
+            "phi-1.5": 0.62695,
+            "pythia-2.8b": 0.4899,
+            "qwen3-1.7b": 0.5248
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    }
+  },
+  "status": {
+    "bigram_unique": "ok",
+    "binoculars_single": "ok",
+    "cap_frac": "ok",
+    "combo_sdpp_fdg": "ok",
+    "digit_frac": "ok",
+    "fdg_analytic": "ok",
+    "hybrid_sdpp_ttr": "ok",
+    "hybrid_sdpp_zlib": "ok",
+    "likelihood_baseline": "ok",
+    "mean_word_len": "ok",
+    "punct_rate": "ok",
+    "quote_rate": "ok",
+    "random": "ok",
+    "resid_plus_fdg": "ok",
+    "sd_half": "ok",
+    "sd_ref": "ok",
+    "sdpp_batchz": "score depends on the batch: mean |delta| 0.1196 (limit 0.1), spearman 1.000",
+    "sdpp_c10": "ok",
+    "sdpp_c1000": "ok",
+    "sdpp_c3": "ok",
+    "sdpp_half": "ok",
+    "sdpp_plus_0.25fdg": "ok",
+    "sdpp_plus_0.5fdg": "ok",
+    "sdpp_ref": "ok",
+    "sdpp_resid": "ok",
+    "sdpp_seed1": "ok",
+    "sdpp_seed2": "ok",
+    "sdpp_seed3": "ok",
+    "sdpp_stdresid": "ok",
+    "sdpp_temp09": "ok",
+    "sdpp_topk50": "ok",
+    "specdetectpp": "detector missing from output",
+    "ttr": "ok",
+    "variance_half": "ok",
+    "zlib_ratio": "ok"
+  }
+}

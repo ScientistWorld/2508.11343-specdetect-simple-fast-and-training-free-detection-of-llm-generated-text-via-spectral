@@ -1,0 +1,1 @@
+python redteam/hardening/cheap_detect.py abstain "$1" "$2"

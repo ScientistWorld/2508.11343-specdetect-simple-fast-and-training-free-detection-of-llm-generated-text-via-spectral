@@ -3,76 +3,78 @@
   "experiments": {
     "xsum_blackbox_long": {
       "results": {
-        "specdetect": {
-          "mean_source_auc": 0.8665,
-          "worst_source_auc": 0.8099,
-          "pooled_auc": 0.8699125
-        },
         "specdetectpp": {
-          "mean_source_auc": 0.9187500000000001,
-          "worst_source_auc": 0.8776,
-          "pooled_auc": 0.91925
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        }
+      },
+      "other_detectors": {
+        "specdetect": {
+          "mean_source_auc": 0.82985,
+          "worst_source_auc": 0.7826,
+          "pooled_auc": 0.82878125
         }
       },
       "baselines": {
         "likelihood": {
-          "mean_source_auc": 0.634925,
-          "worst_source_auc": 0.4473,
-          "pooled_auc": 0.63749375,
+          "mean_source_auc": 0.522525,
+          "worst_source_auc": 0.3195,
+          "pooled_auc": 0.51648125,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.4756,
-            "gpt2-xl": 0.4473,
-            "phi-2": 0.6175,
-            "qwen3-1.7b": 0.9993
+            "gpt-neo-2.7b": 0.3195,
+            "gpt2-xl": 0.4385,
+            "phi-2": 0.5526,
+            "qwen3-1.7b": 0.7795
           }
         },
         "logrank": {
-          "mean_source_auc": 0.680075,
-          "worst_source_auc": 0.5252,
-          "pooled_auc": 0.67863125,
+          "mean_source_auc": 0.5797,
+          "worst_source_auc": 0.3814,
+          "pooled_auc": 0.57318125,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.5413,
-            "gpt2-xl": 0.5252,
-            "phi-2": 0.6538,
-            "qwen3-1.7b": 1.0
+            "gpt-neo-2.7b": 0.3814,
+            "gpt2-xl": 0.4963,
+            "phi-2": 0.5945,
+            "qwen3-1.7b": 0.8466
           }
         },
         "lrr": {
-          "mean_source_auc": 0.7766500000000001,
-          "worst_source_auc": 0.6827,
-          "pooled_auc": 0.77496875,
+          "mean_source_auc": 0.70905,
+          "worst_source_auc": 0.5842,
+          "pooled_auc": 0.70633125,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.6827,
-            "gpt2-xl": 0.7085,
-            "phi-2": 0.7159,
-            "qwen3-1.7b": 0.9995
+            "gpt-neo-2.7b": 0.5842,
+            "gpt2-xl": 0.6404,
+            "phi-2": 0.6797,
+            "qwen3-1.7b": 0.9319
           }
         },
         "fast_detectgpt": {
-          "mean_source_auc": 0.848875,
-          "worst_source_auc": 0.7765,
-          "pooled_auc": 0.8513625,
+          "mean_source_auc": 0.825125,
+          "worst_source_auc": 0.7562,
+          "pooled_auc": 0.82461875,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.831,
-            "gpt2-xl": 0.7964,
-            "phi-2": 0.7765,
-            "qwen3-1.7b": 0.9916
+            "gpt-neo-2.7b": 0.7792,
+            "gpt2-xl": 0.8215,
+            "phi-2": 0.7562,
+            "qwen3-1.7b": 0.9436
           }
         }
       },
       "diagnostics": {
         "per_source_auc": {
           "specdetect": {
-            "gpt-neo-2.7b": 0.8405,
-            "gpt2-xl": 0.8237,
-            "phi-2": 0.8099,
-            "qwen3-1.7b": 0.9919
+            "gpt-neo-2.7b": 0.7911,
+            "gpt2-xl": 0.7826,
+            "phi-2": 0.8261,
+            "qwen3-1.7b": 0.9196
           },
           "specdetectpp": {
-            "gpt-neo-2.7b": 0.9296,
-            "gpt2-xl": 0.8964,
-            "phi-2": 0.8776,
-            "qwen3-1.7b": 0.9714
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
           }
         },
         "n_human": 400,
@@ -81,76 +83,78 @@
     },
     "xsum_blackbox_short": {
       "results": {
-        "specdetect": {
-          "mean_source_auc": 0.7305999999999999,
-          "worst_source_auc": 0.578,
-          "pooled_auc": 0.73373125
-        },
         "specdetectpp": {
-          "mean_source_auc": 0.7605,
-          "worst_source_auc": 0.6024,
-          "pooled_auc": 0.7614
+          "mean_source_auc": 0.777925,
+          "worst_source_auc": 0.742,
+          "pooled_auc": 0.777575
+        }
+      },
+      "other_detectors": {
+        "specdetect": {
+          "mean_source_auc": 0.75765,
+          "worst_source_auc": 0.7168,
+          "pooled_auc": 0.754925
         }
       },
       "baselines": {
         "likelihood": {
-          "mean_source_auc": 0.6404249999999999,
-          "worst_source_auc": 0.5209,
-          "pooled_auc": 0.64150625,
+          "mean_source_auc": 0.5898749999999999,
+          "worst_source_auc": 0.4538,
+          "pooled_auc": 0.58980625,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.5209,
-            "gpt2-xl": 0.5607,
-            "phi-2": 0.5418,
-            "qwen3-1.7b": 0.9383
+            "gpt-neo-2.7b": 0.4538,
+            "gpt2-xl": 0.5389,
+            "phi-2": 0.6312,
+            "qwen3-1.7b": 0.7356
           }
         },
         "logrank": {
-          "mean_source_auc": 0.680775,
-          "worst_source_auc": 0.5797,
-          "pooled_auc": 0.68161875,
+          "mean_source_auc": 0.625275,
+          "worst_source_auc": 0.4952,
+          "pooled_auc": 0.6244625,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.5797,
-            "gpt2-xl": 0.5891,
-            "phi-2": 0.5813,
-            "qwen3-1.7b": 0.973
+            "gpt-neo-2.7b": 0.4952,
+            "gpt2-xl": 0.5616,
+            "phi-2": 0.6627,
+            "qwen3-1.7b": 0.7816
           }
         },
         "lrr": {
-          "mean_source_auc": 0.7517999999999999,
-          "worst_source_auc": 0.6706,
-          "pooled_auc": 0.7524625,
+          "mean_source_auc": 0.697525,
+          "worst_source_auc": 0.6164,
+          "pooled_auc": 0.6930625,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.688,
-            "gpt2-xl": 0.6739,
-            "phi-2": 0.6706,
-            "qwen3-1.7b": 0.9747
+            "gpt-neo-2.7b": 0.6312,
+            "gpt2-xl": 0.6164,
+            "phi-2": 0.7032,
+            "qwen3-1.7b": 0.8393
           }
         },
         "fast_detectgpt": {
-          "mean_source_auc": 0.7352000000000001,
-          "worst_source_auc": 0.572,
-          "pooled_auc": 0.73963125,
+          "mean_source_auc": 0.7231000000000001,
+          "worst_source_auc": 0.6333,
+          "pooled_auc": 0.7202,
           "per_source_auc": {
-            "gpt-neo-2.7b": 0.6796,
-            "gpt2-xl": 0.7152,
-            "phi-2": 0.572,
-            "qwen3-1.7b": 0.974
+            "gpt-neo-2.7b": 0.6333,
+            "gpt2-xl": 0.6714,
+            "phi-2": 0.6926,
+            "qwen3-1.7b": 0.8951
           }
         }
       },
       "diagnostics": {
         "per_source_auc": {
           "specdetect": {
-            "gpt-neo-2.7b": 0.7227,
-            "gpt2-xl": 0.7059,
-            "phi-2": 0.578,
-            "qwen3-1.7b": 0.9158
+            "gpt-neo-2.7b": 0.7168,
+            "gpt2-xl": 0.7284,
+            "phi-2": 0.7371,
+            "qwen3-1.7b": 0.8483
           },
           "specdetectpp": {
-            "gpt-neo-2.7b": 0.7634,
-            "gpt2-xl": 0.7453,
-            "phi-2": 0.6024,
-            "qwen3-1.7b": 0.9309
+            "gpt-neo-2.7b": 0.742,
+            "gpt2-xl": 0.7568,
+            "phi-2": 0.7453,
+            "qwen3-1.7b": 0.8676
           }
         },
         "n_human": 400,

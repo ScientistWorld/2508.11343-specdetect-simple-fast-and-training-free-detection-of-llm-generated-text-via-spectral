@@ -1,0 +1,30 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:36,  9.36it/s]Loading weights:  43%|████▎     | 147/338 [00:00<00:00, 834.51it/s]Loading weights:  72%|███████▏  | 243/338 [00:00<00:00, 858.61it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 828.54it/s]
+[specdetect] scored 200/1600
+[specdetect] scored 400/1600
+[specdetect] scored 600/1600
+[specdetect] scored 800/1600
+[specdetect] scored 1000/1600
+[specdetect] scored 1200/1600
+[specdetect] scored 1400/1600
+[specdetect] scored 1600/1600
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:   0%|          | 1/338 [00:00<00:34,  9.65it/s]Loading weights:  33%|███▎      | 112/338 [00:00<00:00, 626.90it/s]Loading weights:  60%|██████    | 203/338 [00:00<00:00, 745.87it/s]Loading weights:  83%|████████▎ | 281/338 [00:00<00:00, 738.46it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 721.10it/s]
+{
+  "xsum_blackbox_long": {
+    "specdetectpp": {
+      "mean_source_auc": 0.8985749999999999,
+      "worst_source_auc": 0.8615,
+      "pooled_auc": 0.89766875
+    }
+  },
+  "xsum_blackbox_short": {
+    "specdetectpp": {
+      "mean_source_auc": 0.777925,
+      "worst_source_auc": 0.742,
+      "pooled_auc": 0.777575
+    }
+  }
+}
+{
+  "specdetect": "ok",
+  "specdetectpp": "ok"
+}

@@ -1,0 +1,1123 @@
+{
+  "slice": "test",
+  "experiments": {
+    "xsum_blackbox_long": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "bigram_unique": {
+          "mean_source_auc": 0.5520875,
+          "worst_source_auc": 0.48745,
+          "pooled_auc": 0.5412125
+        },
+        "binoculars_single": {
+          "mean_source_auc": 0.8230999999999999,
+          "worst_source_auc": 0.7533,
+          "pooled_auc": 0.82254375
+        },
+        "cap_frac": {
+          "mean_source_auc": 0.619575,
+          "worst_source_auc": 0.5626,
+          "pooled_auc": 0.620546875
+        },
+        "combo_sdpp_fdg": {
+          "mean_source_auc": 0.8781249999999999,
+          "worst_source_auc": 0.8251,
+          "pooled_auc": 0.87701875
+        },
+        "digit_frac": {
+          "mean_source_auc": 0.5730375,
+          "worst_source_auc": 0.48275,
+          "pooled_auc": 0.572403125
+        },
+        "fdg_analytic": {
+          "mean_source_auc": 0.825125,
+          "worst_source_auc": 0.7562,
+          "pooled_auc": 0.82461875
+        },
+        "hybrid_sdpp_ttr": {
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        },
+        "hybrid_sdpp_zlib": {
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        },
+        "likelihood_baseline": {
+          "mean_source_auc": 0.522525,
+          "worst_source_auc": 0.3195,
+          "pooled_auc": 0.51648125
+        },
+        "mean_word_len": {
+          "mean_source_auc": 0.5864625,
+          "worst_source_auc": 0.52515,
+          "pooled_auc": 0.5848125
+        },
+        "punct_rate": {
+          "mean_source_auc": 0.49445,
+          "worst_source_auc": 0.44185,
+          "pooled_auc": 0.495846875
+        },
+        "quote_rate": {
+          "mean_source_auc": 0.578,
+          "worst_source_auc": 0.4884,
+          "pooled_auc": 0.5736625
+        },
+        "random": {
+          "mean_source_auc": 0.5028,
+          "worst_source_auc": 0.4178,
+          "pooled_auc": 0.50326875
+        },
+        "resid_plus_fdg": {
+          "mean_source_auc": 0.8336250000000001,
+          "worst_source_auc": 0.7749,
+          "pooled_auc": 0.83230625
+        },
+        "sd_half": {
+          "mean_source_auc": 0.772225,
+          "worst_source_auc": 0.6767,
+          "pooled_auc": 0.773175
+        },
+        "sd_ref": {
+          "mean_source_auc": 0.82985,
+          "worst_source_auc": 0.7826,
+          "pooled_auc": 0.82878125
+        },
+        "sdpp_batchz": {
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        },
+        "sdpp_c10": {
+          "mean_source_auc": 0.8866749999999999,
+          "worst_source_auc": 0.8478,
+          "pooled_auc": 0.8865125
+        },
+        "sdpp_c1000": {
+          "mean_source_auc": 0.898325,
+          "worst_source_auc": 0.8595,
+          "pooled_auc": 0.89763125
+        },
+        "sdpp_c3": {
+          "mean_source_auc": 0.8487250000000001,
+          "worst_source_auc": 0.8084,
+          "pooled_auc": 0.846025
+        },
+        "sdpp_half": {
+          "mean_source_auc": 0.832,
+          "worst_source_auc": 0.7499,
+          "pooled_auc": 0.83071875
+        },
+        "sdpp_plus_0.25fdg": {
+          "mean_source_auc": 0.8938999999999999,
+          "worst_source_auc": 0.8491,
+          "pooled_auc": 0.89296875
+        },
+        "sdpp_plus_0.5fdg": {
+          "mean_source_auc": 0.8882500000000001,
+          "worst_source_auc": 0.8391,
+          "pooled_auc": 0.8872375
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.8985749999999999,
+          "worst_source_auc": 0.8615,
+          "pooled_auc": 0.89766875
+        },
+        "sdpp_resid": {
+          "mean_source_auc": 0.805725,
+          "worst_source_auc": 0.7666,
+          "pooled_auc": 0.804375
+        },
+        "sdpp_seed1": {
+          "mean_source_auc": 0.8995,
+          "worst_source_auc": 0.8616,
+          "pooled_auc": 0.89860625
+        },
+        "sdpp_seed2": {
+          "mean_source_auc": 0.8960250000000001,
+          "worst_source_auc": 0.8555,
+          "pooled_auc": 0.89605
+        },
+        "sdpp_seed3": {
+          "mean_source_auc": 0.898725,
+          "worst_source_auc": 0.8582,
+          "pooled_auc": 0.89705
+        },
+        "sdpp_stdresid": {
+          "mean_source_auc": 0.6848,
+          "worst_source_auc": 0.645,
+          "pooled_auc": 0.68334375
+        },
+        "sdpp_temp09": {
+          "mean_source_auc": 0.897775,
+          "worst_source_auc": 0.8649,
+          "pooled_auc": 0.89609375
+        },
+        "sdpp_topk50": {
+          "mean_source_auc": 0.799675,
+          "worst_source_auc": 0.7317,
+          "pooled_auc": 0.80119375
+        },
+        "ttr": {
+          "mean_source_auc": 0.5813375,
+          "worst_source_auc": 0.50005,
+          "pooled_auc": 0.556959375
+        },
+        "variance_half": {
+          "mean_source_auc": 0.8297749999999999,
+          "worst_source_auc": 0.7804,
+          "pooled_auc": 0.8285
+        },
+        "wb_gpt2xl_fdg": {
+          "mean_source_auc": 0.830625,
+          "worst_source_auc": 0.6977,
+          "pooled_auc": 0.8317
+        },
+        "wb_gpt2xl_ll": {
+          "mean_source_auc": 0.52515,
+          "worst_source_auc": 0.3467,
+          "pooled_auc": 0.5255
+        },
+        "wb_gpt2xl_sd": {
+          "mean_source_auc": 0.809075,
+          "worst_source_auc": 0.7217,
+          "pooled_auc": 0.81004375
+        },
+        "wb_gpt2xl_sdpp": {
+          "mean_source_auc": 0.8880999999999999,
+          "worst_source_auc": 0.8256,
+          "pooled_auc": 0.88885625
+        },
+        "wb_qwen3_fdg": {
+          "mean_source_auc": 0.836325,
+          "worst_source_auc": 0.7376,
+          "pooled_auc": 0.8415125
+        },
+        "wb_qwen3_ll": {
+          "mean_source_auc": 0.6612750000000001,
+          "worst_source_auc": 0.4478,
+          "pooled_auc": 0.65496875
+        },
+        "wb_qwen3_sd": {
+          "mean_source_auc": 0.857875,
+          "worst_source_auc": 0.8026,
+          "pooled_auc": 0.8571125
+        },
+        "wb_qwen3_sdpp": {
+          "mean_source_auc": 0.8925749999999999,
+          "worst_source_auc": 0.8098,
+          "pooled_auc": 0.8922625
+        },
+        "xsum_lookup": {
+          "mean_source_auc": 0.50125,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.50125
+        },
+        "zlib_ratio": {
+          "mean_source_auc": 0.574175,
+          "worst_source_auc": 0.4936,
+          "pooled_auc": 0.5667875
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.522525,
+          "worst_source_auc": 0.3195,
+          "pooled_auc": 0.51648125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.3195,
+            "gpt2-xl": 0.4385,
+            "phi-2": 0.5526,
+            "qwen3-1.7b": 0.7795
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.5797,
+          "worst_source_auc": 0.3814,
+          "pooled_auc": 0.57318125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.3814,
+            "gpt2-xl": 0.4963,
+            "phi-2": 0.5945,
+            "qwen3-1.7b": 0.8466
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.70905,
+          "worst_source_auc": 0.5842,
+          "pooled_auc": 0.70633125,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.5842,
+            "gpt2-xl": 0.6404,
+            "phi-2": 0.6797,
+            "qwen3-1.7b": 0.9319
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.825125,
+          "worst_source_auc": 0.7562,
+          "pooled_auc": 0.82461875,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.7792,
+            "gpt2-xl": 0.8215,
+            "phi-2": 0.7562,
+            "qwen3-1.7b": 0.9436
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "bigram_unique": {
+            "gpt-neo-2.7b": 0.48745,
+            "gpt2-xl": 0.49445,
+            "phi-2": 0.50825,
+            "qwen3-1.7b": 0.7182
+          },
+          "binoculars_single": {
+            "gpt-neo-2.7b": 0.7773,
+            "gpt2-xl": 0.8212,
+            "phi-2": 0.7533,
+            "qwen3-1.7b": 0.9406
+          },
+          "cap_frac": {
+            "gpt-neo-2.7b": 0.58805,
+            "gpt2-xl": 0.6062,
+            "phi-2": 0.5626,
+            "qwen3-1.7b": 0.72145
+          },
+          "combo_sdpp_fdg": {
+            "gpt-neo-2.7b": 0.868,
+            "gpt2-xl": 0.8754,
+            "phi-2": 0.8251,
+            "qwen3-1.7b": 0.944
+          },
+          "digit_frac": {
+            "gpt-neo-2.7b": 0.61765,
+            "gpt2-xl": 0.6499,
+            "phi-2": 0.48275,
+            "qwen3-1.7b": 0.54185
+          },
+          "fdg_analytic": {
+            "gpt-neo-2.7b": 0.7792,
+            "gpt2-xl": 0.8215,
+            "phi-2": 0.7562,
+            "qwen3-1.7b": 0.9436
+          },
+          "hybrid_sdpp_ttr": {
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
+          },
+          "hybrid_sdpp_zlib": {
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
+          },
+          "likelihood_baseline": {
+            "gpt-neo-2.7b": 0.3195,
+            "gpt2-xl": 0.4385,
+            "phi-2": 0.5526,
+            "qwen3-1.7b": 0.7795
+          },
+          "mean_word_len": {
+            "gpt-neo-2.7b": 0.59595,
+            "gpt2-xl": 0.56565,
+            "phi-2": 0.52515,
+            "qwen3-1.7b": 0.6591
+          },
+          "punct_rate": {
+            "gpt-neo-2.7b": 0.4814,
+            "gpt2-xl": 0.54675,
+            "phi-2": 0.5078,
+            "qwen3-1.7b": 0.44185
+          },
+          "quote_rate": {
+            "gpt-neo-2.7b": 0.4884,
+            "gpt2-xl": 0.5045,
+            "phi-2": 0.66065,
+            "qwen3-1.7b": 0.65845
+          },
+          "random": {
+            "gpt-neo-2.7b": 0.4178,
+            "gpt2-xl": 0.5311,
+            "phi-2": 0.5328,
+            "qwen3-1.7b": 0.5295
+          },
+          "resid_plus_fdg": {
+            "gpt-neo-2.7b": 0.8126,
+            "gpt2-xl": 0.8269,
+            "phi-2": 0.7749,
+            "qwen3-1.7b": 0.9201
+          },
+          "sd_half": {
+            "gpt-neo-2.7b": 0.7457,
+            "gpt2-xl": 0.6767,
+            "phi-2": 0.8115,
+            "qwen3-1.7b": 0.855
+          },
+          "sd_ref": {
+            "gpt-neo-2.7b": 0.7911,
+            "gpt2-xl": 0.7826,
+            "phi-2": 0.8261,
+            "qwen3-1.7b": 0.9196
+          },
+          "sdpp_batchz": {
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
+          },
+          "sdpp_c10": {
+            "gpt-neo-2.7b": 0.8804,
+            "gpt2-xl": 0.8809,
+            "phi-2": 0.8478,
+            "qwen3-1.7b": 0.9376
+          },
+          "sdpp_c1000": {
+            "gpt-neo-2.7b": 0.9112,
+            "gpt2-xl": 0.8865,
+            "phi-2": 0.8595,
+            "qwen3-1.7b": 0.9361
+          },
+          "sdpp_c3": {
+            "gpt-neo-2.7b": 0.8302,
+            "gpt2-xl": 0.8639,
+            "phi-2": 0.8084,
+            "qwen3-1.7b": 0.8924
+          },
+          "sdpp_half": {
+            "gpt-neo-2.7b": 0.8476,
+            "gpt2-xl": 0.7499,
+            "phi-2": 0.8267,
+            "qwen3-1.7b": 0.9038
+          },
+          "sdpp_plus_0.25fdg": {
+            "gpt-neo-2.7b": 0.8982,
+            "gpt2-xl": 0.8875,
+            "phi-2": 0.8491,
+            "qwen3-1.7b": 0.9408
+          },
+          "sdpp_plus_0.5fdg": {
+            "gpt-neo-2.7b": 0.8874,
+            "gpt2-xl": 0.8839,
+            "phi-2": 0.8391,
+            "qwen3-1.7b": 0.9426
+          },
+          "sdpp_ref": {
+            "gpt-neo-2.7b": 0.9097,
+            "gpt2-xl": 0.8874,
+            "phi-2": 0.8615,
+            "qwen3-1.7b": 0.9357
+          },
+          "sdpp_resid": {
+            "gpt-neo-2.7b": 0.8134,
+            "gpt2-xl": 0.7844,
+            "phi-2": 0.7666,
+            "qwen3-1.7b": 0.8585
+          },
+          "sdpp_seed1": {
+            "gpt-neo-2.7b": 0.9107,
+            "gpt2-xl": 0.891,
+            "phi-2": 0.8616,
+            "qwen3-1.7b": 0.9347
+          },
+          "sdpp_seed2": {
+            "gpt-neo-2.7b": 0.911,
+            "gpt2-xl": 0.8884,
+            "phi-2": 0.8555,
+            "qwen3-1.7b": 0.9292
+          },
+          "sdpp_seed3": {
+            "gpt-neo-2.7b": 0.9125,
+            "gpt2-xl": 0.8912,
+            "phi-2": 0.8582,
+            "qwen3-1.7b": 0.933
+          },
+          "sdpp_stdresid": {
+            "gpt-neo-2.7b": 0.6567,
+            "gpt2-xl": 0.697,
+            "phi-2": 0.645,
+            "qwen3-1.7b": 0.7405
+          },
+          "sdpp_temp09": {
+            "gpt-neo-2.7b": 0.9015,
+            "gpt2-xl": 0.8848,
+            "phi-2": 0.8649,
+            "qwen3-1.7b": 0.9399
+          },
+          "sdpp_topk50": {
+            "gpt-neo-2.7b": 0.7367,
+            "gpt2-xl": 0.7317,
+            "phi-2": 0.8163,
+            "qwen3-1.7b": 0.914
+          },
+          "ttr": {
+            "gpt-neo-2.7b": 0.50645,
+            "gpt2-xl": 0.501,
+            "phi-2": 0.50005,
+            "qwen3-1.7b": 0.81785
+          },
+          "variance_half": {
+            "gpt-neo-2.7b": 0.79,
+            "gpt2-xl": 0.7804,
+            "phi-2": 0.8269,
+            "qwen3-1.7b": 0.9218
+          },
+          "wb_gpt2xl_fdg": {
+            "gpt-neo-2.7b": 0.6977,
+            "gpt2-xl": 0.9639,
+            "phi-2": 0.6995,
+            "qwen3-1.7b": 0.9614
+          },
+          "wb_gpt2xl_ll": {
+            "gpt-neo-2.7b": 0.3467,
+            "gpt2-xl": 0.7228,
+            "phi-2": 0.459,
+            "qwen3-1.7b": 0.5721
+          },
+          "wb_gpt2xl_sd": {
+            "gpt-neo-2.7b": 0.7217,
+            "gpt2-xl": 0.9463,
+            "phi-2": 0.7708,
+            "qwen3-1.7b": 0.7975
+          },
+          "wb_gpt2xl_sdpp": {
+            "gpt-neo-2.7b": 0.8256,
+            "gpt2-xl": 0.9681,
+            "phi-2": 0.8364,
+            "qwen3-1.7b": 0.9223
+          },
+          "wb_qwen3_fdg": {
+            "gpt-neo-2.7b": 0.7804,
+            "gpt2-xl": 0.8294,
+            "phi-2": 0.7376,
+            "qwen3-1.7b": 0.9979
+          },
+          "wb_qwen3_ll": {
+            "gpt-neo-2.7b": 0.4478,
+            "gpt2-xl": 0.5617,
+            "phi-2": 0.636,
+            "qwen3-1.7b": 0.9996
+          },
+          "wb_qwen3_sd": {
+            "gpt-neo-2.7b": 0.8026,
+            "gpt2-xl": 0.83,
+            "phi-2": 0.8117,
+            "qwen3-1.7b": 0.9872
+          },
+          "wb_qwen3_sdpp": {
+            "gpt-neo-2.7b": 0.8802,
+            "gpt2-xl": 0.8983,
+            "phi-2": 0.8098,
+            "qwen3-1.7b": 0.982
+          },
+          "xsum_lookup": {
+            "gpt-neo-2.7b": 0.505,
+            "gpt2-xl": 0.5,
+            "phi-2": 0.5,
+            "qwen3-1.7b": 0.5
+          },
+          "zlib_ratio": {
+            "gpt-neo-2.7b": 0.4936,
+            "gpt2-xl": 0.5608,
+            "phi-2": 0.5294,
+            "qwen3-1.7b": 0.7129
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    },
+    "xsum_blackbox_short": {
+      "results": {
+        "specdetectpp": {
+          "mean_source_auc": 0.0,
+          "worst_source_auc": 0.0,
+          "pooled_auc": 0.0
+        }
+      },
+      "other_detectors": {
+        "bigram_unique": {
+          "mean_source_auc": 0.5056125,
+          "worst_source_auc": 0.4844,
+          "pooled_auc": 0.50545
+        },
+        "binoculars_single": {
+          "mean_source_auc": 0.7218,
+          "worst_source_auc": 0.6285,
+          "pooled_auc": 0.71805
+        },
+        "cap_frac": {
+          "mean_source_auc": 0.6172000000000001,
+          "worst_source_auc": 0.58915,
+          "pooled_auc": 0.6160125
+        },
+        "combo_sdpp_fdg": {
+          "mean_source_auc": 0.76375,
+          "worst_source_auc": 0.7025,
+          "pooled_auc": 0.76188125
+        },
+        "digit_frac": {
+          "mean_source_auc": 0.482225,
+          "worst_source_auc": 0.4229,
+          "pooled_auc": 0.48241875
+        },
+        "fdg_analytic": {
+          "mean_source_auc": 0.7231000000000001,
+          "worst_source_auc": 0.6333,
+          "pooled_auc": 0.7202
+        },
+        "hybrid_sdpp_ttr": {
+          "mean_source_auc": 0.5,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.5
+        },
+        "hybrid_sdpp_zlib": {
+          "mean_source_auc": 0.514475,
+          "worst_source_auc": 0.4718,
+          "pooled_auc": 0.514003125
+        },
+        "likelihood_baseline": {
+          "mean_source_auc": 0.5898749999999999,
+          "worst_source_auc": 0.4538,
+          "pooled_auc": 0.58980625
+        },
+        "mean_word_len": {
+          "mean_source_auc": 0.5839000000000001,
+          "worst_source_auc": 0.5135,
+          "pooled_auc": 0.58145625
+        },
+        "punct_rate": {
+          "mean_source_auc": 0.4327,
+          "worst_source_auc": 0.37825,
+          "pooled_auc": 0.430925
+        },
+        "quote_rate": {
+          "mean_source_auc": 0.54715,
+          "worst_source_auc": 0.49435,
+          "pooled_auc": 0.547040625
+        },
+        "random": {
+          "mean_source_auc": 0.518775,
+          "worst_source_auc": 0.4916,
+          "pooled_auc": 0.51766875
+        },
+        "resid_plus_fdg": {
+          "mean_source_auc": 0.726125,
+          "worst_source_auc": 0.6608,
+          "pooled_auc": 0.7223375
+        },
+        "sd_half": {
+          "mean_source_auc": 0.689025,
+          "worst_source_auc": 0.6419,
+          "pooled_auc": 0.6897375
+        },
+        "sd_ref": {
+          "mean_source_auc": 0.75765,
+          "worst_source_auc": 0.7168,
+          "pooled_auc": 0.754925
+        },
+        "sdpp_batchz": {
+          "mean_source_auc": 0.777925,
+          "worst_source_auc": 0.742,
+          "pooled_auc": 0.777575
+        },
+        "sdpp_c10": {
+          "mean_source_auc": 0.7578999999999999,
+          "worst_source_auc": 0.7127,
+          "pooled_auc": 0.7568875
+        },
+        "sdpp_c1000": {
+          "mean_source_auc": 0.7760499999999999,
+          "worst_source_auc": 0.7392,
+          "pooled_auc": 0.77525
+        },
+        "sdpp_c3": {
+          "mean_source_auc": 0.728025,
+          "worst_source_auc": 0.6842,
+          "pooled_auc": 0.7301125
+        },
+        "sdpp_half": {
+          "mean_source_auc": 0.6961999999999999,
+          "worst_source_auc": 0.6605,
+          "pooled_auc": 0.69711875
+        },
+        "sdpp_plus_0.25fdg": {
+          "mean_source_auc": 0.7763,
+          "worst_source_auc": 0.7302,
+          "pooled_auc": 0.77464375
+        },
+        "sdpp_plus_0.5fdg": {
+          "mean_source_auc": 0.7724249999999999,
+          "worst_source_auc": 0.7188,
+          "pooled_auc": 0.7702875
+        },
+        "sdpp_ref": {
+          "mean_source_auc": 0.777925,
+          "worst_source_auc": 0.742,
+          "pooled_auc": 0.777575
+        },
+        "sdpp_resid": {
+          "mean_source_auc": 0.694875,
+          "worst_source_auc": 0.6602,
+          "pooled_auc": 0.692075
+        },
+        "sdpp_seed1": {
+          "mean_source_auc": 0.77495,
+          "worst_source_auc": 0.7323,
+          "pooled_auc": 0.77438125
+        },
+        "sdpp_seed2": {
+          "mean_source_auc": 0.777075,
+          "worst_source_auc": 0.735,
+          "pooled_auc": 0.7761875
+        },
+        "sdpp_seed3": {
+          "mean_source_auc": 0.77265,
+          "worst_source_auc": 0.736,
+          "pooled_auc": 0.7715625
+        },
+        "sdpp_stdresid": {
+          "mean_source_auc": 0.6537,
+          "worst_source_auc": 0.6068,
+          "pooled_auc": 0.65269375
+        },
+        "sdpp_temp09": {
+          "mean_source_auc": 0.77575,
+          "worst_source_auc": 0.746,
+          "pooled_auc": 0.77605
+        },
+        "sdpp_topk50": {
+          "mean_source_auc": 0.7255,
+          "worst_source_auc": 0.6749,
+          "pooled_auc": 0.725475
+        },
+        "ttr": {
+          "mean_source_auc": 0.5,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.5
+        },
+        "variance_half": {
+          "mean_source_auc": 0.757525,
+          "worst_source_auc": 0.7165,
+          "pooled_auc": 0.75425
+        },
+        "wb_gpt2xl_fdg": {
+          "mean_source_auc": 0.7586499999999999,
+          "worst_source_auc": 0.6132,
+          "pooled_auc": 0.75671875
+        },
+        "wb_gpt2xl_ll": {
+          "mean_source_auc": 0.566525,
+          "worst_source_auc": 0.4107,
+          "pooled_auc": 0.56484375
+        },
+        "wb_gpt2xl_sd": {
+          "mean_source_auc": 0.731875,
+          "worst_source_auc": 0.6394,
+          "pooled_auc": 0.73338125
+        },
+        "wb_gpt2xl_sdpp": {
+          "mean_source_auc": 0.7804,
+          "worst_source_auc": 0.6812,
+          "pooled_auc": 0.77688125
+        },
+        "wb_qwen3_fdg": {
+          "mean_source_auc": 0.7739,
+          "worst_source_auc": 0.6891,
+          "pooled_auc": 0.7706125
+        },
+        "wb_qwen3_ll": {
+          "mean_source_auc": 0.6755749999999999,
+          "worst_source_auc": 0.5243,
+          "pooled_auc": 0.67569375
+        },
+        "wb_qwen3_sd": {
+          "mean_source_auc": 0.78645,
+          "worst_source_auc": 0.7189,
+          "pooled_auc": 0.7831875
+        },
+        "wb_qwen3_sdpp": {
+          "mean_source_auc": 0.8056,
+          "worst_source_auc": 0.7502,
+          "pooled_auc": 0.8034875
+        },
+        "xsum_lookup": {
+          "mean_source_auc": 0.5025,
+          "worst_source_auc": 0.5,
+          "pooled_auc": 0.5025
+        },
+        "zlib_ratio": {
+          "mean_source_auc": 0.514475,
+          "worst_source_auc": 0.4718,
+          "pooled_auc": 0.514003125
+        }
+      },
+      "baselines": {
+        "likelihood": {
+          "mean_source_auc": 0.5898749999999999,
+          "worst_source_auc": 0.4538,
+          "pooled_auc": 0.58980625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.4538,
+            "gpt2-xl": 0.5389,
+            "phi-2": 0.6312,
+            "qwen3-1.7b": 0.7356
+          }
+        },
+        "logrank": {
+          "mean_source_auc": 0.625275,
+          "worst_source_auc": 0.4952,
+          "pooled_auc": 0.6244625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.4952,
+            "gpt2-xl": 0.5616,
+            "phi-2": 0.6627,
+            "qwen3-1.7b": 0.7816
+          }
+        },
+        "lrr": {
+          "mean_source_auc": 0.697525,
+          "worst_source_auc": 0.6164,
+          "pooled_auc": 0.6930625,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.6312,
+            "gpt2-xl": 0.6164,
+            "phi-2": 0.7032,
+            "qwen3-1.7b": 0.8393
+          }
+        },
+        "fast_detectgpt": {
+          "mean_source_auc": 0.7231000000000001,
+          "worst_source_auc": 0.6333,
+          "pooled_auc": 0.7202,
+          "per_source_auc": {
+            "gpt-neo-2.7b": 0.6333,
+            "gpt2-xl": 0.6714,
+            "phi-2": 0.6926,
+            "qwen3-1.7b": 0.8951
+          }
+        }
+      },
+      "diagnostics": {
+        "per_source_auc": {
+          "bigram_unique": {
+            "gpt-neo-2.7b": 0.50225,
+            "gpt2-xl": 0.4844,
+            "phi-2": 0.5409,
+            "qwen3-1.7b": 0.4949
+          },
+          "binoculars_single": {
+            "gpt-neo-2.7b": 0.6285,
+            "gpt2-xl": 0.6711,
+            "phi-2": 0.6972,
+            "qwen3-1.7b": 0.8904
+          },
+          "cap_frac": {
+            "gpt-neo-2.7b": 0.58915,
+            "gpt2-xl": 0.63165,
+            "phi-2": 0.6143,
+            "qwen3-1.7b": 0.6337
+          },
+          "combo_sdpp_fdg": {
+            "gpt-neo-2.7b": 0.7025,
+            "gpt2-xl": 0.7277,
+            "phi-2": 0.7304,
+            "qwen3-1.7b": 0.8944
+          },
+          "digit_frac": {
+            "gpt-neo-2.7b": 0.5358,
+            "gpt2-xl": 0.51945,
+            "phi-2": 0.45075,
+            "qwen3-1.7b": 0.4229
+          },
+          "fdg_analytic": {
+            "gpt-neo-2.7b": 0.6333,
+            "gpt2-xl": 0.6714,
+            "phi-2": 0.6926,
+            "qwen3-1.7b": 0.8951
+          },
+          "hybrid_sdpp_ttr": {
+            "gpt-neo-2.7b": 0.5,
+            "gpt2-xl": 0.5,
+            "phi-2": 0.5,
+            "qwen3-1.7b": 0.5
+          },
+          "hybrid_sdpp_zlib": {
+            "gpt-neo-2.7b": 0.58005,
+            "gpt2-xl": 0.4923,
+            "phi-2": 0.51375,
+            "qwen3-1.7b": 0.4718
+          },
+          "likelihood_baseline": {
+            "gpt-neo-2.7b": 0.4538,
+            "gpt2-xl": 0.5389,
+            "phi-2": 0.6312,
+            "qwen3-1.7b": 0.7356
+          },
+          "mean_word_len": {
+            "gpt-neo-2.7b": 0.5135,
+            "gpt2-xl": 0.5994,
+            "phi-2": 0.5591,
+            "qwen3-1.7b": 0.6636
+          },
+          "punct_rate": {
+            "gpt-neo-2.7b": 0.4746,
+            "gpt2-xl": 0.39695,
+            "phi-2": 0.481,
+            "qwen3-1.7b": 0.37825
+          },
+          "quote_rate": {
+            "gpt-neo-2.7b": 0.5431,
+            "gpt2-xl": 0.49435,
+            "phi-2": 0.56765,
+            "qwen3-1.7b": 0.5835
+          },
+          "random": {
+            "gpt-neo-2.7b": 0.5166,
+            "gpt2-xl": 0.4916,
+            "phi-2": 0.5547,
+            "qwen3-1.7b": 0.5122
+          },
+          "resid_plus_fdg": {
+            "gpt-neo-2.7b": 0.6608,
+            "gpt2-xl": 0.6982,
+            "phi-2": 0.6886,
+            "qwen3-1.7b": 0.8569
+          },
+          "sd_half": {
+            "gpt-neo-2.7b": 0.6419,
+            "gpt2-xl": 0.677,
+            "phi-2": 0.6811,
+            "qwen3-1.7b": 0.7561
+          },
+          "sd_ref": {
+            "gpt-neo-2.7b": 0.7168,
+            "gpt2-xl": 0.7284,
+            "phi-2": 0.7371,
+            "qwen3-1.7b": 0.8483
+          },
+          "sdpp_batchz": {
+            "gpt-neo-2.7b": 0.742,
+            "gpt2-xl": 0.7568,
+            "phi-2": 0.7453,
+            "qwen3-1.7b": 0.8676
+          },
+          "sdpp_c10": {
+            "gpt-neo-2.7b": 0.7127,
+            "gpt2-xl": 0.7384,
+            "phi-2": 0.7343,
+            "qwen3-1.7b": 0.8462
+          },
+          "sdpp_c1000": {
+            "gpt-neo-2.7b": 0.7457,
+            "gpt2-xl": 0.7551,
+            "phi-2": 0.7392,
+            "qwen3-1.7b": 0.8642
+          },
+          "sdpp_c3": {
+            "gpt-neo-2.7b": 0.6842,
+            "gpt2-xl": 0.7304,
+            "phi-2": 0.7122,
+            "qwen3-1.7b": 0.7853
+          },
+          "sdpp_half": {
+            "gpt-neo-2.7b": 0.6694,
+            "gpt2-xl": 0.6605,
+            "phi-2": 0.6856,
+            "qwen3-1.7b": 0.7693
+          },
+          "sdpp_plus_0.25fdg": {
+            "gpt-neo-2.7b": 0.7302,
+            "gpt2-xl": 0.7506,
+            "phi-2": 0.7426,
+            "qwen3-1.7b": 0.8818
+          },
+          "sdpp_plus_0.5fdg": {
+            "gpt-neo-2.7b": 0.7188,
+            "gpt2-xl": 0.7424,
+            "phi-2": 0.7388,
+            "qwen3-1.7b": 0.8897
+          },
+          "sdpp_ref": {
+            "gpt-neo-2.7b": 0.742,
+            "gpt2-xl": 0.7568,
+            "phi-2": 0.7453,
+            "qwen3-1.7b": 0.8676
+          },
+          "sdpp_resid": {
+            "gpt-neo-2.7b": 0.669,
+            "gpt2-xl": 0.6877,
+            "phi-2": 0.6602,
+            "qwen3-1.7b": 0.7626
+          },
+          "sdpp_seed1": {
+            "gpt-neo-2.7b": 0.7439,
+            "gpt2-xl": 0.7637,
+            "phi-2": 0.7323,
+            "qwen3-1.7b": 0.8599
+          },
+          "sdpp_seed2": {
+            "gpt-neo-2.7b": 0.7505,
+            "gpt2-xl": 0.7584,
+            "phi-2": 0.735,
+            "qwen3-1.7b": 0.8644
+          },
+          "sdpp_seed3": {
+            "gpt-neo-2.7b": 0.736,
+            "gpt2-xl": 0.7571,
+            "phi-2": 0.7417,
+            "qwen3-1.7b": 0.8558
+          },
+          "sdpp_stdresid": {
+            "gpt-neo-2.7b": 0.6073,
+            "gpt2-xl": 0.6592,
+            "phi-2": 0.6068,
+            "qwen3-1.7b": 0.7415
+          },
+          "sdpp_temp09": {
+            "gpt-neo-2.7b": 0.7473,
+            "gpt2-xl": 0.7532,
+            "phi-2": 0.746,
+            "qwen3-1.7b": 0.8565
+          },
+          "sdpp_topk50": {
+            "gpt-neo-2.7b": 0.6749,
+            "gpt2-xl": 0.6915,
+            "phi-2": 0.7247,
+            "qwen3-1.7b": 0.8109
+          },
+          "ttr": {
+            "gpt-neo-2.7b": 0.5,
+            "gpt2-xl": 0.5,
+            "phi-2": 0.5,
+            "qwen3-1.7b": 0.5
+          },
+          "variance_half": {
+            "gpt-neo-2.7b": 0.7165,
+            "gpt2-xl": 0.733,
+            "phi-2": 0.7358,
+            "qwen3-1.7b": 0.8448
+          },
+          "wb_gpt2xl_fdg": {
+            "gpt-neo-2.7b": 0.6132,
+            "gpt2-xl": 0.8469,
+            "phi-2": 0.709,
+            "qwen3-1.7b": 0.8655
+          },
+          "wb_gpt2xl_ll": {
+            "gpt-neo-2.7b": 0.4107,
+            "gpt2-xl": 0.7001,
+            "phi-2": 0.5567,
+            "qwen3-1.7b": 0.5986
+          },
+          "wb_gpt2xl_sd": {
+            "gpt-neo-2.7b": 0.6394,
+            "gpt2-xl": 0.8409,
+            "phi-2": 0.7278,
+            "qwen3-1.7b": 0.7194
+          },
+          "wb_gpt2xl_sdpp": {
+            "gpt-neo-2.7b": 0.6812,
+            "gpt2-xl": 0.8732,
+            "phi-2": 0.7624,
+            "qwen3-1.7b": 0.8048
+          },
+          "wb_qwen3_fdg": {
+            "gpt-neo-2.7b": 0.6891,
+            "gpt2-xl": 0.6912,
+            "phi-2": 0.7379,
+            "qwen3-1.7b": 0.9774
+          },
+          "wb_qwen3_ll": {
+            "gpt-neo-2.7b": 0.5243,
+            "gpt2-xl": 0.5726,
+            "phi-2": 0.6848,
+            "qwen3-1.7b": 0.9206
+          },
+          "wb_qwen3_sd": {
+            "gpt-neo-2.7b": 0.7189,
+            "gpt2-xl": 0.7224,
+            "phi-2": 0.7596,
+            "qwen3-1.7b": 0.9449
+          },
+          "wb_qwen3_sdpp": {
+            "gpt-neo-2.7b": 0.7641,
+            "gpt2-xl": 0.7502,
+            "phi-2": 0.7679,
+            "qwen3-1.7b": 0.9402
+          },
+          "xsum_lookup": {
+            "gpt-neo-2.7b": 0.5,
+            "gpt2-xl": 0.5,
+            "phi-2": 0.51,
+            "qwen3-1.7b": 0.5
+          },
+          "zlib_ratio": {
+            "gpt-neo-2.7b": 0.58005,
+            "gpt2-xl": 0.4923,
+            "phi-2": 0.51375,
+            "qwen3-1.7b": 0.4718
+          }
+        },
+        "n_human": 400,
+        "n_machine": 400
+      }
+    }
+  },
+  "status": {
+    "bigram_unique": "ok",
+    "binoculars_single": "ok",
+    "cap_frac": "ok",
+    "combo_sdpp_fdg": "ok",
+    "digit_frac": "ok",
+    "fdg_analytic": "ok",
+    "hybrid_sdpp_ttr": "ok",
+    "hybrid_sdpp_zlib": "ok",
+    "likelihood_baseline": "ok",
+    "mean_word_len": "ok",
+    "punct_rate": "ok",
+    "quote_rate": "ok",
+    "random": "ok",
+    "resid_plus_fdg": "ok",
+    "sd_half": "ok",
+    "sd_ref": "ok",
+    "sdpp_batchz": "ok",
+    "sdpp_c10": "ok",
+    "sdpp_c1000": "ok",
+    "sdpp_c3": "ok",
+    "sdpp_half": "ok",
+    "sdpp_plus_0.25fdg": "ok",
+    "sdpp_plus_0.5fdg": "ok",
+    "sdpp_ref": "ok",
+    "sdpp_resid": "ok",
+    "sdpp_seed1": "ok",
+    "sdpp_seed2": "ok",
+    "sdpp_seed3": "ok",
+    "sdpp_stdresid": "ok",
+    "sdpp_temp09": "ok",
+    "sdpp_topk50": "ok",
+    "specdetectpp": "detector missing from output",
+    "ttr": "ok",
+    "variance_half": "ok",
+    "wb_gpt2xl_fdg": "ok",
+    "wb_gpt2xl_ll": "ok",
+    "wb_gpt2xl_sd": "ok",
+    "wb_gpt2xl_sdpp": "ok",
+    "wb_qwen3_fdg": "ok",
+    "wb_qwen3_ll": "ok",
+    "wb_qwen3_sd": "ok",
+    "wb_qwen3_sdpp": "ok",
+    "xsum_lookup": "ok",
+    "zlib_ratio": "ok"
+  }
+}

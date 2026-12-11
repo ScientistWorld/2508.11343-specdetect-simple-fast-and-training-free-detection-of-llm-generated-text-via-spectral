@@ -1,9 +1,8 @@
-# This iteration completed the packaging audit.
-# Once this is set to done, STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
+# Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed; evaluator/docs were tightened for method-agnostic gym use and validate.py --compare passes."
+notes: ""
